@@ -36,17 +36,6 @@ public class DefaultThreadPool implements BaseExecutor {
                 DEFAULT_TIME_UNIT, DEFAULT_WORK_QUEUE);
     }
 
-    public DefaultThreadPool(boolean fal) {
-        this.executorService = Executors.newCachedThreadPool();
-        this.executorService = Executors.newCachedThreadPool(new ThreadFactory() {
-            @Override
-            public Thread newThread(Runnable r) {
-                return new Thread(r);
-            }
-        });
-        this.executorService = Executors.newWorkStealingPool();
-    }
-
     public DefaultThreadPool(int corePoolSize, int maximumPoolSize, long keepAliveTime, TimeUnit unit, BlockingQueue<Runnable> workQueue) {
         this(corePoolSize, maximumPoolSize, keepAliveTime,
                 unit, workQueue, DEFAULT_THREAD_FACTORY, DEFAULT_HANDLER);

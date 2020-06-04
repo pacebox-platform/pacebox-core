@@ -72,7 +72,7 @@ public class DateTimeUtil {
      * @param localDate 需要转换的LocalDate
      * @return Date     转换后的Date
      */
-    public static Date LocalDateToStartDate(LocalDate localDate) {
+    public static Date localDateToStartDate(LocalDate localDate) {
         Instant instant = localDate.atStartOfDay().atZone(zone).toInstant();
         return Date.from(instant);
     }
@@ -83,7 +83,7 @@ public class DateTimeUtil {
      * @param localDate 需要转换的LocalDate
      * @return Date     转换后的Date
      */
-    public static Date LocalDateToEndDate(LocalDate localDate) {
+    public static Date localDateToEndDate(LocalDate localDate) {
         Instant instant = LocalDateTime.of(localDate, LocalTime.MAX).atZone(zone).toInstant();
         return Date.from(instant);
     }
