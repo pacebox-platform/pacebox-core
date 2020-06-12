@@ -21,5 +21,5 @@ public interface BaseChain<Request, Response> {
      * @param request 请求
      * @return 应答数据
      */
-    Response procced(Request request);
+    Response proceed(Request request);
 }

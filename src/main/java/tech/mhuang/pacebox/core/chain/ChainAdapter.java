@@ -27,7 +27,7 @@ public class ChainAdapter<Request,Response> implements BaseChain<Request,Respons
     }
 
     @Override
-    public Response procced(Request request) {
+    public Response proceed(Request request) {
         ChainAdapter<Request,Response> next = new ChainAdapter(interceptors, index + 1, request);
         BaseInterceptor<BaseChain,Response> interceptor = interceptors.get(index);
         return interceptor.interceptor(next);
