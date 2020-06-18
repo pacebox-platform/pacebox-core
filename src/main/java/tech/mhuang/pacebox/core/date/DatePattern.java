@@ -57,4 +57,24 @@ public class DatePattern {
      * * 中文的日期格式化 <code>yyyy年MM月dd日</code>
      */
     public final static DateTimeFormatter CHINESE_DATE_FORMAT = DateTimeFormatter.ofPattern(CHINESE_DATE_PATTERN);
+
+    /**
+     * 纯净的时间格式 <code>HHmmss</code>
+     */
+    public final static String PURE_TIME_PATTERN = "HHmmss";
+
+    /**
+     * 纯净的时间格式化 <code>HHmmss</code>
+     */
+    public final static DateTimeFormatter PURE_TIME_FORMAT = DateTimeFormatter.ofPattern(PURE_TIME_PATTERN);
+
+    /**
+     * 常规的时间格式 <code>HH:mm:ss</code>
+     */
+    public final static String NORM_TIME_PATTERN = "HH:mm:ss";
+
+    /**
+     * 常规的时间格式化 <code>HH:mm:ss</code>
+     */
+    public final static DateTimeFormatter NORM_TIME_FORMAT = DateTimeFormatter.ofPattern(NORM_TIME_PATTERN);
 }
