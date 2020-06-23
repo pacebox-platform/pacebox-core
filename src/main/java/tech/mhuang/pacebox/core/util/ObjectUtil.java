@@ -19,6 +19,24 @@ public class ObjectUtil {
     }
 
     /**
+     * 判断2个对象是否相同
+     *
+     * @param current 当前对象
+     * @param compare 比较对象
+     * @return True相等 False不相等
+     * @since 1.0.6
+     */
+    public static Boolean equals(Object current, Object compare) {
+        if (current == compare) {
+            return true;
+        }
+        if(current == null){
+            return false;
+        }
+        return current.equals(compare);
+    }
+
+    /**
      * 判断对象是否不为空
      *
      * @param object 对象
