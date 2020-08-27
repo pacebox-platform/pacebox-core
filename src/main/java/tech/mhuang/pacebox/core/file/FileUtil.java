@@ -442,11 +442,7 @@ public class FileUtil {
      * @throws IOException 抛出IO异常
      */
     public static void copyInputStreamToFile(final InputStream source, final File destination) throws IOException {
-        try {
-            copyToFile(source, destination);
-        } finally {
-            IOUtil.close(source);
-        }
+        copyToFile(source, destination);
     }
 
     /**
