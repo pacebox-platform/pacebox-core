@@ -1,5 +1,7 @@
 package tech.mhuang.pacebox.core.observer;
 
+import tech.mhuang.pacebox.core.timer.SystemClock;
+
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -69,7 +71,7 @@ public abstract class AbstractObServer<T> implements BaseObServer<T> {
     public void execute(T data) throws ExecutionException, InterruptedException {
         this.data = data;
         this.runCount.incrementAndGet();
-        this.lastReqTime = System.currentTimeMillis();
+        this.lastReqTime = SystemClock.now();
         //TODO 异步需重新考虑、CompletableFuture.runAsync(this::execute)在使用自旋锁时波动太大
         if (this.type == ObserverType.NSYNC) {
             CompletableFuture.runAsync(this::execute);

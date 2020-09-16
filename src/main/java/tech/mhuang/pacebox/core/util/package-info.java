@@ -9,6 +9,7 @@
  * <li>{@link tech.mhuang.pacebox.core.util.CollectionUtil} 集合工具类</li>
  * <li>{@link tech.mhuang.pacebox.core.util.ObjectUtil} 对象工具类</li>
  * <li>{@link tech.mhuang.pacebox.core.util.CharSequenceUtil} 字符序列工具类</li>
+ * <li>{@link tech.mhuang.pacebox.core.util.ZipUtil} zip压缩文件工具类</li>
  * </ul>
  *
  * @author mhuang
