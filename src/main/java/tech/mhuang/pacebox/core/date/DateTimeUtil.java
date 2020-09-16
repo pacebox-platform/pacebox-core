@@ -98,6 +98,7 @@ public class DateTimeUtil {
         return LocalDateTime.parse(dateTimeStr, DatePattern.NORM_DATETIME_FORMAT);
     }
 
+
     /**
      * 将字符串按照{@code yyyy-MM-dd HH:mm:ss}转成Date对象
      *

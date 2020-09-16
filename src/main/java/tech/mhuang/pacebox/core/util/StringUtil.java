@@ -356,6 +356,16 @@ public class StringUtil {
     }
 
     /**
+     * 比较2个字符串是否不相等
+     * @param cs1 当前
+     * @param cs2 比较
+     * @return 是否不相等
+     */
+    public static boolean notEquals(final CharSequence cs1,final CharSequence cs2){
+        return !equals(cs1,cs2);
+    }
+
+    /**
      * 首字母转大写
      *
      * @param s 转换的字符串

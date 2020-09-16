@@ -72,9 +72,7 @@ public abstract class AbstractObServer<T> implements BaseObServer<T> {
         this.lastReqTime = System.currentTimeMillis();
         //TODO 异步需重新考虑、CompletableFuture.runAsync(this::execute)在使用自旋锁时波动太大
         if (this.type == ObserverType.NSYNC) {
-            //避免执行时第二次进入
-            CompletableFuture future = CompletableFuture.runAsync(this::execute);
-            future.get();
+            CompletableFuture.runAsync(this::execute);
         } else {
             //默认为同步
             execute();

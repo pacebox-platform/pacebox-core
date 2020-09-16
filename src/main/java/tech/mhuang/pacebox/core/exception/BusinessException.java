@@ -21,6 +21,10 @@ public class BusinessException extends RuntimeException {
     private String message;
 
     /**
+     * 字段名
+     */
+    private String field;
+    /**
      * 异常
      */
     private Throwable cause;
@@ -29,6 +33,22 @@ public class BusinessException extends RuntimeException {
         super(message);
         this.code = code;
         this.message = message;
+    }
+
+    public BusinessException(int code, String message,String field) {
+        super(message);
+        this.code = code;
+        this.message = message;
+        this.field = field;
+    }
+
+
+    public BusinessException(int code,String message,String field,Throwable cause){
+        super(message, cause);
+        this.code = code;
+        this.message = message;
+        this.field = field;
+        this.cause = cause;
     }
 
     public BusinessException(int code, String message, Throwable cause) {
@@ -53,6 +73,14 @@ public class BusinessException extends RuntimeException {
 
     public void setMessage(String message) {
         this.message = message;
+    }
+
+    public String getField() {
+        return field;
+    }
+
+    public void setField(String field) {
+        this.field = field;
     }
 
     @Override
