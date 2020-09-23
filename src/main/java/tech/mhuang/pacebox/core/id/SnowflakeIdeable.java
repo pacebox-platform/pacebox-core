@@ -1,5 +1,9 @@
 package tech.mhuang.pacebox.core.id;
 
+import tech.mhuang.pacebox.core.timer.SystemClock;
+import tech.mhuang.pacebox.core.util.ObjectUtil;
+import tech.mhuang.pacebox.core.util.StringUtil;
+
 import java.lang.management.ManagementFactory;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
@@ -116,7 +120,7 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
     }
 
     private long timeGen() {
-        return System.currentTimeMillis();
+        return SystemClock.now();
     }
 
 
@@ -131,7 +135,7 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
         StringBuffer mpid = new StringBuffer();
         mpid.append(datacenterId);
         String name = ManagementFactory.getRuntimeMXBean().getName();
-        if (!name.isEmpty()) {
+        if (StringUtil.isNotBlank(name)) {
             /*
              * GET jvmPid
              */
@@ -154,7 +158,7 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
         try {
             InetAddress ip = InetAddress.getLocalHost();
             NetworkInterface network = NetworkInterface.getByInetAddress(ip);
-            if (network == null) {
+            if (ObjectUtil.isEmpty(network)) {
                 id = 1L;
             } else {
                 byte[] mac = network.getHardwareAddress();
