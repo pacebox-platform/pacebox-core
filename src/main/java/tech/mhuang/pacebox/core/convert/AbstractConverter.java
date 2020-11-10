@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.core.convert;
 
 import tech.mhuang.pacebox.core.util.ObjectUtil;
+import tech.mhuang.pacebox.core.util.StringUtil;
 
 /**
  * 转换器抽象类
@@ -20,6 +21,9 @@ public abstract class AbstractConverter<T> implements BaseConverter<T> {
     @Override
     public T convert(Object source, T defaultValue) {
         if (ObjectUtil.isEmpty(source)) {
+            return defaultValue;
+        }
+        if (source instanceof CharSequence && StringUtil.isBlank((CharSequence) source)){
             return defaultValue;
         }
 

@@ -1,10 +1,13 @@
 package tech.mhuang.pacebox.core.convert;
 
 import tech.mhuang.pacebox.core.check.CheckAssert;
+import tech.mhuang.pacebox.core.convert.register.BigDecimalConverter;
 import tech.mhuang.pacebox.core.convert.register.BooleanConverter;
 import tech.mhuang.pacebox.core.convert.register.IntegerConverter;
+import tech.mhuang.pacebox.core.convert.register.LongConverter;
 import tech.mhuang.pacebox.core.convert.register.StringConverter;
 
+import java.math.BigDecimal;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -52,6 +55,8 @@ public class ConverterFactory {
         defaultConverterMap.put(String.class, new StringConverter());
         defaultConverterMap.put(Boolean.class, new BooleanConverter());
         defaultConverterMap.put(Integer.class, new IntegerConverter());
+        defaultConverterMap.put(Long.class, new LongConverter());
+        defaultConverterMap.put(BigDecimal.class, new BigDecimalConverter());
     }
 
     /**
@@ -70,7 +75,7 @@ public class ConverterFactory {
         if (defaultConverterMap.containsKey(clazz)) {
             return defaultConverterMap.get(clazz);
         }
-        throw new NullPointerException(String.format("不存在对应%s的转换器", clazz));
+        throw new NullPointerException(new StringBuilder().append("不存在对应").append(clazz).append("的转换器").toString());
     }
 
     /**
@@ -81,5 +86,4 @@ public class ConverterFactory {
     public static ConverterFactory getInstance() {
         return LazyHolder.INSTANCE;
     }
-
 }

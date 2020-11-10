@@ -49,7 +49,6 @@ public class StringUtil {
         return cs == null || cs.length() == 0 || "null".equals(cs) || "NULL".equals(cs);
     }
 
-
     /**
      * 判断字符串是否不为空、并且判断字符串若是"null"也为空
      *
@@ -57,7 +56,6 @@ public class StringUtil {
      * @return boolean 应答true不为空|false为空
      */
     public static boolean isNotEmptyNull(CharSequence cs) {
-
         return !isEmptyNull(cs);
     }
 
@@ -100,6 +98,19 @@ public class StringUtil {
      */
     public static boolean isNotBlank(CharSequence cs) {
         return !isBlank(cs);
+    }
+
+    /**
+     * obj对象转string
+     *
+     * @param o obj对象
+     * @return string
+     */
+    public static String objToStr(Object o) {
+        if (ObjectUtil.isEmpty(o)) {
+            return null;
+        }
+        return o.toString();
     }
 
     /**
@@ -357,12 +368,13 @@ public class StringUtil {
 
     /**
      * 比较2个字符串是否不相等
+     *
      * @param cs1 当前
      * @param cs2 比较
      * @return 是否不相等
      */
-    public static boolean notEquals(final CharSequence cs1,final CharSequence cs2){
-        return !equals(cs1,cs2);
+    public static boolean notEquals(final CharSequence cs1, final CharSequence cs2) {
+        return !equals(cs1, cs2);
     }
 
     /**

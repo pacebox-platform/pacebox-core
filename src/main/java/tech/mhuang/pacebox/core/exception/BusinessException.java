@@ -51,8 +51,23 @@ public class BusinessException extends RuntimeException {
         this.cause = cause;
     }
 
+    public BusinessException(int code,String message,String field,Throwable cause,boolean enableSuppression, boolean writableStackTrace){
+        super(message, cause,enableSuppression,writableStackTrace);
+        this.code = code;
+        this.message = message;
+        this.field = field;
+        this.cause = cause;
+    }
+
+
     public BusinessException(int code, String message, Throwable cause) {
         super(message, cause);
+        this.code = code;
+        this.message = message;
+        this.cause = cause;
+    }
+    public BusinessException(int code, String message, Throwable cause,boolean enableSuppression, boolean writableStackTrace) {
+        super(message, cause,enableSuppression,writableStackTrace);
         this.code = code;
         this.message = message;
         this.cause = cause;
