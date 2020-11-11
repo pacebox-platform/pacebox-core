@@ -4,10 +4,15 @@ import tech.mhuang.pacebox.core.io.IOUtil;
 
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 /**
@@ -18,6 +23,12 @@ import java.util.zip.ZipOutputStream;
  */
 public class ZipUtil {
 
+    /**
+     * zip 后缀
+     */
+    public static final String RAR_SUFFIX = ".zip";
+
+    private static final int BUFFER_SIZE = 2 * 1024;
 
     /**
      * 压缩成ZIP 方法
@@ -100,6 +111,57 @@ public class ZipUtil {
                         fileName = file.getName();
                     }
                     compress(file, zos, fileName, KeepDirStructure);
+                }
+            }
+        }
+    }
+
+    /**
+     * zip解压
+     *
+     * @param sourceFilePath    zip源文件
+     * @param destDirPath   解压后的目标文件夹
+     * @throws IOException
+     */
+    public static void unZip(String sourceFilePath, String destDirPath) throws IOException {
+        unZip(new File(sourceFilePath), destDirPath);
+    }
+
+    /**
+     * zip解压
+     *
+     * @param sourceFile    zip源文件
+     * @param destDirPath   解压后的目标文件夹
+     * @throws IOException
+     */
+    public static void unZip(File sourceFile, String destDirPath) throws IOException {
+        // 判断源文件是否存在
+        if (!sourceFile.exists()) {
+            throw new FileNotFoundException(sourceFile.getPath() + " is not found");
+        }
+        // 开始解压
+        try(ZipFile zipFile = new ZipFile(sourceFile)) {
+            Enumeration<?> entries = zipFile.entries();
+            while (entries.hasMoreElements()) {
+                ZipEntry entry = (ZipEntry) entries.nextElement();
+                // 如果是文件夹，就创建个文件夹
+                if (entry.isDirectory()) {
+                    String dirPath = destDirPath + "/" + entry.getName();
+                    File dir = new File(dirPath);
+                    dir.mkdirs();
+                } else {
+                    // 如果是文件，就先创建一个文件，然后用io流把内容copy过去
+                    File targetFile = new File(destDirPath + "/" + entry.getName());
+                    // 保证这个文件的父文件夹必须要存在
+                    if(!targetFile.getParentFile().exists()){
+                        targetFile.getParentFile().mkdirs();
+                    }
+                    targetFile.createNewFile();
+                    // 将压缩文件内容写入到这个文件中
+                    try(InputStream is = zipFile.getInputStream(entry);
+                        FileOutputStream fos = new FileOutputStream(targetFile)) {
+                        IOUtil.copyLarge(is,fos);
+                    }
                 }
             }
         }
