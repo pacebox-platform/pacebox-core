@@ -92,6 +92,16 @@ public class FileUtil {
     }
 
     /**
+     * 创建目录（上级存在时创建)
+     *
+     * @param directory 创建的目录路径
+     * @throws IOException 抛出IO异常
+     */
+    public static void createDirectory(String directory) throws IOException {
+        createDirectory(directory, true);
+    }
+
+    /**
      * 创建文件夹是否级联创建.
      * <p>如果<code>cascade</code>是真则级联、若不是只创建自己</p>
      *
@@ -105,6 +115,24 @@ public class FileUtil {
             directory.mkdirs();
         } else {
             directory.mkdir();
+        }
+    }
+
+    /**
+     * 创建文件夹是否级联创建.
+     * <p>如果<code>cascade</code>是真则级联、若不是只创建自己</p>
+     *
+     * @param directory 文件夹路径
+     * @param cascade   是否级联
+     * @throws IOException 抛出IO异常
+     */
+    public static void createDirectory(String directory, boolean cascade) throws IOException {
+        File file = new File(directory);
+        CheckAssert.check(file, "创建的文件夹不存在");
+        if (cascade) {
+            file.mkdirs();
+        } else {
+            file.mkdir();
         }
     }
 
@@ -937,6 +965,39 @@ public class FileUtil {
         final File[] files = directory.listFiles();
         CheckAssert.check(files, String.format("没有找到目录下的东西 %s", directory));
         return files;
+    }
+
+    /**
+     * 获取目录下的所有文件
+     *
+     * @param directory 目录
+     * @param recursion 是否递归遍历所有文件夹
+     * @return 返回目录下的所有文件
+     * @throws IOException 抛出IO异常
+     */
+    public static List<File> getFileList(File directory, boolean recursion) throws IOException {
+        final File[] files = verifiedListFiles(directory);
+        List<File> fileList = new ArrayList<>();
+        for (File file : files) {
+            fileList.add(file);
+            if(file.isDirectory() && recursion) {
+                List<File> list = getFileList(file, recursion);
+                fileList.addAll(list);
+            }
+        }
+        return fileList;
+    }
+
+    /**
+     * 获取目录下的所有文件
+     *
+     * @param directory 目录
+     * @param recursion 是否递归遍历所有文件夹
+     * @return 返回目录下的所有文件
+     * @throws IOException 抛出IO异常
+     */
+    public static List<File> getFileList(String directory, boolean recursion) throws IOException {
+        return getFileList(new File(directory), recursion);
     }
 
     /**
