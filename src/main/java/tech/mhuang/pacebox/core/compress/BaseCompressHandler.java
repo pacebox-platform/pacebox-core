@@ -2,6 +2,12 @@ package tech.mhuang.pacebox.core.compress;
 
 import java.io.IOException;
 
+/**
+ * 压缩工具类基础接口
+ *
+ * @author yuanhang.huang
+ * @since 1.0.0
+ */
 public interface BaseCompressHandler {
 
     /**

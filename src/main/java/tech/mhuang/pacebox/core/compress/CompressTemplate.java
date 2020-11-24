@@ -4,13 +4,19 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class CompressService implements BaseCompress {
+/**
+ * 压缩工具类模板整合实现
+ *
+ * @author yuanhang.huang
+ * @since 1.0.0
+ */
+public class CompressTemplate implements BaseCompress {
 
     private static Map<String, BaseCompressHandler> handlerMap = new ConcurrentHashMap<>();
 
-    private static CompressService compressService = new CompressService();
+    private static CompressTemplate compressTemplate = new CompressTemplate();
 
-    private CompressService() {
+    private CompressTemplate() {
 
         handlerMap.put(ZipCompressHandler.CODE, new ZipCompressHandler());
         handlerMap.put(RarCmdCompressHandler.CODE, new RarCmdCompressHandler());
@@ -19,7 +25,7 @@ public class CompressService implements BaseCompress {
 
     @Override
     public BaseCompress getInstance() {
-        return compressService;
+        return compressTemplate;
     }
 
     @Override

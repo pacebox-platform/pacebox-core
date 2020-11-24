@@ -4,6 +4,12 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
+/**
+ * 用命令实现的RAR压缩工具类
+ *
+ * @author yuanhang.huang
+ * @since 1.0.0
+ */
 public class RarCmdCompressHandler implements BaseCompressHandler {
 
     /**

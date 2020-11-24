@@ -3,6 +3,12 @@ package tech.mhuang.pacebox.core.compress;
 import java.io.IOException;
 import java.util.Map;
 
+/**
+ * 压缩工具类整合接口
+ *
+ * @author yuanhang.huang
+ * @since 1.0.0
+ */
 public interface BaseCompress {
 
     BaseCompress getInstance();
