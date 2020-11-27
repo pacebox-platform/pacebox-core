@@ -5,26 +5,38 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 压缩工具类模板整合实现
+ * 压缩工具类整合实现
  *
  * @author yuanhang.huang
  * @since 1.0.0
  */
 public class CompressTemplate implements BaseCompress {
 
+    /**
+     * CompressHandler 集合
+     */
     private static Map<String, BaseCompressHandler> handlerMap = new ConcurrentHashMap<>();
 
+    /**
+     * 单例 CompressTemplate
+     */
     private static CompressTemplate compressTemplate = new CompressTemplate();
+
+    /**
+     * 默认的 CompressHandler
+     */
+    private BaseCompressHandler compressHandler;
 
     private CompressTemplate() {
 
         handlerMap.put(ZipCompressHandler.CODE, new ZipCompressHandler());
         handlerMap.put(RarCmdCompressHandler.CODE, new RarCmdCompressHandler());
 
+        this.compressHandler = handlerMap.get(ZipCompressHandler.CODE);
+
     }
 
-    @Override
-    public BaseCompress getInstance() {
+    public static BaseCompress getInstance() {
         return compressTemplate;
     }
 
@@ -44,26 +56,48 @@ public class CompressTemplate implements BaseCompress {
     }
 
     @Override
-    public void compress(String sourcePath, String destFile, boolean deep, boolean cover) throws IOException, InterruptedException {
-        handlerMap.get(ZipCompressHandler.CODE).compress(sourcePath, destFile, deep, cover);
+    public BaseCompressHandler getDefaultHandler() {
+        return handlerMap.get(ZipCompressHandler.CODE);
     }
 
     @Override
-    public void compress(String sourcePath, String destFile, boolean deep, boolean cover, String key) throws IOException, InterruptedException {
-        handlerMap.get(key).compress(sourcePath, destFile, deep, cover);
+    public void setDefaultHandler(BaseCompressHandler compress) {
+        this.compressHandler = compress;
     }
 
     @Override
-    public void decompress(String sourceFile, String destDir, boolean deep, boolean cover, String key) throws IOException, InterruptedException {
-        handlerMap.get(key).decompress(sourceFile, destDir, deep, cover);
-    }
-
-    @Override
-    public void decompress(String sourceFile, String destDir, boolean deep, boolean cover) throws IOException, InterruptedException {
+    public BaseCompressHandler getAutoHandler(String fileName) {
         for (BaseCompressHandler handler : handlerMap.values()) {
-            if(handler.match(sourceFile)) {
-                handler.decompress(sourceFile, destDir, deep, cover);
+            if(handler.match(fileName)) {
+                return handler;
             }
         }
+        return null;
     }
+
+    @Override
+    public BaseCompressHandler getHandler(String key) {
+        return handlerMap.get(key);
+    }
+
+    @Override
+    public void compress(String sourcePath, String destFile, boolean cover) throws IOException, InterruptedException {
+        getDefaultHandler().compress(sourcePath, destFile, cover);
+    }
+
+    @Override
+    public void compress(String sourcePath, String destFile, boolean cover, String key) throws IOException, InterruptedException {
+        handlerMap.get(key).compress(sourcePath, destFile, cover);
+    }
+
+    @Override
+    public void decompress(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException, InterruptedException {
+        getAutoHandler(sourceFile).decompress(sourceFile, destDir, cover, deep);
+    }
+
+    @Override
+    public void decompress(String sourceFile, String destDir, boolean cover, boolean deep, String key) throws IOException, InterruptedException {
+        handlerMap.get(key).decompress(sourceFile, destDir, cover, deep);
+    }
+
 }

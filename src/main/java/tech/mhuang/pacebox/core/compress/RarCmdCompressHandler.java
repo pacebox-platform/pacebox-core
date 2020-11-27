@@ -1,8 +1,10 @@
 package tech.mhuang.pacebox.core.compress;
 
-import java.io.BufferedReader;
+import tech.mhuang.pacebox.core.file.FileUtil;
+import tech.mhuang.pacebox.core.util.ExecuteCmdUtil;
+
+import java.io.File;
 import java.io.IOException;
-import java.io.InputStreamReader;
 
 /**
  * 用命令实现的RAR压缩工具类
@@ -10,7 +12,7 @@ import java.io.InputStreamReader;
  * @author yuanhang.huang
  * @since 1.0.0
  */
-public class RarCmdCompressHandler implements BaseCompressHandler {
+public class RarCmdCompressHandler implements CmdCompressHandler {
 
     /**
      * 后缀标识
@@ -23,25 +25,29 @@ public class RarCmdCompressHandler implements BaseCompressHandler {
     public static final String CODE = "RAR";
 
     /**
-     * Linux 中的压缩命令
+     * 压缩命令
      */
     private static final String CMD_RAR = "rar";
 
     /**
-     * Linux 中的解压命令
+     * 解压命令
      */
     private static final String CMD_UNRAR = "unrar";
 
     /**
-     * win系统中必须设置”WinRAR.EXE“的路径
+     * RAR程序所在的目录
      */
-    private static String WIN_RAR_EXE_PATH = null;
+    private static String rarCmdDir = null;
 
-    /**
-     * 当前系统
-     */
-    public static final String OS_NAME = System.getProperty("os.name");
+    @Override
+    public String getCmdDir() {
+        return rarCmdDir;
+    }
 
+    @Override
+    public void setCmdDir(String cmdDir) {
+        this.rarCmdDir = cmdDir.endsWith(File.separator) ? cmdDir : cmdDir.concat(File.separator);
+    }
 
     @Override
     public boolean match(String fileName) {
@@ -49,21 +55,13 @@ public class RarCmdCompressHandler implements BaseCompressHandler {
     }
 
     @Override
-    public void compress(String sourcePath, String destFile, boolean deep, boolean cover) throws IOException, InterruptedException {
-        rarCmd(sourcePath, destFile, false, false);
+    public void compress(String sourcePath, String destFile, boolean cover) throws IOException, InterruptedException {
+        rarCmd(sourcePath, destFile, cover);
     }
 
     @Override
-    public void decompress(String sourceFile, String destDir, boolean deep, boolean cover) throws IOException, InterruptedException {
-        unRarCmd(sourceFile, destDir, false, false);
-    }
-
-    public String getWinRarExePath() {
-        return WIN_RAR_EXE_PATH;
-    }
-
-    public void setWinRarExePath(String winRarExePath) {
-        WIN_RAR_EXE_PATH = winRarExePath;
+    public void decompress(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException, InterruptedException {
+        unRarCmd(sourceFile, destDir, cover, deep);
     }
 
     /**
@@ -74,62 +72,72 @@ public class RarCmdCompressHandler implements BaseCompressHandler {
      * @throws IOException
      * @throws InterruptedException
      */
-    public static void rarCmd(String sourcePath, String destFile, boolean cover, boolean deep) throws IOException,InterruptedException {
-        StringBuffer cmd = new StringBuffer();
-        if(OS_NAME.toLowerCase().contains("windows")) {
-            if(WIN_RAR_EXE_PATH == null) { throw new NullPointerException("WIN_RAR_EXE_PATH = null, win系统下需要设置rar.exe的路径"); }
-            cmd = cmd.append(WIN_RAR_EXE_PATH);
-        }
-        else {
-            cmd = cmd.append(CMD_RAR);
-        }
-        cmd.append(" a -ep1");
-        if(deep) {cmd.append(" -r");}
-        cmd = cover ? cmd.append(" -o+") : cmd.append(" -o-");
-        cmd.append(" ").append(destFile).append(" ").append(sourcePath);
-        doCmd(cmd.toString());
+    public static void rarCmd(String sourcePath, String destFile, boolean cover) throws IOException,InterruptedException {
+        String cmd = buildRarCmd(sourcePath, destFile, cover);
+        if(rarCmdDir!= null) { cmd = rarCmdDir.concat(cmd); }
+        doCmd(cmd);
     }
 
     /**
      * 用linux命令解压
      * @param sourceFile    源文件
      * @param destDir       解压目录
-     * @param deep          是否深度递归解压
      * @param cover         是否覆盖
+     * @param deep          是否深度递归解压
      * @throws IOException
      * @throws InterruptedException
      */
     public static void unRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException,InterruptedException {
+        String cmd = buildUnRarCmd(sourceFile, destDir, cover, deep);
+        File dir = new File(destDir);
+        if(!dir.exists()) { FileUtil.createDirectory(dir, true); }
+        if(rarCmdDir!= null) { cmd = rarCmdDir.concat(cmd); }
+        doCmd(cmd);
+    }
+
+    /**
+     * 生成压缩RAR的命令
+     * @param sourcePath    源文件/文件夹路径
+     * @param destFile      压缩目标文件名
+     * @param cover         是否覆盖
+     * @return
+     */
+    public static String buildRarCmd(String sourcePath, String destFile, boolean cover) {
         StringBuffer cmd = new StringBuffer();
-        if(OS_NAME.toLowerCase().contains("windows")) {
-            if(WIN_RAR_EXE_PATH == null) { throw new NullPointerException("WIN_RAR_EXE_PATH = null, win系统下需要设置rar.exe的路径");}
-            cmd = cmd.append(WIN_RAR_EXE_PATH);
-        } else {
-            cmd = cmd.append(CMD_UNRAR);
-        }
+        cmd = cmd.append(CMD_RAR);
+        cmd.append(" a -ep1");
+        cmd = cover ? cmd.append(" -o+") : cmd.append(" -o-");
+        cmd.append(" ").append(destFile).append(" ").append(sourcePath);
+        return cmd.toString();
+    }
+
+    /**
+     * 生成解压RAR的命令
+     * @param sourceFile    源文件
+     * @param destDir       解压目录
+     * @param cover         是否覆盖
+     * @param deep          是否深度递归解压
+     * @return
+     */
+    public static String buildUnRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) {
+        StringBuffer cmd = new StringBuffer();
+        cmd = cmd.append(CMD_UNRAR);
         cmd.append(" x");
         if(deep) {cmd.append(" -r");}
         cmd = cover ? cmd.append(" -o+") : cmd.append(" -o-");
         cmd.append(" ").append(sourceFile).append(" ").append(destDir);
-        doCmd(cmd.toString());
+        return cmd.toString();
     }
 
     /**
      * 执行命令
-     * @param cmd
+     * @param cmd   命令
      * @return
      * @throws IOException
      * @throws InterruptedException
      */
     public static boolean doCmd(String cmd) throws IOException,InterruptedException {
-        Runtime rt = Runtime.getRuntime();
-        Process ps = rt.exec(cmd);
-        try(BufferedReader br = new BufferedReader(new InputStreamReader(ps.getInputStream()))) {
-            StringBuffer sb = new StringBuffer();
-            String line;
-            while ((line = br.readLine()) != null) { sb.append(line).append("\n"); }
-            return ps.waitFor() != 0 ? false : true;
-        }
+        return ExecuteCmdUtil.executeCmdSingle(cmd);
     }
 
 }
