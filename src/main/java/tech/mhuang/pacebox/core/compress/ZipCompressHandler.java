@@ -18,7 +18,7 @@ import java.util.zip.ZipOutputStream;
  * ZIP压缩工具类
  *
  * @author yuanhang.huang
- * @since 1.0.0
+ * @since 1.0.9
  */
 public class ZipCompressHandler implements BaseCompressHandler {
 

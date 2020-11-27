@@ -4,7 +4,7 @@ package tech.mhuang.pacebox.core.compress;
  * 命令压缩工具基础接口
  *
  * @author yuanhang.huang
- * @since 1.0.0
+ * @since 1.0.9
  */
 public interface CmdCompressHandler extends BaseCompressHandler {
 

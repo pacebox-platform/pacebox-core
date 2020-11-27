@@ -7,7 +7,7 @@ import java.util.Map;
  * 压缩工具类整合接口
  *
  * @author yuanhang.huang
- * @since 1.0.0
+ * @since 1.0.9
  */
 public interface BaseCompress {
 

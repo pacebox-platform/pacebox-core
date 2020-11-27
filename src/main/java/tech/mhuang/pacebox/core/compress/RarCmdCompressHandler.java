@@ -10,7 +10,7 @@ import java.io.IOException;
  * 用命令实现的RAR压缩工具类
  *
  * @author yuanhang.huang
- * @since 1.0.0
+ * @since 1.0.9
  */
 public class RarCmdCompressHandler implements CmdCompressHandler {
 

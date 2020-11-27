@@ -8,7 +8,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * 压缩工具类整合实现
  *
  * @author yuanhang.huang
- * @since 1.0.0
+ * @since 1.0.9
  */
 public class CompressTemplate implements BaseCompress {
 
