@@ -1,5 +1,6 @@
-package tech.mhuang.pacebox.core.compress;
+package tech.mhuang.pacebox.core.compress.handler;
 
+import tech.mhuang.pacebox.core.compress.CodeCompressHandler;
 import tech.mhuang.pacebox.core.file.FileUtil;
 import tech.mhuang.pacebox.core.io.IOUtil;
 
@@ -9,18 +10,19 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.Enumeration;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
 
 /**
- * ZIP压缩工具类
+ * ZIP压缩解压类
  *
  * @author yuanhang.huang
  * @since 1.0.9
  */
-public class ZipCompressHandler implements BaseCompressHandler {
+public class ZipCodeCompressHandler implements CodeCompressHandler {
 
     /**
      * 后缀标识
@@ -45,6 +47,11 @@ public class ZipCompressHandler implements BaseCompressHandler {
     @Override
     public void decompress(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException {
         unZip(sourceFile, destDir, cover, deep);
+    }
+
+    @Override
+    public void compress(File sourcePath, OutputStream os) throws RuntimeException, IOException {
+        zip(sourcePath, os);
     }
 
     /**
@@ -79,6 +86,19 @@ public class ZipCompressHandler implements BaseCompressHandler {
     public static void zip(File sourcePath, File destFile) throws RuntimeException, IOException {
         try(FileOutputStream fos = new FileOutputStream(destFile);){
             zip(sourcePath, fos);
+        }
+    }
+
+    /**
+     * 压缩文件
+     * @param sourcePath    源文件/文件夹
+     * @param os   输出流
+     * @throws RuntimeException
+     * @throws IOException
+     */
+    public static void zip(File sourcePath, OutputStream os) throws RuntimeException, IOException {
+        try(ZipOutputStream zos = new ZipOutputStream(os)) {
+            zip(sourcePath, zos);
         }
     }
 

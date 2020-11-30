@@ -1,7 +1,7 @@
 package tech.mhuang.pacebox.core.compress;
 
 /**
- * 命令压缩工具基础接口
+ * 命令压缩解压基础接口
  *
  * @author yuanhang.huang
  * @since 1.0.9

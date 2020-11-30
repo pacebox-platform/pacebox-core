@@ -1,5 +1,8 @@
 package tech.mhuang.pacebox.core.compress;
 
+import tech.mhuang.pacebox.core.compress.handler.RarCmdCompressHandler;
+import tech.mhuang.pacebox.core.compress.handler.ZipCodeCompressHandler;
+
 import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -29,10 +32,10 @@ public class CompressTemplate implements BaseCompress {
 
     private CompressTemplate() {
 
-        handlerMap.put(ZipCompressHandler.CODE, new ZipCompressHandler());
+        handlerMap.put(ZipCodeCompressHandler.CODE, new ZipCodeCompressHandler());
         handlerMap.put(RarCmdCompressHandler.CODE, new RarCmdCompressHandler());
 
-        this.compressHandler = handlerMap.get(ZipCompressHandler.CODE);
+        this.compressHandler = handlerMap.get(ZipCodeCompressHandler.CODE);
 
     }
 
@@ -57,7 +60,7 @@ public class CompressTemplate implements BaseCompress {
 
     @Override
     public BaseCompressHandler getDefaultHandler() {
-        return handlerMap.get(ZipCompressHandler.CODE);
+        return handlerMap.get(ZipCodeCompressHandler.CODE);
     }
 
     @Override

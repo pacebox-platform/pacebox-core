@@ -1,5 +1,6 @@
-package tech.mhuang.pacebox.core.compress;
+package tech.mhuang.pacebox.core.compress.handler;
 
+import tech.mhuang.pacebox.core.compress.CmdCompressHandler;
 import tech.mhuang.pacebox.core.file.FileUtil;
 import tech.mhuang.pacebox.core.util.ExecuteCmdUtil;
 
@@ -7,7 +8,7 @@ import java.io.File;
 import java.io.IOException;
 
 /**
- * 用命令实现的RAR压缩工具类
+ * 命令实现的RAR压缩解压类
  *
  * @author yuanhang.huang
  * @since 1.0.9

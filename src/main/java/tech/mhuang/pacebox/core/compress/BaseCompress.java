@@ -9,20 +9,20 @@ import java.util.Map;
  * @author yuanhang.huang
  * @since 1.0.9
  */
-public interface BaseCompress {
+public interface BaseCompress<T extends BaseCompressHandler> {
 
     /**
      * 获取handler集合
      * @return  Handler的Map集合
      */
-    Map<String, BaseCompressHandler> getHandlerMap();
+    Map<String, T> getHandlerMap();
 
     /**
      * 添加handler
      * @param key   handler对应的key值
      * @param handler   BaseCompressHandler对象
      */
-    void addHandler(String key, BaseCompressHandler handler);
+    void addHandler(String key, T handler);
 
     /**
      * 删除handler
@@ -34,27 +34,27 @@ public interface BaseCompress {
      * 获取默认的CompressHandler，默认为ZipCompressHandler
      * @return  BaseCompressHandler对象
      */
-    BaseCompressHandler getDefaultHandler();
+    T getDefaultHandler();
 
     /**
      * 设置默认的CompressHandler
      * @param compress  BaseCompressHandler对象
      */
-    void setDefaultHandler(BaseCompressHandler compress);
+    void setDefaultHandler(T compress);
 
     /**
      * 根据压缩文件的名字获取CompressHandler
      * @param fileName 文件名字
      * @return  BaseCompressHandler对象
      */
-    BaseCompressHandler getAutoHandler(String fileName);
+    T getAutoHandler(String fileName);
 
     /**
      * 根据Key值获取CompressHandler
      * @param key   CompressHandler的标识
      * @return  BaseCompressHandler对象
      */
-    BaseCompressHandler getHandler(String key);
+    T getHandler(String key);
 
     /**
      * 压缩文件，根据设置的默认CompressHandler压缩，默认为ZipCompressHandler
