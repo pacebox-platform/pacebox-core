@@ -5,6 +5,7 @@ package tech.mhuang.pacebox.core.util;
  * {@code null} safe.</p>
  *
  * @see CharSequence
+ * @author mhuang
  * @since 3.0
  */
 public class CharSequenceUtil {

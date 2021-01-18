@@ -38,7 +38,7 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
     /**
      * RAR程序所在的目录
      */
-    private static String rarCmdDir = null;
+    private String rarCmdDir = null;
 
     @Override
     public String getCmdDir() {
@@ -67,43 +67,52 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
 
     /**
      * 用linux命令压缩
-     * @param sourcePath    源文件/文件夹路径
-     * @param destFile      压缩目标文件名
-     * @param cover         是否覆盖
+     *
+     * @param sourcePath 源文件/文件夹路径
+     * @param destFile   压缩目标文件名
+     * @param cover      是否覆盖
      * @throws IOException
      * @throws InterruptedException
      */
-    public static void rarCmd(String sourcePath, String destFile, boolean cover) throws IOException,InterruptedException {
+    public void rarCmd(String sourcePath, String destFile, boolean cover) throws IOException, InterruptedException {
         String cmd = buildRarCmd(sourcePath, destFile, cover);
-        if(rarCmdDir!= null) { cmd = rarCmdDir.concat(cmd); }
+        if (rarCmdDir != null) {
+            cmd = rarCmdDir.concat(cmd);
+        }
         doCmd(cmd);
     }
 
     /**
      * 用linux命令解压
-     * @param sourceFile    源文件
-     * @param destDir       解压目录
-     * @param cover         是否覆盖
-     * @param deep          是否深度递归解压
+     *
+     * @param sourceFile 源文件
+     * @param destDir    解压目录
+     * @param cover      是否覆盖
+     * @param deep       是否深度递归解压
      * @throws IOException
      * @throws InterruptedException
      */
-    public static void unRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException,InterruptedException {
+    public void unRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException, InterruptedException {
         String cmd = buildUnRarCmd(sourceFile, destDir, cover, deep);
         File dir = new File(destDir);
-        if(!dir.exists()) { FileUtil.createDirectory(dir, true); }
-        if(rarCmdDir!= null) { cmd = rarCmdDir.concat(cmd); }
+        if (!dir.exists()) {
+            FileUtil.createDirectory(dir, true);
+        }
+        if (rarCmdDir != null) {
+            cmd = rarCmdDir.concat(cmd);
+        }
         doCmd(cmd);
     }
 
     /**
      * 生成压缩RAR的命令
-     * @param sourcePath    源文件/文件夹路径
-     * @param destFile      压缩目标文件名
-     * @param cover         是否覆盖
+     *
+     * @param sourcePath 源文件/文件夹路径
+     * @param destFile   压缩目标文件名
+     * @param cover      是否覆盖
      * @return
      */
-    public static String buildRarCmd(String sourcePath, String destFile, boolean cover) {
+    public String buildRarCmd(String sourcePath, String destFile, boolean cover) {
         StringBuffer cmd = new StringBuffer();
         cmd = cmd.append(CMD_RAR);
         cmd.append(" a -ep1");
@@ -114,17 +123,20 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
 
     /**
      * 生成解压RAR的命令
-     * @param sourceFile    源文件
-     * @param destDir       解压目录
-     * @param cover         是否覆盖
-     * @param deep          是否深度递归解压
+     *
+     * @param sourceFile 源文件
+     * @param destDir    解压目录
+     * @param cover      是否覆盖
+     * @param deep       是否深度递归解压
      * @return
      */
-    public static String buildUnRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) {
+    public String buildUnRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) {
         StringBuffer cmd = new StringBuffer();
         cmd = cmd.append(CMD_UNRAR);
         cmd.append(" x");
-        if(deep) {cmd.append(" -r");}
+        if (deep) {
+            cmd.append(" -r");
+        }
         cmd = cover ? cmd.append(" -o+") : cmd.append(" -o-");
         cmd.append(" ").append(sourceFile).append(" ").append(destDir);
         return cmd.toString();
@@ -132,12 +144,13 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
 
     /**
      * 执行命令
-     * @param cmd   命令
+     *
+     * @param cmd 命令
      * @return
      * @throws IOException
      * @throws InterruptedException
      */
-    public static boolean doCmd(String cmd) throws IOException,InterruptedException {
+    public boolean doCmd(String cmd) throws IOException, InterruptedException {
         return ExecuteCmdUtil.executeCmdSingle(cmd);
     }
 

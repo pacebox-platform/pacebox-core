@@ -563,7 +563,8 @@ public class FileUtil {
         InputStream in = null;
         try {
             in = openInputStream(file);
-            return IOUtil.toByteArray(in); // Do NOT use file.length() - see IO-453
+            // Do NOT use file.length() - see IO-453
+            return IOUtil.toByteArray(in);
         } finally {
             IOUtil.close(in);
         }
@@ -980,7 +981,7 @@ public class FileUtil {
         List<File> fileList = new ArrayList<>();
         for (File file : files) {
             fileList.add(file);
-            if(file.isDirectory() && recursion) {
+            if (file.isDirectory() && recursion) {
                 List<File> list = getFileList(file, recursion);
                 fileList.addAll(list);
             }

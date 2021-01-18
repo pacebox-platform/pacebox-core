@@ -62,6 +62,7 @@ public interface BaseCompress<T extends BaseCompressHandler> {
      * @param destFile  压缩文件
      * @param cover     是否覆盖
      * @throws IOException
+     * @throws InterruptedException
      */
     void compress(String sourcePath, String destFile, boolean cover) throws IOException, InterruptedException;
 

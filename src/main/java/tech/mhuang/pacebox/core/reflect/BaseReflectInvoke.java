@@ -33,6 +33,11 @@ public interface BaseReflectInvoke {
         }
     };
 
+    /**
+     * 检查类型并应答
+     * @param obj 检查的数据
+     * @return 返回对应类型
+     */
     default Class<?> checkType(Object obj) {
         if (CONST_TYPES.containsKey(obj.getClass())) {
             return CONST_TYPES.get(obj.getClass());
@@ -41,6 +46,11 @@ public interface BaseReflectInvoke {
         }
     }
 
+    /**
+     * 检查类型并应答
+     * @param params 检查的数据
+     * @return 返回对应类型数组
+     */
     default Class<?>[] getClasses(Object[] params) {
         Class<?>[] clazzes = new Class[params.length];
         int index = 0;
