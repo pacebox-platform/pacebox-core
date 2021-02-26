@@ -10,13 +10,13 @@ public interface CmdCompressHandler extends BaseCompressHandler {
 
     /**
      * 获取命令程序所在文件夹路径
-     * @return
+     * @return 路径
      */
     String getCmdDir();
 
     /**
      * 设置命令程序所在文件夹路径
-     * @param cmdDir
+     * @param cmdDir 路径
      */
     void setCmdDir(String cmdDir);
 

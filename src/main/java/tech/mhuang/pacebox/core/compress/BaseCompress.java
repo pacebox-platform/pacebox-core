@@ -61,8 +61,8 @@ public interface BaseCompress<T extends BaseCompressHandler> {
      * @param sourcePath    源文件/文件夹路径
      * @param destFile  压缩文件
      * @param cover     是否覆盖
-     * @throws IOException
-     * @throws InterruptedException
+     * @throws IOException IOException
+     * @throws InterruptedException InterruptedException
      */
     void compress(String sourcePath, String destFile, boolean cover) throws IOException, InterruptedException;
 
@@ -72,8 +72,8 @@ public interface BaseCompress<T extends BaseCompressHandler> {
      * @param destFile  压缩文件
      * @param cover     是否覆盖
      * @param key   handler对应的key值
-     * @throws IOException
-     * @throws InterruptedException
+     * @throws IOException IOException
+     * @throws InterruptedException InterruptedException
      */
     void compress(String sourcePath, String destFile, boolean cover, String key) throws IOException, InterruptedException;
 
@@ -83,8 +83,8 @@ public interface BaseCompress<T extends BaseCompressHandler> {
      * @param destDir   解压到文件夹
      * @param cover     是否覆盖
      * @param deep  深度解压（递归）
-     * @throws IOException
-     * @throws InterruptedException
+     * @throws IOException IOException
+     * @throws InterruptedException InterruptedException
      */
     void decompress(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException, InterruptedException;
 
@@ -95,8 +95,8 @@ public interface BaseCompress<T extends BaseCompressHandler> {
      * @param cover     是否覆盖
      * @param deep  深度解压（递归）
      * @param key   handler对应的key值
-     * @throws IOException
-     * @throws InterruptedException
+     * @throws IOException IOException
+     * @throws InterruptedException InterruptedException
      */
     void decompress(String sourceFile, String destDir, boolean cover, boolean deep, String key) throws IOException, InterruptedException;
 

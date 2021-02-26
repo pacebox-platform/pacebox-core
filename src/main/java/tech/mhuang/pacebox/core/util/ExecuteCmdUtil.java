@@ -47,8 +47,8 @@ public class ExecuteCmdUtil {
      * 执行简单的命令
      * @param cmd   命令
      * @return  是否执行成功
-     * @throws IOException
-     * @throws InterruptedException
+     * @throws IOException IOException
+     * @throws InterruptedException InterruptedException
      */
     public static boolean executeCmdSingle(String cmd) throws IOException,InterruptedException {
         Runtime rt = Runtime.getRuntime();
@@ -62,7 +62,7 @@ public class ExecuteCmdUtil {
      * 执行命令，返回执行的线程
      * @param cmd   命令
      * @return  Process
-     * @throws IOException
+     * @throws IOException IOException
      */
     public static Process executeCmdProcess(String cmd) throws IOException {
         Runtime rt = Runtime.getRuntime();
@@ -73,7 +73,7 @@ public class ExecuteCmdUtil {
      * 执行线程输出的信息
      * @param ps    执行线程
      * @return  String 线程输出的信息
-     * @throws IOException
+     * @throws IOException IOException
      */
     public static String processOutput(Process ps) throws IOException {
         InputStream is = ps.getInputStream();
@@ -84,7 +84,7 @@ public class ExecuteCmdUtil {
      * 执行线程输出的错误信息
      * @param ps    执行线程
      * @return String 线程输出的错误信息
-     * @throws IOException
+     * @throws IOException IOException
      */
     public static String processErrOutput(Process ps) throws IOException {
         InputStream err = ps.getErrorStream();
@@ -94,8 +94,8 @@ public class ExecuteCmdUtil {
     /**
      * 向执行线程中输入信息
      * @param ps    执行线程
-     * @param input
-     * @throws IOException
+     * @param input 输入命令
+     * @throws IOException IOException
      */
     public static void processInput(Process ps, String input) throws IOException {
         OutputStream os = ps.getOutputStream();
@@ -106,7 +106,7 @@ public class ExecuteCmdUtil {
      * 等待执行线程完毕并返回状态，执行失败自动关闭线程
      * @param ps    执行线程
      * @return  线程执行是否成功
-     * @throws InterruptedException
+     * @throws InterruptedException InterruptedException
      */
     public static boolean processWaitForAndDestroy(Process ps) throws InterruptedException {
         if(processWaitFor(ps)) {
@@ -121,7 +121,7 @@ public class ExecuteCmdUtil {
      * 等待执行线程完毕并返回状态
      * @param ps    执行线程
      * @return  线程执行是否成功
-     * @throws InterruptedException
+     * @throws InterruptedException InterruptedException
      */
     public static boolean processWaitFor(Process ps) throws InterruptedException {
         return ps.waitFor() == 0 ? true : false;
@@ -131,7 +131,7 @@ public class ExecuteCmdUtil {
      * 读取执行线程的流数据
      * @param is    输入流
      * @return  String 输入流中的数据字符串
-     * @throws IOException
+     * @throws IOException IOException
      */
     private static String readProcessInputStream(InputStream is) throws IOException {
         try(BufferedReader br = new BufferedReader(new InputStreamReader(is))) {

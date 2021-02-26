@@ -71,8 +71,8 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      * @param sourcePath 源文件/文件夹路径
      * @param destFile   压缩目标文件名
      * @param cover      是否覆盖
-     * @throws IOException
-     * @throws InterruptedException
+     * @throws IOException IOException
+     * @throws InterruptedException InterruptedException
      */
     public void rarCmd(String sourcePath, String destFile, boolean cover) throws IOException, InterruptedException {
         String cmd = buildRarCmd(sourcePath, destFile, cover);
@@ -89,8 +89,8 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      * @param destDir    解压目录
      * @param cover      是否覆盖
      * @param deep       是否深度递归解压
-     * @throws IOException
-     * @throws InterruptedException
+     * @throws IOException  IOException
+     * @throws InterruptedException InterruptedException
      */
     public void unRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException, InterruptedException {
         String cmd = buildUnRarCmd(sourceFile, destDir, cover, deep);
@@ -110,7 +110,7 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      * @param sourcePath 源文件/文件夹路径
      * @param destFile   压缩目标文件名
      * @param cover      是否覆盖
-     * @return
+     * @return 命令
      */
     public String buildRarCmd(String sourcePath, String destFile, boolean cover) {
         StringBuffer cmd = new StringBuffer();
@@ -128,7 +128,7 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      * @param destDir    解压目录
      * @param cover      是否覆盖
      * @param deep       是否深度递归解压
-     * @return
+     * @return 命令
      */
     public String buildUnRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) {
         StringBuffer cmd = new StringBuffer();
@@ -146,9 +146,9 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      * 执行命令
      *
      * @param cmd 命令
-     * @return
-     * @throws IOException
-     * @throws InterruptedException
+     * @return 成功或失败
+     * @throws IOException IOException
+     * @throws InterruptedException InterruptedException
      */
     public boolean doCmd(String cmd) throws IOException, InterruptedException {
         return ExecuteCmdUtil.executeCmdSingle(cmd);

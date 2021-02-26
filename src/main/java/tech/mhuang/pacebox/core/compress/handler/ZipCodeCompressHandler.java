@@ -60,8 +60,8 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @param sourcePath 源文件/文件夹
      * @param destFile   压缩文件
      * @param cover      覆盖原文件
-     * @throws RuntimeException
-     * @throws IOException
+     * @throws RuntimeException RuntimeException
+     * @throws IOException IOException
      */
     public void zip(String sourcePath, String destFile, boolean cover) throws RuntimeException, IOException {
         File source = new File(sourcePath);
@@ -82,8 +82,8 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      *
      * @param sourcePath 源文件/文件夹
      * @param destFile   压缩文件
-     * @throws RuntimeException
-     * @throws IOException
+     * @throws RuntimeException RuntimeException
+     * @throws IOException IOException
      */
     public void zip(File sourcePath, File destFile) throws RuntimeException, IOException {
         try (FileOutputStream fos = new FileOutputStream(destFile);) {
@@ -96,8 +96,8 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      *
      * @param sourcePath 源文件/文件夹
      * @param os         输出流
-     * @throws RuntimeException
-     * @throws IOException
+     * @throws RuntimeException RuntimeException
+     * @throws IOException IOException
      */
     public void zip(File sourcePath, OutputStream os) throws RuntimeException, IOException {
         try (ZipOutputStream zos = new ZipOutputStream(os)) {
@@ -110,8 +110,8 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      *
      * @param sourcePath 源文件/文件夹
      * @param fos        文件输出流
-     * @throws RuntimeException
-     * @throws IOException
+     * @throws RuntimeException RuntimeException
+     * @throws IOException IOException
      */
     public void zip(File sourcePath, FileOutputStream fos) throws RuntimeException, IOException {
         try (ZipOutputStream zos = new ZipOutputStream(fos)) {
@@ -124,7 +124,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      *
      * @param sourcePath 源文件/文件夹
      * @param zos        压缩文件输出流
-     * @throws IOException
+     * @throws IOException IOException
      */
     private void zip(File sourcePath, ZipOutputStream zos) throws IOException {
         zip(sourcePath, sourcePath.getName(), zos);
@@ -136,7 +136,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @param sourcePath 源文件/文件夹
      * @param zipPath    文件在包内部的路径
      * @param zos        压缩文件输出流
-     * @throws IOException
+     * @throws IOException IOException
      */
     private void zip(File sourcePath, String zipPath, ZipOutputStream zos) throws IOException {
         if (sourcePath.isFile()) {
@@ -176,7 +176,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      *
      * @param file 源文件
      * @param zos  ZIP输出流
-     * @throws IOException
+     * @throws IOException IOException
      */
     public void zipFile(File file, ZipOutputStream zos) throws IOException {
         if (file.isFile()) {
@@ -193,7 +193,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @param file    源文件
      * @param zipPath 压缩包内的路径
      * @param zos     ZIP输出流
-     * @throws IOException
+     * @throws IOException IOException
      */
     public void zipFile(File file, String zipPath, ZipOutputStream zos) throws IOException {
         zos.putNextEntry(new ZipEntry(zipPath));
@@ -212,7 +212,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @param destDir    解压后的目标文件夹
      * @param cover      覆盖文件
      * @param deep       深度解压（递归）
-     * @throws IOException
+     * @throws IOException IO异常
      */
     public void unZip(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException {
         unZip(new File(sourceFile), new File(destDir), cover, deep);
@@ -225,7 +225,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @param destDir    解压后的目标文件夹
      * @param cover      覆盖文件
      * @param deep       深度解压（递归）
-     * @throws IOException
+     * @throws IOException IOException
      */
     public void unZip(File sourceFile, File destDir, boolean cover, boolean deep) throws IOException {
         if (!sourceFile.exists()) {

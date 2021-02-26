@@ -121,7 +121,7 @@ public class ZipUtil {
      *
      * @param sourceFilePath    zip源文件
      * @param destDirPath   解压后的目标文件夹
-     * @throws IOException
+     * @throws IOException IOException
      */
     public static void unZip(String sourceFilePath, String destDirPath) throws IOException {
         unZip(new File(sourceFilePath), destDirPath);
@@ -132,7 +132,7 @@ public class ZipUtil {
      *
      * @param sourceFile    zip源文件
      * @param destDirPath   解压后的目标文件夹
-     * @throws IOException
+     * @throws IOException IOException
      */
     public static void unZip(File sourceFile, String destDirPath) throws IOException {
         // 判断源文件是否存在

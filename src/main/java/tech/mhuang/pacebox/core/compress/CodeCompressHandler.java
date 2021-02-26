@@ -16,8 +16,8 @@ public interface CodeCompressHandler extends BaseCompressHandler {
      * 源文件/文件夹压缩成流数据输出
      * @param sourcePath    源文件/文件夹
      * @param os    输出流
-     * @throws RuntimeException
-     * @throws IOException
+     * @throws RuntimeException RuntimeException
+     * @throws IOException IOException
      */
     void compress(File sourcePath, OutputStream os) throws RuntimeException, IOException;
 
