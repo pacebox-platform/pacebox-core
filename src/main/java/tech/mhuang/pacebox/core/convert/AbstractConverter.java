@@ -23,7 +23,7 @@ public abstract class AbstractConverter<T> implements BaseConverter<T> {
         if (ObjectUtil.isEmpty(source)) {
             return defaultValue;
         }
-        if (source instanceof CharSequence && StringUtil.isBlank((CharSequence) source)){
+        if (source instanceof CharSequence && StringUtil.isBlank((CharSequence) source)) {
             return defaultValue;
         }
 

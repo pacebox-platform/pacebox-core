@@ -61,7 +61,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @param destFile   压缩文件
      * @param cover      覆盖原文件
      * @throws RuntimeException RuntimeException
-     * @throws IOException IOException
+     * @throws IOException      IOException
      */
     public void zip(String sourcePath, String destFile, boolean cover) throws RuntimeException, IOException {
         File source = new File(sourcePath);
@@ -83,7 +83,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @param sourcePath 源文件/文件夹
      * @param destFile   压缩文件
      * @throws RuntimeException RuntimeException
-     * @throws IOException IOException
+     * @throws IOException      IOException
      */
     public void zip(File sourcePath, File destFile) throws RuntimeException, IOException {
         try (FileOutputStream fos = new FileOutputStream(destFile);) {
@@ -97,7 +97,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @param sourcePath 源文件/文件夹
      * @param os         输出流
      * @throws RuntimeException RuntimeException
-     * @throws IOException IOException
+     * @throws IOException      IOException
      */
     public void zip(File sourcePath, OutputStream os) throws RuntimeException, IOException {
         try (ZipOutputStream zos = new ZipOutputStream(os)) {
@@ -111,7 +111,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @param sourcePath 源文件/文件夹
      * @param fos        文件输出流
      * @throws RuntimeException RuntimeException
-     * @throws IOException IOException
+     * @throws IOException      IOException
      */
     public void zip(File sourcePath, FileOutputStream fos) throws RuntimeException, IOException {
         try (ZipOutputStream zos = new ZipOutputStream(fos)) {

@@ -71,7 +71,7 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      * @param sourcePath 源文件/文件夹路径
      * @param destFile   压缩目标文件名
      * @param cover      是否覆盖
-     * @throws IOException IOException
+     * @throws IOException          IOException
      * @throws InterruptedException InterruptedException
      */
     public void rarCmd(String sourcePath, String destFile, boolean cover) throws IOException, InterruptedException {
@@ -89,7 +89,7 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      * @param destDir    解压目录
      * @param cover      是否覆盖
      * @param deep       是否深度递归解压
-     * @throws IOException  IOException
+     * @throws IOException          IOException
      * @throws InterruptedException InterruptedException
      */
     public void unRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) throws IOException, InterruptedException {
@@ -147,7 +147,7 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      *
      * @param cmd 命令
      * @return 成功或失败
-     * @throws IOException IOException
+     * @throws IOException          IOException
      * @throws InterruptedException InterruptedException
      */
     public boolean doCmd(String cmd) throws IOException, InterruptedException {

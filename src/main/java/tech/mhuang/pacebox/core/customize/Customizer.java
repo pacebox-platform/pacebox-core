@@ -12,6 +12,7 @@ public interface Customizer<T> {
 
     /**
      * 定制
+     *
      * @param t 具体类
      */
     void customize(T t);

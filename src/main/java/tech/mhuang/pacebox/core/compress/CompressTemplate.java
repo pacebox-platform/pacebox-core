@@ -71,7 +71,7 @@ public class CompressTemplate implements BaseCompress {
     @Override
     public BaseCompressHandler getAutoHandler(String fileName) {
         for (BaseCompressHandler handler : handlerMap.values()) {
-            if(handler.match(fileName)) {
+            if (handler.match(fileName)) {
                 return handler;
             }
         }

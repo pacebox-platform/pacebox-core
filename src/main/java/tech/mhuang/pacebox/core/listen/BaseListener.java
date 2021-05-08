@@ -11,7 +11,7 @@ public interface BaseListener<Request, Response, Context> {
     /**
      * 执行前监听上下文
      *
-     * @param request  请求
+     * @param request 请求
      * @param context 上下文
      */
     void onRequest(Request request, Context context);
@@ -21,9 +21,9 @@ public interface BaseListener<Request, Response, Context> {
      *
      * @param request  请求
      * @param response 应答
-     * @param context 上下文
+     * @param context  上下文
      */
-    void onResponse(Request request,Response response, Context context);
+    void onResponse(Request request, Response response, Context context);
 
     /**
      * 请求异常监听上下文

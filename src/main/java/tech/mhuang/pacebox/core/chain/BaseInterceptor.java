@@ -6,7 +6,7 @@ package tech.mhuang.pacebox.core.chain;
  * @author mhuang
  * @since 1.0.2
  */
-public interface BaseInterceptor<Chain , Response> {
+public interface BaseInterceptor<Chain, Response> {
 
     /**
      * 拦截

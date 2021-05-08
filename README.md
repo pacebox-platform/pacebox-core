@@ -10,10 +10,11 @@ pacebox-core 简易工具包
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
 
 ## 简介
+
 pacebox-core是一个便捷的工具包、该核心core无任何第三方依赖、主要目的是让开发者减少代码、更加专注的开发业务功能等
 
-
 ## 结构
+
 ```
     - async                     异步工具包
     - builder                   建造者包
@@ -38,7 +39,9 @@ pacebox-core是一个便捷的工具包、该核心core无任何第三方依赖�
 ## 安装
 
 ### MAVEN
+
 在pom.xml中加入
+
 ```
     <dependency>
         <groupId>tech.mhuang.pacebox</groupId>
@@ -46,9 +49,13 @@ pacebox-core是一个便捷的工具包、该核心core无任何第三方依赖�
         <version>${laster.version}</version>
     </dependency>
 ```
+
 ### 非MAVEN
+
 下载任意链接
+
 - [Maven中央库1](https://repo1.maven.org/maven2/tech/mhuang/pacebox/pacebox-core/)
 - [Maven中央库2](http://repo2.maven.org/maven2/tech/mhuang/pacebox/pacebox-core/)
+
 > 注意
 > pacebox只支持jdk1.8以上的版本

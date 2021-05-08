@@ -30,7 +30,7 @@ public class ObjectUtil {
         if (current == compare) {
             return true;
         }
-        if(current == null){
+        if (current == null) {
             return false;
         }
         return current.equals(compare);
@@ -48,11 +48,12 @@ public class ObjectUtil {
 
     /**
      * 判断是否不相等
+     *
      * @param current 当前对象
      * @param compare 比较对象
      * @return 是否不相等
      */
     public static Boolean notEquals(Object current, Object compare) {
-        return !equals(current,compare);
+        return !equals(current, compare);
     }
 }

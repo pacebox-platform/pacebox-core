@@ -35,6 +35,7 @@ public interface BaseReflectInvoke {
 
     /**
      * 检查类型并应答
+     *
      * @param obj 检查的数据
      * @return 返回对应类型
      */
@@ -48,6 +49,7 @@ public interface BaseReflectInvoke {
 
     /**
      * 检查类型并应答
+     *
      * @param params 检查的数据
      * @return 返回对应类型数组
      */

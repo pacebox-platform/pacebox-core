@@ -35,7 +35,7 @@ public class BusinessException extends RuntimeException {
         this.message = message;
     }
 
-    public BusinessException(int code, String message,String field) {
+    public BusinessException(int code, String message, String field) {
         super(message);
         this.code = code;
         this.message = message;
@@ -43,7 +43,7 @@ public class BusinessException extends RuntimeException {
     }
 
 
-    public BusinessException(int code,String message,String field,Throwable cause){
+    public BusinessException(int code, String message, String field, Throwable cause) {
         super(message, cause);
         this.code = code;
         this.message = message;
@@ -51,8 +51,8 @@ public class BusinessException extends RuntimeException {
         this.cause = cause;
     }
 
-    public BusinessException(int code,String message,String field,Throwable cause,boolean enableSuppression, boolean writableStackTrace){
-        super(message, cause,enableSuppression,writableStackTrace);
+    public BusinessException(int code, String message, String field, Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
+        super(message, cause, enableSuppression, writableStackTrace);
         this.code = code;
         this.message = message;
         this.field = field;
@@ -66,8 +66,9 @@ public class BusinessException extends RuntimeException {
         this.message = message;
         this.cause = cause;
     }
-    public BusinessException(int code, String message, Throwable cause,boolean enableSuppression, boolean writableStackTrace) {
-        super(message, cause,enableSuppression,writableStackTrace);
+
+    public BusinessException(int code, String message, Throwable cause, boolean enableSuppression, boolean writableStackTrace) {
+        super(message, cause, enableSuppression, writableStackTrace);
         this.code = code;
         this.message = message;
         this.cause = cause;

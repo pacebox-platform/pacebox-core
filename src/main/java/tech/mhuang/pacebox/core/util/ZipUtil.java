@@ -33,15 +33,15 @@ public class ZipUtil {
     /**
      * 压缩成ZIP 方法
      *
-     * @param srcDir 压缩文件夹路径
+     * @param srcDir           压缩文件夹路径
      * @param out              压缩文件输出流
      * @param keepDirStructure 是否保留原来的目录结构,true:保留目录结构;
      *                         false:所有文件跑到压缩包根目录下(注意：不保留目录结构可能会出现同名文件,会压缩失败)
      * @throws RuntimeException 压缩失败会抛出运行时异常
-     * @throws IOException IO异常
+     * @throws IOException      IO异常
      */
     public static void toZip(String srcDir, OutputStream out, boolean keepDirStructure) throws RuntimeException, IOException {
-        try(ZipOutputStream zos = new ZipOutputStream(out);) {
+        try (ZipOutputStream zos = new ZipOutputStream(out);) {
             File sourceFile = new File(srcDir);
             compress(sourceFile, zos, sourceFile.getName(), keepDirStructure);
         }
@@ -51,15 +51,15 @@ public class ZipUtil {
      * 压缩成ZIP 方法
      *
      * @param srcFiles 需要压缩的文件列表
-     * @param out 压缩文件输出流
+     * @param out      压缩文件输出流
      * @throws IOException 压缩失败会抛出运行时异常
      */
     public static void toZip(List<File> srcFiles, OutputStream out) throws IOException {
-        try(ZipOutputStream zos = new ZipOutputStream(out)) {
+        try (ZipOutputStream zos = new ZipOutputStream(out)) {
             for (File srcFile : srcFiles) {
                 zos.putNextEntry(new ZipEntry(srcFile.getName()));
-                try(FileInputStream in = new FileInputStream(srcFile)) {
-                    IOUtil.copyLarge(in,zos);
+                try (FileInputStream in = new FileInputStream(srcFile)) {
+                    IOUtil.copyLarge(in, zos);
                     zos.closeEntry();
                 }
             }
@@ -83,8 +83,8 @@ public class ZipUtil {
             // 向zip输出流中添加一个zip实体，构造器中name为zip实体的文件的名字
             zos.putNextEntry(new ZipEntry(name));
             // copy文件到zip输出流中
-            try(FileInputStream in = new FileInputStream(sourceFile)) {
-                IOUtil.copyLarge(in,zos);
+            try (FileInputStream in = new FileInputStream(sourceFile)) {
+                IOUtil.copyLarge(in, zos);
                 // Complete the entry
                 zos.closeEntry();
             }
@@ -119,8 +119,8 @@ public class ZipUtil {
     /**
      * zip解压
      *
-     * @param sourceFilePath    zip源文件
-     * @param destDirPath   解压后的目标文件夹
+     * @param sourceFilePath zip源文件
+     * @param destDirPath    解压后的目标文件夹
      * @throws IOException IOException
      */
     public static void unZip(String sourceFilePath, String destDirPath) throws IOException {
@@ -130,8 +130,8 @@ public class ZipUtil {
     /**
      * zip解压
      *
-     * @param sourceFile    zip源文件
-     * @param destDirPath   解压后的目标文件夹
+     * @param sourceFile  zip源文件
+     * @param destDirPath 解压后的目标文件夹
      * @throws IOException IOException
      */
     public static void unZip(File sourceFile, String destDirPath) throws IOException {
@@ -140,7 +140,7 @@ public class ZipUtil {
             throw new FileNotFoundException(sourceFile.getPath() + " is not found");
         }
         // 开始解压
-        try(ZipFile zipFile = new ZipFile(sourceFile)) {
+        try (ZipFile zipFile = new ZipFile(sourceFile)) {
             Enumeration<?> entries = zipFile.entries();
             while (entries.hasMoreElements()) {
                 ZipEntry entry = (ZipEntry) entries.nextElement();
@@ -153,14 +153,14 @@ public class ZipUtil {
                     // 如果是文件，就先创建一个文件，然后用io流把内容copy过去
                     File targetFile = new File(destDirPath + "/" + entry.getName());
                     // 保证这个文件的父文件夹必须要存在
-                    if(!targetFile.getParentFile().exists()){
+                    if (!targetFile.getParentFile().exists()) {
                         targetFile.getParentFile().mkdirs();
                     }
                     targetFile.createNewFile();
                     // 将压缩文件内容写入到这个文件中
-                    try(InputStream is = zipFile.getInputStream(entry);
-                        FileOutputStream fos = new FileOutputStream(targetFile)) {
-                        IOUtil.copyLarge(is,fos);
+                    try (InputStream is = zipFile.getInputStream(entry);
+                         FileOutputStream fos = new FileOutputStream(targetFile)) {
+                        IOUtil.copyLarge(is, fos);
                     }
                 }
             }

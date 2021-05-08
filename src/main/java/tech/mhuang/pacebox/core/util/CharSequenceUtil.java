@@ -4,8 +4,8 @@ package tech.mhuang.pacebox.core.util;
  * <p>Operations on {@link CharSequence} that are
  * {@code null} safe.</p>
  *
- * @see CharSequence
  * @author mhuang
+ * @see CharSequence
  * @since 3.0
  */
 public class CharSequenceUtil {
