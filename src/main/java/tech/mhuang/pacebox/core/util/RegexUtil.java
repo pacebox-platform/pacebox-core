@@ -132,7 +132,7 @@ public class RegexUtil {
             return false;
         }
         if (str.trim().length() == 15 || str.trim().length() == 18) {
-            return regular(str, IDCARD);
+            return isMatch(str, IDCARD);
         } else {
             return false;
         }
@@ -158,13 +158,21 @@ public class RegexUtil {
      * @param pattern 匹配模式
      * @return boolean
      */
-    public static boolean regular(String str, String pattern) {
-        if (null == str || str.trim().length() <= 0) {
-            return false;
-        }
+    public static boolean isMatch(String str, String pattern) {
+        return matcher(str, pattern).matches();
+    }
+
+    /**
+     *  正则匹配器
+     *
+     * @param str     匹配的字符串
+     * @param pattern 匹配模式
+     * @return
+     */
+    public static Matcher matcher(String str, String pattern) {
         Pattern p = Pattern.compile(pattern);
         Matcher m = p.matcher(str);
-        return m.matches();
+        return m;
     }
 
 }
