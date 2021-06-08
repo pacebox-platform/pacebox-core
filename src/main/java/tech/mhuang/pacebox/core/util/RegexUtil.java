@@ -121,6 +121,8 @@ public class RegexUtil {
      */
     public static final String STR_NUM = "^[0-9]+$";
 
+
+
     /**
      * 判断字段是否为身份证 符合返回ture
      *
@@ -144,9 +146,8 @@ public class RegexUtil {
      * @param str   匹配的字符串
      * @return boolean
      */
-    public static String filterStr(String str) {
-        Pattern p = Pattern.compile(STR_SPECIAL);
-        Matcher m = p.matcher(str);
+    public static String filterSpecialStr(String str) {
+        Matcher m = matcher(str, STR_SPECIAL);
         return m.replaceAll("").trim();
     }
 
