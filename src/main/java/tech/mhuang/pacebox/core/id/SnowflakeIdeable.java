@@ -5,8 +5,10 @@ import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
 import java.lang.management.ManagementFactory;
+import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
+import java.util.Enumeration;
 
 /**
  * id生成工具类.
@@ -182,13 +184,25 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
      */
     protected long getDatacenterId(long maxDatacenterId) {
         long id = 0L;
+        byte[] mac = null;
         try {
-            InetAddress ip = InetAddress.getLocalHost();
-            NetworkInterface network = NetworkInterface.getByInetAddress(ip);
-            if (ObjectUtil.isEmpty(network)) {
-                id = 1L;
-            } else {
-                byte[] mac = network.getHardwareAddress();
+            Enumeration<NetworkInterface> allNetworkInterfaces = NetworkInterface.getNetworkInterfaces();
+            if(null != allNetworkInterfaces) {
+                while (allNetworkInterfaces.hasMoreElements() && null == mac) {
+                    NetworkInterface networkInterface = allNetworkInterfaces.nextElement();
+                    Enumeration<InetAddress> allInetAddress = networkInterface.getInetAddresses();
+                    if(null != allInetAddress) {
+                        while (allInetAddress.hasMoreElements() && null == mac) {
+                            InetAddress ipAddress = allInetAddress.nextElement();
+                            if (ipAddress != null && ipAddress instanceof Inet4Address) {
+                                NetworkInterface network = NetworkInterface.getByInetAddress(ipAddress);
+                                mac = network.getHardwareAddress();
+                            }
+                        }
+                    }
+                }
+            }
+            if(null != mac) {
                 id = ((0x000000FF & (long) mac[mac.length - 1])
                         | (0x0000FF00 & (((long) mac[mac.length - 2]) << 8))) >> 6;
                 id = id % (maxDatacenterId + 1);
