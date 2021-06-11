@@ -12,64 +12,63 @@ import java.util.regex.Pattern;
 public class RegexUtil {
 
     /**
-     * Email正则表达式="^([a-z0-9A-Z]+[-|\\.]?)+[a-z0-9A-Z]@([a-z0-9A-Z]+(-[a-z0-9A-Z]+)?\\.)+[a-zA-Z]{2,}$";
+     * Email正则表达式
      */
     public static final String EMAIL = "\\w+(\\.\\w+)*@\\w+(\\.\\w+)+";
     /**
-     * 电话号码正则表达式= (^(\d{2,4}[-_－—]?)?\d{3,8}([-_－—]?\d{3,8})?([-_－—]?\d{1,7})?$)|(^0?1[35]\d{9}$)
+     * 电话号码正则表达式
      */
     public static final String PHONE = "(^(\\d{2,4}[-_－—]?)?\\d{3,8}([-_－—]?\\d{3,8})?([-_－—]?\\d{1,7})?$)|(^0?1[35]\\d{9}$)";
     /**
-     * 手机号码正则表达式=^(13[0-9]|14[0-9]|15[0-9]|17[0-9]|18[0-9])\d{8}$
+     * 手机号码正则表达式
      */
     public static final String MOBILE = "^(1[3-9])\\d{9}$";
     /**
-     * Integer正则表达式 ^-?(([1-9]\d*$)|0)
+     * Integer正则表达式
      */
     public static final String INTEGER = "^-?(([1-9]\\d*$)|0)";
     /**
-     * 正整数正则表达式 >=0 ^[1-9]\d*|0$
+     * 正整数正则表达式
      */
     public static final String INTEGER_NEGATIVE = "^[1-9]\\d*|0$";
     /**
-     * 负整数正则表达式 <=0 ^-[1-9]\d*|0$
+     * 负整数正则表达式
      */
     public static final String INTEGER_POSITIVE = "^-[1-9]\\d*|0$";
     /**
-     * Double正则表达式 ^-?([1-9]\d*\.\d*|0\.\d*[1-9]\d*|0?\.0+|0)$
+     * Double正则表达式
      */
     public static final String DOUBLE = "^-?([1-9]\\d*\\.\\d*|0\\.\\d*[1-9]\\d*|0?\\.0+|0)$";
     /**
-     * 正Double正则表达式 >=0  ^[1-9]\d*\.\d*|0\.\d*[1-9]\d*|0?\.0+|0$
+     * 正Double正则表达式
      */
     public static final String DOUBLE_NEGATIVE = "^[1-9]\\d*\\.\\d*|0\\.\\d*[1-9]\\d*|0?\\.0+|0$";
     /**
-     * 负Double正则表达式 <= 0  ^(-([1-9]\d*\.\d*|0\.\d*[1-9]\d*))|0?\.0+|0$
+     * 负Double正则表达式
      */
     public static final String DOUBLE_POSITIVE = "^(-([1-9]\\d*\\.\\d*|0\\.\\d*[1-9]\\d*))|0?\\.0+|0$";
     /**
-     * 年龄正则表达式 ^(?:[1-9][0-9]?|1[01][0-9]|120)$ 匹配0-120岁
+     * 年龄正则表达式 匹配0-120岁
      */
     public static final String AGE = "^(?:[1-9][0-9]?|1[01][0-9]|120)$";
     /**
-     * 邮编正则表达式  [0-9]\d{5}(?!\d) 国内6位邮编
+     * 邮编正则表达式 国内6位邮编
      */
     public static final String CODE = "[0-9]\\d{5}(?!\\d)";
     /**
-     * 匹配由数字、26个英文字母或者下划线组成的字符串 ^\w+$
+     * 匹配由数字、26个英文字母或者下划线组成的字符串
      */
     public static final String STR_ENG_NUM_ = "^\\w+$";
     /**
-     * 匹配由数字和26个英文字母组成的字符串 ^[A-Za-z0-9]+$
+     * 匹配由数字和26个英文字母组成的字符串
      */
     public static final String STR_ENG_NUM = "^[A-Za-z0-9]+";
     /**
-     * 匹配由26个英文字母组成的字符串  ^[A-Za-z]+$
+     * 匹配由26个英文字母组成的字符串
      */
     public static final String STR_ENG = "^[A-Za-z]+$";
     /**
      * 过滤特殊字符串正则
-     * regEx="[`~!@#$%^&*()+=|{}':;',\\[\\].<>/?~！@#￥%……&*（）——+|{}【】‘；：”“’。，、？]";
      */
     public static final String STR_SPECIAL = "[`~!@#$%^&*()+=|{}':;',\\[\\].<>/?~！@#￥%……&*（）——+|{}【】‘；：”“’。，、？]";
     /***
@@ -122,11 +121,10 @@ public class RegexUtil {
     public static final String STR_NUM = "^[0-9]+$";
 
 
-
     /**
      * 判断字段是否为身份证 符合返回ture
      *
-     * @param str   匹配的字符串
+     * @param str 匹配的字符串
      * @return boolean
      */
     public static boolean isIdCard(String str) {
@@ -143,7 +141,7 @@ public class RegexUtil {
     /**
      * 过滤特殊字符串 返回过滤后的字符串
      *
-     * @param str   匹配的字符串
+     * @param str 匹配的字符串
      * @return boolean
      */
     public static String filterSpecialStr(String str) {
@@ -164,11 +162,11 @@ public class RegexUtil {
     }
 
     /**
-     *  正则匹配器
+     * 正则匹配器
      *
      * @param str     匹配的字符串
      * @param pattern 匹配模式
-     * @return
+     * @return 正则
      */
     public static Matcher matcher(String str, String pattern) {
         Pattern p = Pattern.compile(pattern);
