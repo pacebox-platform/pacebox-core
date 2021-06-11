@@ -1,5 +1,6 @@
 package tech.mhuang.pacebox.core.id;
 
+import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.timer.SystemClock;
 import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
@@ -183,7 +184,7 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
      * @return 返回随机数
      */
     protected long getDatacenterId(long maxDatacenterId) {
-        long id = 0L;
+        long id = 1L;
         byte[] mac = null;
         try {
             Enumeration<NetworkInterface> allNetworkInterfaces = NetworkInterface.getNetworkInterfaces();
@@ -208,7 +209,7 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
                 id = id % (maxDatacenterId + 1);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            throw new BusinessException("getDatacenterId:generator id error " , e);
         }
         return id;
     }
@@ -221,5 +222,10 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
     @Override
     public String generateId() {
         return String.valueOf(nextId());
+    }
+
+    public static void main(String[] args) {
+        SnowflakeIdeable id= new SnowflakeIdeable();
+        System.out.println(id.generateId());
     }
 }

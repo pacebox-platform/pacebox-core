@@ -9,7 +9,7 @@ package tech.mhuang.pacebox.core.exception;
 public class BusinessException extends RuntimeException {
 
     private static final long serialVersionUID = 1L;
-
+    
     /**
      * 错误码
      */
@@ -28,6 +28,13 @@ public class BusinessException extends RuntimeException {
      * 异常
      */
     private Throwable cause;
+
+    public BusinessException(String message, Throwable cause) {
+        super(message, cause);
+        this.code = 500;
+        this.message = message;
+        this.cause = cause;
+    }
 
     public BusinessException(int code, String message) {
         super(message);
