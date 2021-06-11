@@ -223,9 +223,4 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
     public String generateId() {
         return String.valueOf(nextId());
     }
-
-    public static void main(String[] args) {
-        SnowflakeIdeable id= new SnowflakeIdeable();
-        System.out.println(id.generateId());
-    }
 }
