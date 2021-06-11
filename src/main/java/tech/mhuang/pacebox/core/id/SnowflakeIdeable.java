@@ -29,7 +29,7 @@ import java.util.Enumeration;
  * 64位ID (42(毫秒)+5(机器ID)+5(业务编码)+12(重复累加))
  *
  * @author mhuang
- * @since 默认提供UUID
+ * @since 1.0.0
  */
 public class SnowflakeIdeable implements BaseIdeable<String> {
 
