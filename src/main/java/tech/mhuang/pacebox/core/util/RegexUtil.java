@@ -12,6 +12,11 @@ import java.util.regex.Pattern;
 public class RegexUtil {
 
     /**
+     * 域名校验
+     */
+    public static final String DOMAIN = "^[0-9a-zA-Z]+[0-9a-zA-Z\\.-]*\\.[a-zA-Z]{2,4}$";
+
+    /**
      * Email正则表达式
      */
     public static final String EMAIL = "\\w+(\\.\\w+)*@\\w+(\\.\\w+)+";

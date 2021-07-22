@@ -134,6 +134,25 @@ public class IOUtil {
 
 
     /**
+     * copy input to out
+     *
+     * @param input    input
+     * @param output   output
+     * @param isClosed isClosed
+     * @throws IOException io
+     * @since 1.0.17
+     */
+    public static void copy(final InputStream input, final OutputStream output, boolean isClosed) throws IOException {
+        try {
+            copy(input, output);
+        } finally {
+            if (isClosed) {
+                close(input, output);
+            }
+        }
+    }
+
+    /**
      * copy inputstream to outputstream default set buffer size 4MB
      *
      * @param input  inputstream
@@ -194,6 +213,8 @@ public class IOUtil {
             output.write(buffer, 0, n);
             count += n;
         }
+        //issue output#flush
+        output.flush();
         return count;
     }
 

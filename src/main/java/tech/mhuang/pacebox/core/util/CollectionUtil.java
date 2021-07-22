@@ -1,8 +1,12 @@
 package tech.mhuang.pacebox.core.util;
 
 
+import tech.mhuang.pacebox.core.exception.BusinessException;
+
+import java.lang.reflect.Constructor;
 import java.util.Collection;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * 集合工具类
@@ -14,6 +18,28 @@ public class CollectionUtil {
 
     private CollectionUtil() {
 
+    }
+
+    /**
+     * 扩容获取对象
+     *
+     * @param clazz    对象
+     * @param capacity 扩容值
+     * @param <T>      对象的类型
+     * @return 对象
+     * @since 1.0.16
+     */
+    public static <T> T capacity(Class<T> clazz, int capacity) {
+        try {
+            Constructor<T> constructor = clazz.getConstructor(int.class);
+            if (Map.class.isAssignableFrom(clazz) || Set.class.isAssignableFrom(clazz)) {
+                //map or set default capacity very
+                capacity = Math.max((int) (capacity / .75f) + 1, 16);
+            }
+            return constructor.newInstance(capacity);
+        } catch (Exception e) {
+            throw new BusinessException(e);
+        }
     }
 
     /**

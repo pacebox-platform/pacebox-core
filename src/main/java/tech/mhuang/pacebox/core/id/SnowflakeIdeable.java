@@ -2,7 +2,6 @@ package tech.mhuang.pacebox.core.id;
 
 import tech.mhuang.pacebox.core.exception.BusinessException;
 import tech.mhuang.pacebox.core.timer.SystemClock;
-import tech.mhuang.pacebox.core.util.ObjectUtil;
 import tech.mhuang.pacebox.core.util.StringUtil;
 
 import java.lang.management.ManagementFactory;
@@ -188,11 +187,11 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
         byte[] mac = null;
         try {
             Enumeration<NetworkInterface> allNetworkInterfaces = NetworkInterface.getNetworkInterfaces();
-            if(null != allNetworkInterfaces) {
+            if (null != allNetworkInterfaces) {
                 while (allNetworkInterfaces.hasMoreElements() && null == mac) {
                     NetworkInterface networkInterface = allNetworkInterfaces.nextElement();
                     Enumeration<InetAddress> allInetAddress = networkInterface.getInetAddresses();
-                    if(null != allInetAddress) {
+                    if (null != allInetAddress) {
                         while (allInetAddress.hasMoreElements() && null == mac) {
                             InetAddress ipAddress = allInetAddress.nextElement();
                             if (ipAddress != null && ipAddress instanceof Inet4Address) {
@@ -203,13 +202,13 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
                     }
                 }
             }
-            if(null != mac) {
+            if (null != mac) {
                 id = ((0x000000FF & (long) mac[mac.length - 1])
                         | (0x0000FF00 & (((long) mac[mac.length - 2]) << 8))) >> 6;
                 id = id % (maxDatacenterId + 1);
             }
         } catch (Exception e) {
-            throw new BusinessException("getDatacenterId:generator id error " , e);
+            throw new BusinessException("getDatacenterId:generator id error ", e);
         }
         return id;
     }

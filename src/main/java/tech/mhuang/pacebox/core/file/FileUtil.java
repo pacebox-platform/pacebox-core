@@ -492,6 +492,16 @@ public class FileUtil {
     /**
      * 删除目录
      *
+     * @param directoryPath 目录路径
+     * @throws IOException 抛出IO异常
+     */
+    public static void deleteDirectory(final String directoryPath) throws IOException {
+        deleteDirectory(new File(directoryPath));
+    }
+
+    /**
+     * 删除目录
+     *
      * @param directory 目录
      * @throws IOException 抛出IO异常
      */

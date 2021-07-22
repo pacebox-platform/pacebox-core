@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.core.dict;
 
 import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * 字典类
@@ -12,6 +13,18 @@ public class BasicDict extends LinkedHashMap<String, Object> {
 
     public BasicDict() {
         super();
+    }
+
+    public BasicDict(int initialCapacity) {
+        super(initialCapacity);
+    }
+
+    public BasicDict(int initialCapacity, float loadFactor) {
+        super(initialCapacity, loadFactor);
+    }
+
+    public BasicDict(Map<String, Object> m) {
+        super(m);
     }
 
     /**
