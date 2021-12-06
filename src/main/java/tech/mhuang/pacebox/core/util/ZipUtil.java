@@ -24,13 +24,6 @@ import java.util.zip.ZipOutputStream;
 public class ZipUtil {
 
     /**
-     * zip 后缀
-     */
-    public static final String RAR_SUFFIX = ".zip";
-
-    private static final int BUFFER_SIZE = 2 * 1024;
-
-    /**
      * 压缩成ZIP 方法
      *
      * @param srcDir           压缩文件夹路径

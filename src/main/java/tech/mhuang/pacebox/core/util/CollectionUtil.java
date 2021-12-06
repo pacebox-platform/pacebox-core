@@ -71,7 +71,7 @@ public class CollectionUtil {
      * @param obj 检查这个数组
      * @return 给定的数组是否为空
      */
-    public static boolean isEmpty(Object[] obj) {
+    public static <T> boolean isEmpty(T[] obj) {
         return obj == null || obj.length == 0;
     }
 
@@ -79,11 +79,25 @@ public class CollectionUtil {
      * 如果提供的数组不为{@code null}或不为空，则返回{@code true}。
      * 否则，请返回{@code false}。
      *
+     * @param <T> 类型
      * @param obj 检查这个obj
      * @return 给定的数组是否不为空
+     * @since 1.1.2
      */
-    public static boolean isNotEmpty(Object[] obj) {
+    public static <T> boolean isNotEmpty(T[] obj) {
         return !isEmpty(obj);
+    }
+
+    /**
+     * 空值默认
+     *
+     * @param array        数组
+     * @param defaultArray 默认数组
+     * @param <T>          类型
+     * @return 给定的数组不为空返回数组，否则返回默认数组
+     */
+    public static <T> T[] defaultEmpty(T[] array, T[] defaultArray) {
+        return isEmpty(array) ? defaultArray : array;
     }
 
     /**
