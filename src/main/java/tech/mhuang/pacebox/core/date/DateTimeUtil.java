@@ -220,8 +220,8 @@ public class DateTimeUtil {
      * @param after  结束日期
      * @return 相差天数, 主要是结束-开始
      */
-    public static int getLocalDateDiffDay(LocalDate before, LocalDate after) {
-        return Period.between(before, after).getDays();
+    public static Long getLocalDateDiffDay(LocalDate before, LocalDate after) {
+        return after.toEpochDay() - before.toEpochDay();
     }
 
     /**
