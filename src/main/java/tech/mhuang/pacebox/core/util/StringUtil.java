@@ -442,4 +442,72 @@ public class StringUtil {
         }
         return str.substring(pos + separator.length());
     }
+
+    /**
+     * 字符串开始是否包含过滤大小写
+     *
+     * @param str    字符串
+     * @param prefix 开始包含的字符串
+     * @return 包含为true，不包含false
+     * @since 1.1.4
+     */
+    public static boolean startsWithIgnoreCase(String str, String prefix) {
+        return (str != null && prefix != null && str.length() >= prefix.length() && str.regionMatches(true, 0, prefix, 0, prefix.length()));
+    }
+
+    /**
+     * 字符串最后是否包含过滤大小写
+     *
+     * @param str    字符串
+     * @param suffix 最后包含的字符串
+     * @return 包含为true，不包含false
+     * @since 1.1.4
+     */
+    public static boolean endsWithIgnoreCase(String str, String suffix) {
+        return (str != null && suffix != null && str.length() >= suffix.length() && str.regionMatches(true, str.length() - suffix.length(), suffix, 0, suffix.length()));
+    }
+
+    /**
+     * 判断字符串中是否有空格
+     *
+     * @param str 字符串
+     * @return 有空格true，没有false
+     * @since 1.1.4
+     */
+    public static boolean containsWhitespace(CharSequence str) {
+        if (isEmpty(str)) {
+            return false;
+        }
+
+        int strLen = str.length();
+        for (int i = 0; i < strLen; i++) {
+            if (Character.isWhitespace(str.charAt(i))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 判断出现的次数
+     *
+     * @param str 字符串
+     * @param sub 截取的子串
+     * @return 次数
+     * @since 1.1.4
+     */
+    public static int countOccurrencesOf(String str, String sub) {
+        if (isEmpty(str) || isEmpty(sub)) {
+            return 0;
+        }
+
+        int count = 0;
+        int pos = 0;
+        int idx;
+        while ((idx = str.indexOf(sub, pos)) != -1) {
+            ++count;
+            pos = idx + sub.length();
+        }
+        return count;
+    }
 }

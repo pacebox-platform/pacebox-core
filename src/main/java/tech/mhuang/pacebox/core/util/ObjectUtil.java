@@ -1,5 +1,7 @@
 package tech.mhuang.pacebox.core.util;
 
+import java.lang.reflect.Array;
+
 /**
  * Object工具类
  *
@@ -44,6 +46,43 @@ public class ObjectUtil {
      */
     public static boolean isNotEmpty(Object object) {
         return !isEmpty(object);
+    }
+
+    /**
+     * 数组下标添加一个元素
+     *
+     * @param array 数组
+     * @param obj   元素
+     * @param <A>   数组的类型
+     * @param <O>   元素的类型
+     * @return 添加后的数组
+     * @since 1.1.4
+     */
+    public static <A, O extends A> A[] addObjectToArray(A[] array, O obj) {
+        Class<?> compType = Object.class;
+        if (array != null) {
+            compType = array.getClass().getComponentType();
+        } else if (obj != null) {
+            compType = obj.getClass();
+        }
+        int newArrLength = (array != null ? array.length + 1 : 1);
+        A[] newArr = (A[]) Array.newInstance(compType, newArrLength);
+        if (array != null) {
+            System.arraycopy(array, 0, newArr, 0, array.length);
+        }
+        newArr[newArr.length - 1] = obj;
+        return newArr;
+    }
+
+    /**
+     * 判断对象是否是数组
+     *
+     * @param obj 对应
+     * @return 若是数组则为true，否则是false
+     * @since 1.1.4
+     */
+    public static boolean isArray(Object obj) {
+        return (obj != null && obj.getClass().isArray());
     }
 
     /**
