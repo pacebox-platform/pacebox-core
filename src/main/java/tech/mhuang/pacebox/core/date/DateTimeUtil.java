@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.Period;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
@@ -76,7 +75,15 @@ public class DateTimeUtil {
         Instant instant = localDate.atStartOfDay().atZone(zone).toInstant();
         return Date.from(instant);
     }
-
+    /**
+     * LocalDate转换成Data、时间取00:00:00
+     *
+     * @param localDateStr 需要转换的localDateStr
+     * @return Date     转换后的Date
+     */
+    public static Date localDateToStartDate(String localDateStr){
+        return localDateToStartDate(LocalDate.parse(localDateStr));
+    }
     /**
      * LocalDate转换成Data、时间取23:59:59
      *
@@ -89,6 +96,15 @@ public class DateTimeUtil {
     }
 
     /**
+     * LocalDate转换成Data、时间取23:59:59
+     *
+     * @param localDateStr 需要转换的localDateStr
+     * @return Date     转换后的Date
+     */
+    public static Date localDateToEndDate(String localDateStr) {
+        return localDateToEndDate(LocalDate.parse(localDateStr));
+    }
+    /**
      * 将字符串按照{@code yyyy-MM-dd HH:mm:ss}转换成LocalDateTime
      *
      * @param dateTimeStr 转换的字符串
@@ -96,6 +112,30 @@ public class DateTimeUtil {
      */
     public static LocalDateTime parseDateTime(String dateTimeStr) {
         return LocalDateTime.parse(dateTimeStr, DatePattern.NORM_DATETIME_FORMAT);
+    }
+
+    /**
+     * 将字符串按照{@code yyyy-MM-dd HH:mm:ss}转换成LocalDateTime
+     *
+     * @param dateTimeStr 转换的字符串
+     * @param datePattern 转换规则
+     * @return LocalDateTime 转换后的LocalDateTime对象
+     * @since 1.1.4
+     */
+    public static LocalDateTime parseDateTime(String dateTimeStr, String datePattern) {
+        return LocalDateTime.parse(dateTimeStr, DateTimeFormatter.ofPattern(datePattern));
+    }
+
+    /**
+     * 将字符串按照{@code yyyy-MM-dd HH:mm:ss}转换成LocalDateTime
+     *
+     * @param dateTimeStr 转换的字符串
+     * @param formatter   转换规则
+     * @return LocalDateTime 转换后的LocalDateTime对象
+     * @since 1.1.4
+     */
+    public static LocalDateTime parseDateTime(String dateTimeStr, DateTimeFormatter formatter) {
+        return LocalDateTime.parse(dateTimeStr, formatter);
     }
 
 

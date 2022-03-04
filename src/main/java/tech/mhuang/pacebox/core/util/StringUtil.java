@@ -510,4 +510,16 @@ public class StringUtil {
         }
         return count;
     }
+
+    /**
+     * 获取参数不为空值
+     *
+     * @param str          值
+     * @param defaultValue 默认值
+     * @return 参数结果
+     * @since 1.1.4
+     */
+    public static String blankToDefault(String str, String defaultValue) {
+        return isBlank(str) ? defaultValue : str;
+    }
 }
