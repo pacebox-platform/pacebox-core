@@ -20,6 +20,7 @@ public class DefaultReflectInvoke implements BaseReflectInvoke {
      * @param clazz      调用的class类
      * @param methodName 调用的方法
      * @param params     调用的参数
+     * @param <T> 参数接收类型
      * @return 返回类型
      * @throws NoSuchMethodException     没有找到方法异常
      * @throws SecurityException         安全异常
@@ -53,6 +54,7 @@ public class DefaultReflectInvoke implements BaseReflectInvoke {
      * @param clazzName  调用的class类的全路径
      * @param methodName 调用的方法
      * @param params     调用的参数
+     * @param <T> 参数接收类型
      * @return 返回类型
      * @throws NoSuchMethodException     没有找到方法异常
      * @throws SecurityException         安全异常

@@ -69,6 +69,7 @@ public class CollectionUtil {
      * 否则，请返回{@code false}。
      *
      * @param obj 检查这个数组
+     * @param <T> 数组类型
      * @return 给定的数组是否为空
      */
     public static <T> boolean isEmpty(T[] obj) {

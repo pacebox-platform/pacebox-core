@@ -42,13 +42,12 @@ public class BasicDict extends LinkedHashMap<String, Object> {
     /**
      * 根据键获取对应字典的值.
      *
-     * @param key   键
-     * @param clazz 转换后值的class
-     * @param <T>   转换后值的类型
+     * @param key 键
+     * @param <T> 转换后值的类型
      * @return 转换后的对象
      */
-    public <T> T get(String key, Class<T> clazz) {
-        return get(key, null, clazz);
+    public <T> T get(String key) {
+        return get(key, null);
     }
 
     /**
@@ -56,12 +55,10 @@ public class BasicDict extends LinkedHashMap<String, Object> {
      *
      * @param key          键
      * @param defaultValue 默认值
-     * @param clazz        转换后值的class
      * @param <T>          转换后值的类型
      * @return 转换后的对象
      */
-    public <T> T get(String key, Object defaultValue, Class<T> clazz) {
-        Object value = super.getOrDefault(key, defaultValue);
-        return (T) value;
+    public <T> T get(String key, Object defaultValue) {
+        return (T) super.getOrDefault(key, defaultValue);
     }
 }
