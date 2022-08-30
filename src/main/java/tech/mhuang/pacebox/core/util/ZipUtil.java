@@ -12,6 +12,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
 import java.util.Enumeration;
 import java.util.List;
 import java.util.zip.ZipEntry;
@@ -130,12 +131,37 @@ public class ZipUtil {
      * @throws IOException IOException
      */
     public static void unZip(File sourceFile, String destDirPath) throws IOException {
+        unZip(sourceFile, destDirPath, false);
+    }
+
+    /**
+     * zip解压
+     *
+     * @param sourceFilePath    zip源文件路径
+     * @param destDirPath   解压后的目标文件夹
+     * @param deep  是否深度解压
+     * @throws IOException  IOException
+     */
+    public static void unZip(String sourceFilePath, String destDirPath, boolean deep) throws IOException {
+        unZip(new File(sourceFilePath), destDirPath, deep);
+    }
+
+    /**
+     * zip解压
+     *
+     * @param sourceFile    zip源文件
+     * @param destDirPath   解压后的目标文件夹
+     * @param deep  是否深度解压
+     * @throws IOException
+     */
+    public static void unZip(File sourceFile, String destDirPath, boolean deep) throws IOException {
         // 判断源文件是否存在
         if (!sourceFile.exists()) {
             throw new FileNotFoundException(sourceFile.getPath() + " is not found");
         }
         // 开始解压
         try (ZipFile zipFile = new ZipFile(sourceFile)) {
+            List<File> zips = new ArrayList<>();
             Enumeration<?> entries = zipFile.entries();
             while (entries.hasMoreElements()) {
                 ZipEntry entry = (ZipEntry) entries.nextElement();
@@ -147,6 +173,10 @@ public class ZipUtil {
                 } else {
                     // 如果是文件，就先创建一个文件，然后用io流把内容copy过去
                     File targetFile = new File(destDirPath + "/" + entry.getName());
+                    // 如果是zip文件，则放入zips文件列表，用于后续做递归解压
+                    if (entry.getName().toLowerCase().endsWith(".zip") && deep) {
+                        zips.add(targetFile);
+                    }
                     // 保证这个文件的父文件夹必须要存在
                     if (!targetFile.getParentFile().exists()) {
                         targetFile.getParentFile().mkdirs();
@@ -156,6 +186,14 @@ public class ZipUtil {
                     try (InputStream is = zipFile.getInputStream(entry); FileOutputStream fos = new FileOutputStream(targetFile)) {
                         IOUtil.copyLarge(is, fos);
                     }
+                }
+            }
+            // 递归解压
+            if(zips.size() > 0 && deep) {
+                for (File zip : zips) {
+                    Integer index = zip.getPath().lastIndexOf(".");
+                    String path = zip.getPath().substring(0, index);
+                    unZip(zip, path, deep);
                 }
             }
         }

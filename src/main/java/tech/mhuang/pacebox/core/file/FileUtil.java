@@ -18,7 +18,9 @@ import java.net.URLConnection;
 import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * 文件工具类.
@@ -1034,4 +1036,40 @@ public class FileUtil {
             CheckAssert.check(!file.exists(), String.format("文件'%s'不存在", file));
         }
     }
+
+    /**
+     * 文件批量重命名
+     *
+     * @param pathMap   文件路径映射（键为源文件路径，值为新文件名字）
+     */
+    public static void reNameFile(Map<String, String> pathMap) {
+        if(CollectionUtil.isNotEmpty(pathMap)) {
+            pathMap.forEach((key, value)->{
+                reNameFile(key, value);
+            });
+        }
+    }
+
+    /**
+     * 文件重命名
+     *
+     * @param path      文件路径
+     * @param newName   新文件名字
+     */
+    public static void reNameFile(String path, String newName) {
+        File file = new File(path);
+        reNameFile(file, newName);
+    }
+
+    /**
+     * 文件重命名
+     *
+     * @param file  文件
+     * @param newName   新文件名字
+     */
+    public static void reNameFile(File file, String newName) {
+        checkFileRequired(file, true);
+        file.renameTo(new File(file.getParent() + File.separator + newName));
+    }
+
 }
