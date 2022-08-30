@@ -22,6 +22,27 @@ public class ChainAdapter<Request, Response> implements BaseChain<Request, Respo
 
 
     @Override
+    public void add(BaseInterceptor<BaseChain<Request, Response>, Response> interceptor) {
+        interceptors.add(interceptor);
+    }
+
+    @Override
+    public void add(BaseInterceptor<BaseChain<Request, Response>, Response> interceptor, int index) {
+        interceptors.add(index, interceptor);
+    }
+
+    @Override
+    public void reset(List<BaseInterceptor<BaseChain<Request, Response>, Response>> baseInterceptors) {
+        interceptors.clear();
+        interceptors.addAll(baseInterceptors);
+    }
+
+    @Override
+    public void reset() {
+        interceptors.clear();
+    }
+
+    @Override
     public Request request() {
         return request;
     }

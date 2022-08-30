@@ -11,6 +11,9 @@
  * <li>{@link tech.mhuang.pacebox.core.util.CharSequenceUtil} 字符序列工具类</li>
  * <li>{@link tech.mhuang.pacebox.core.util.ZipUtil} zip压缩文件工具类</li>
  * <li>{@link tech.mhuang.pacebox.core.util.RegexUtil} 常用正则工具类</li>
+ * <li>{@link tech.mhuang.pacebox.core.util.HexUtil} 16进制工具类</li>
+ * <li>{@link tech.mhuang.pacebox.core.util.ClassLoaderUtil} ClassLoader工具类</li>
+ * <li>{@link tech.mhuang.pacebox.core.util.ServiceLoaderUtil} ServiceLoader工具类</li>
  * </ul>
  *
  * @author mhuang

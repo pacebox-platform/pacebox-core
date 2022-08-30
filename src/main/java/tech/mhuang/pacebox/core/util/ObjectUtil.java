@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.core.util;
 
 import java.lang.reflect.Array;
+import java.util.function.Supplier;
 
 /**
  * Object工具类
@@ -94,5 +95,65 @@ public class ObjectUtil {
      */
     public static Boolean notEquals(Object current, Object compare) {
         return !equals(current, compare);
+    }
+
+    /**
+     * 如果数据为空则取根据函数获取
+     * @param data 数据
+     * @param defaultSupplier 默认值
+     * @return 结果
+     * @param <T> 类型
+     * @since 1.1.6
+     */
+    public static <T> T ifNullDefault(T data, Supplier<? extends T> defaultSupplier) {
+        if(isEmpty(data)){
+            return defaultSupplier.get();
+        }
+        return data;
+    }
+    /**
+     * 如果数据为空则取默认函数、否则根据函数获取
+     * @param data 数据
+     * @param handle 函数
+     * @param defualtSupplier 默认函数
+     * @return 结果
+     * @param <T> 类型
+     * @since 1.1.6
+     */
+    public static <T> T ifNullDefault(String data, Supplier<? extends T> handle, Supplier<? extends T> defualtSupplier) {
+        if (ObjectUtil.isNotEmpty(data)) {
+            return handle.get();
+        }
+        return defualtSupplier.get();
+    }
+
+    /**
+     * 如果数据为空则取默认值、否则根据函数获取
+     * @param data 数据
+     * @param handle 函数
+     * @param defaultValue 默认值
+     * @return 结果
+     * @param <T> 类型
+     * @since 1.1.6
+     */
+    public static <T> T ifNullDefault(String data, Supplier<? extends T> handle, final T defaultValue) {
+        if (ObjectUtil.isNotEmpty(data)) {
+            return handle.get();
+        }
+        return defaultValue;
+    }
+    /**
+     * 如果数据为空则取默认值
+     * @param data 数据
+     * @param defaultData 默认值
+     * @return 结果
+     * @param <T> 类型
+     * @since 1.1.6
+     */
+    public static <T> T ifNullDefault(T data,final T defaultData) {
+        if(isEmpty(data)){
+            return defaultData;
+        }
+        return data;
     }
 }

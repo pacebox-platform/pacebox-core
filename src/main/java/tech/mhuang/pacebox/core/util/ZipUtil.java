@@ -1,5 +1,8 @@
 package tech.mhuang.pacebox.core.util;
 
+import tech.mhuang.pacebox.core.compress.DynamicFile;
+import tech.mhuang.pacebox.core.compress.DynamicRenameFile;
+import tech.mhuang.pacebox.core.compress.RenameFile;
 import tech.mhuang.pacebox.core.io.IOUtil;
 
 import java.io.File;
@@ -70,8 +73,7 @@ public class ZipUtil {
      *                         false:所有文件跑到压缩包根目录下(注意：不保留目录结构可能会出现同名文件,会压缩失败)
      * @throws Exception
      */
-    private static void compress(File sourceFile, ZipOutputStream zos, String name,
-                                 boolean keepDirStructure) throws IOException {
+    private static void compress(File sourceFile, ZipOutputStream zos, String name, boolean keepDirStructure) throws IOException {
         if (sourceFile.isFile()) {
             // 向zip输出流中添加一个zip实体，构造器中name为zip实体的文件的名字
             zos.putNextEntry(new ZipEntry(name));
@@ -151,8 +153,7 @@ public class ZipUtil {
                     }
                     targetFile.createNewFile();
                     // 将压缩文件内容写入到这个文件中
-                    try (InputStream is = zipFile.getInputStream(entry);
-                         FileOutputStream fos = new FileOutputStream(targetFile)) {
+                    try (InputStream is = zipFile.getInputStream(entry); FileOutputStream fos = new FileOutputStream(targetFile)) {
                         IOUtil.copyLarge(is, fos);
                     }
                 }
@@ -160,4 +161,50 @@ public class ZipUtil {
         }
     }
 
+
+    /**
+     * 动态文件列表转output
+     *
+     * @param dynamicFileList 动态文件列表
+     * @param os              output
+     * @since 1.1.6
+     */
+    public static void toDynamicZip(List<DynamicFile> dynamicFileList, OutputStream os) {
+        try (ZipOutputStream zos = new ZipOutputStream(os)) {
+            for (DynamicFile fileDTO : dynamicFileList) {
+                for (File srcFile : fileDTO.getFileList()) {
+                    zos.putNextEntry(new ZipEntry(File.separator + fileDTO.getDirName() + File.separator + srcFile.getName()));
+                    try (FileInputStream in = new FileInputStream(srcFile)) {
+                        IOUtil.copyLarge(in, zos);
+                        zos.closeEntry();
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    /**
+     * 动态重命名文件列表转转output
+     *
+     * @param dynamicRenameFileList 动态重命名文件列表
+     * @param os                    output
+     * @since 1.1.6
+     */
+    public static void toDynamicRenameZip(List<DynamicRenameFile> dynamicRenameFileList, OutputStream os) {
+        try (ZipOutputStream zos = new ZipOutputStream(os)) {
+            for (DynamicRenameFile fileDTO : dynamicRenameFileList) {
+                for (RenameFile renameFile : fileDTO.getFileList()) {
+                    zos.putNextEntry(new ZipEntry(fileDTO.getDirName() + File.separator + renameFile.getRename()));
+                    try (FileInputStream in = new FileInputStream(renameFile.getFile())) {
+                        IOUtil.copyLarge(in, zos);
+                        zos.closeEntry();
+                    }
+                }
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 }

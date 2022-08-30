@@ -75,15 +75,17 @@ public class DateTimeUtil {
         Instant instant = localDate.atStartOfDay().atZone(zone).toInstant();
         return Date.from(instant);
     }
+
     /**
      * LocalDate转换成Data、时间取00:00:00
      *
      * @param localDateStr 需要转换的localDateStr
      * @return Date     转换后的Date
      */
-    public static Date localDateToStartDate(String localDateStr){
+    public static Date localDateToStartDate(String localDateStr) {
         return localDateToStartDate(LocalDate.parse(localDateStr));
     }
+
     /**
      * LocalDate转换成Data、时间取23:59:59
      *
@@ -104,6 +106,7 @@ public class DateTimeUtil {
     public static Date localDateToEndDate(String localDateStr) {
         return localDateToEndDate(LocalDate.parse(localDateStr));
     }
+
     /**
      * 将字符串按照{@code yyyy-MM-dd HH:mm:ss}转换成LocalDateTime
      *
@@ -229,6 +232,31 @@ public class DateTimeUtil {
         IntStream.range(1, 7).boxed().forEachOrdered(begin -> list.add(beginDate.plusDays(begin)));
         return list;
     }
+
+    /**
+     * date转字符串
+     *
+     * @param date   date
+     * @param format format
+     * @return 结果集
+     * @since 1.1.6
+     */
+    public static String format(Date date, String format) {
+        return fromDateTime(DateTimeUtil.dateToLocalDateTime(date), format);
+    }
+
+    /**
+     * date转字符串
+     *
+     * @param date   date
+     * @param format format
+     * @return 结果集
+     * @since 1.1.6
+     */
+    public static String format(Date date, DateTimeFormatter format) {
+        return fromDateTime(DateTimeUtil.dateToLocalDateTime(date), format);
+    }
+
 
     /**
      * 获取某天当前一个月的日期
