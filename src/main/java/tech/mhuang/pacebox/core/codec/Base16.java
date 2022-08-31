@@ -19,7 +19,7 @@ public class Base16 implements Encoder<byte[], char[]>, Decoder<CharSequence, by
     /**
      * 是否小写
      *
-     * @param lowerCase
+     * @param lowerCase 是否小写
      */
     public Base16(boolean lowerCase) {
         this.alphabets = (lowerCase ? "0123456789abcdef" : "0123456789ABCDEF").toCharArray();

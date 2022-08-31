@@ -4,8 +4,8 @@ package tech.mhuang.pacebox.core.codec;
 import java.util.Arrays;
 
 /**
+ * base36编码
  * @author mhuang
- * @TODO
  * @since 1.1.6
  */
 public class Base32 implements Encoder<byte[], String>, Decoder<CharSequence, byte[]> {

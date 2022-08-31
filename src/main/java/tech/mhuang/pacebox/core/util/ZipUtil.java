@@ -152,7 +152,7 @@ public class ZipUtil {
      * @param sourceFile    zip源文件
      * @param destDirPath   解压后的目标文件夹
      * @param deep  是否深度解压
-     * @throws IOException
+     * @throws IOException IO异常
      */
     public static void unZip(File sourceFile, String destDirPath, boolean deep) throws IOException {
         // 判断源文件是否存在
