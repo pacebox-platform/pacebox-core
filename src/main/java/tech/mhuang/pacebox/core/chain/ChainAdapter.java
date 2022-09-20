@@ -49,7 +49,7 @@ public class ChainAdapter<Request, Response> implements BaseChain<Request, Respo
 
     @Override
     public Response proceed(Request request) {
-        ChainAdapter<Request, Response> next = new ChainAdapter(interceptors, index + 1, request);
+        ChainAdapter<Request, Response> next = new ChainAdapter<>(interceptors, index + 1, request);
         BaseInterceptor<BaseChain<Request, Response>, Response> interceptor = interceptors.get(index);
         return interceptor.interceptor(next);
     }

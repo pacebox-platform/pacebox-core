@@ -3,7 +3,6 @@ package tech.mhuang.pacebox.core.clone;
 /**
  * 拷贝接口
  *
- * @param T 拷贝后的对象
  * @author mhuang
  * @since 1.0.0
  */

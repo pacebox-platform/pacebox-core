@@ -83,7 +83,6 @@ public class StringUtil {
                     return false;
                 }
             }
-
             return true;
         } else {
             return true;
@@ -165,8 +164,7 @@ public class StringUtil {
         }
         final Object first = iterator.next();
         if (!iterator.hasNext()) {
-            final String result = String.valueOf(first);
-            return result;
+            return String.valueOf(first);
         }
 
         // two or more elements

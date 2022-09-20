@@ -5,7 +5,6 @@ import java.util.concurrent.ExecutionException;
 /**
  * 观察者接口
  *
- * @param T 代表请求的数据类型
  * @author mhuang
  * @since 1.0.0
  */
