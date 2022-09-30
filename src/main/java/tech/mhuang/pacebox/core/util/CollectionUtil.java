@@ -5,8 +5,12 @@ import tech.mhuang.pacebox.core.exception.BusinessException;
 
 import java.lang.reflect.Constructor;
 import java.util.Collection;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * 集合工具类
@@ -41,6 +45,170 @@ public class CollectionUtil {
             throw new BusinessException(e);
         }
     }
+
+
+    /**
+     * 获取子集map对象
+     *
+     * @param map  map
+     * @param keys 子级可能的keys
+     * @param <K>  map的key类型
+     * @param <V>  map的value类型
+     * @return 结果集
+     * @since 1.1.7
+     */
+    public static <K, V> Map<K, V> getSubKeys(Map<K, V> map, K... keys) {
+        return getSubKeys(map, Stream.of(keys).collect(Collectors.toSet()));
+    }
+
+    /**
+     * 获取子集map对象
+     *
+     * @param map  map
+     * @param keys 子级可能的keys
+     * @param <K>  map的key类型
+     * @param <V>  map的value类型
+     * @return 结果集
+     * @since 1.1.7
+     */
+    public static <K, V> Map<K, V> getSubKeys(Map<K, V> map, Iterable<K> keys) {
+        Map<K, V> resultMap = capacity(LinkedHashMap.class, 20);
+        for (K key : keys) {
+            if (map.containsKey(key)) {
+                resultMap.put(key, map.get(key));
+            }
+        }
+        return resultMap;
+    }
+
+
+    /**
+     * 获取子集map对象不包含key
+     *
+     * @param map  map
+     * @param keys 子级可能的keys
+     * @param <K>  map的key类型
+     * @param <V>  map的value类型
+     * @return 结果集
+     * @since 1.1.7
+     */
+    public static <K, V> Map<K, V> getSubExcludeKeys(Map<K, V> map, K... keys) {
+        return getSubExcludeKeys(map, Stream.of(keys).collect(Collectors.toSet()));
+    }
+
+    /**
+     * 获取子集map对象不包含key
+     *
+     * @param map  map
+     * @param keys 子级可能的keys
+     * @param <K>  map的key类型
+     * @param <V>  map的value类型
+     * @return 结果集
+     * @since 1.1.7
+     */
+    public static <K, V> Map<K, V> getSubExcludeKeys(Map<K, V> map, Iterable<K> keys) {
+        Map<K, V> resultMap = capacity(LinkedHashMap.class, 20);
+        for (K key : keys) {
+            if (!map.containsKey(key)) {
+                resultMap.put(key, map.get(key));
+            }
+        }
+        return resultMap;
+    }
+
+    /**
+     * 删除map中的key
+     *
+     * @param map  map
+     * @param keys key数组
+     * @param <K>  key类型
+     * @param <V>  value类型
+     * @since 1.1.7
+     */
+    public static <K, V> void removeKeys(Map<K, V> map, K... keys) {
+        removeKeys(map, Stream.of(keys).collect(Collectors.toSet()));
+    }
+
+    /**
+     * 删除map中的key
+     *
+     * @param map  map
+     * @param keys key集合
+     * @param <K>  key类型
+     * @param <V>  value类型
+     * @since 1.1.7
+     */
+    public static <K, V> void removeKeys(Map<K, V> map, Iterable<K> keys) {
+        for (K key : keys) {
+            if (map.containsKey(key)) {
+                map.remove(key);
+            }
+        }
+    }
+
+    /**
+     * 根据删除的数据进行元素删除，返回新集合
+     * @param collect 总元素
+     * @param removeCollect 删除的元素
+     * @return 结果集
+     * @param <V> 元素类型
+     * @since 1.1.7
+     */
+    public static <V> Collection<V> removeAll(Collection<V> collect,V... removeCollect){
+        return removeAll(collect,Stream.of(removeCollect).collect(Collectors.toSet()));
+    }
+
+    /**
+     * 根据删除的数据进行元素删除，返回新集合
+     * @param collect 总元素
+     * @param removeCollect 删除的元素
+     * @return 结果集
+     * @param <V> 元素类型
+     * @since 1.1.7
+     */
+    public static <V> Collection<V> removeAll(Collection<V> collect,Collection<V> removeCollect){
+        Set<V> set = new HashSet<>(collect);
+        Set<V> removeSet = new HashSet<>(removeCollect);
+        Collection<V> returnSet = new HashSet<>(removeSet.size());
+        for (V data : set){
+            if(!removeSet.contains(data)){
+                returnSet.add(data);
+            }
+        }
+        return returnSet;
+    }
+    /**
+     * 根据查询的数据进行元素查询，返回新集合
+     * @param collect 总元素
+     * @param removeCollect 查询的元素
+     * @return 结果集
+     * @param <V> 元素类型
+     * @since 1.1.7
+     */
+    public static <V> Collection<V> searchAll(Collection<V> collect,V... removeCollect){
+        return searchAll(collect,Stream.of(removeCollect).collect(Collectors.toSet()));
+    }
+
+    /**
+     * 根据查询的数据进行元素查询，返回新集合
+     * @param collect 总元素
+     * @param removeCollect 查询的元素
+     * @return 结果集
+     * @param <V> 元素类型
+     * @since 1.1.7
+     */
+    public static <V> Collection<V> searchAll(Collection<V> collect,Collection<V> removeCollect){
+        Set<V> set = new HashSet<>(collect);
+        Set<V> removeSet = new HashSet<>(removeCollect);
+        Collection<V> returnSet = new HashSet<>(removeSet.size());
+        for (V data : set){
+            if(removeSet.contains(data)){
+                returnSet.add(data);
+            }
+        }
+        return returnSet;
+    }
+
 
     /**
      * 如果提供的Collection为{@code null}或为空，则返回{@code true}。

@@ -27,8 +27,8 @@ public class Attempt {
      * 包装受检的 Function
      *
      * @param function 受检的 Function
-     * @param <T> t
-     * @param <R> r
+     * @param <T>      t
+     * @param <R>      r
      * @return 非受检的 Function
      */
     public static <T, R> Function<T, R> apply(CheckedFunction<T, R> function) {
@@ -48,8 +48,8 @@ public class Attempt {
      *
      * @param function 受检的 Function
      * @param handler  自定义异常处理
-     * @param <T> t
-     * @param <R> r
+     * @param <T>      t
+     * @param <R>      r
      * @return 非受检的 Function
      */
     public static <T, R> Function<T, R> apply(CheckedFunction<T, R> function, Function<Throwable, R> handler) {
@@ -70,9 +70,9 @@ public class Attempt {
      * 包装受检的 BiFunction
      *
      * @param function 受检的 BiFunction
-     * @param <T> t
-     * @param <U> u
-     * @param <R> r
+     * @param <T>      t
+     * @param <U>      u
+     * @param <R>      r
      * @return 非受检的 BiFunction
      */
     public static <T, U, R> BiFunction<T, U, R> apply(CheckedBiFunction<T, U, R> function) {
@@ -92,9 +92,9 @@ public class Attempt {
      *
      * @param function 受检的 BiFunction
      * @param handler  自定义异常处理
-     * @param <T> t
-     * @param <U> u
-     * @param <R> r
+     * @param <T>      t
+     * @param <U>      u
+     * @param <R>      r
      * @return 非受检的 BiFunction
      */
     public static <T, U, R> BiFunction<T, U, R> apply(CheckedBiFunction<T, U, R> function, Function<Throwable, R> handler) {
@@ -114,7 +114,7 @@ public class Attempt {
      * 包装受检的 Consumer
      *
      * @param consumer 受检的 Consumer
-     * @param <T> t
+     * @param <T>      t
      * @return 非受检的 Consumer
      */
     public static <T> Consumer<T> accept(CheckedConsumer<T> consumer) {
@@ -134,7 +134,7 @@ public class Attempt {
      *
      * @param consumer 受检的 Consumer
      * @param handler  自定义异常处理
-     * @param <T> t
+     * @param <T>      t
      * @return 非受检的 Consumer
      */
     public static <T> Consumer<T> accept(CheckedConsumer<T> consumer, Consumer<Throwable> handler) {
@@ -154,8 +154,8 @@ public class Attempt {
      * 包装受检的 BiConsumer
      *
      * @param biConsumer 受检的 BiConsumer
-     * @param <T> t
-     * @param <U> u
+     * @param <T>        t
+     * @param <U>        u
      * @return 非受检的 BiConsumer
      */
     public static <T, U> BiConsumer<T, U> accept(CheckedBiConsumer<T, U> biConsumer) {
@@ -175,8 +175,8 @@ public class Attempt {
      *
      * @param biConsumer 受检的 BiConsumer
      * @param handler    自定义异常处理
-     * @param <T> t
-     * @param <U> u
+     * @param <T>        t
+     * @param <U>        u
      * @return 非受检的 BiConsumer
      */
     public static <T, U> BiConsumer<T, U> accept(CheckedBiConsumer<T, U> biConsumer, Consumer<Throwable> handler) {
@@ -196,7 +196,7 @@ public class Attempt {
      * 包装受检的 Supplier
      *
      * @param supplier 受检的 Supplier
-     * @param <R> r
+     * @param <R>      r
      * @return 非受检的 Supplier
      */
     public static <R> Supplier<R> supply(CheckedSupplier<R> supplier) {
@@ -216,7 +216,7 @@ public class Attempt {
      *
      * @param supplier 受检的 Supplier
      * @param handler  自定义异常处理
-     * @param <R> r
+     * @param <R>      r
      * @return 非受检的 Supplier
      */
     public static <R> Supplier<R> supply(CheckedSupplier<R> supplier, Function<Throwable, R> handler) {
@@ -230,5 +230,38 @@ public class Attempt {
                 return handler.apply(e);
             }
         };
+    }
+
+    /**
+     * 请求调用应答
+     *
+     * @param request  请求
+     * @param response 应答
+     * @param <T>      请求得类型
+     * @param <R>      应答得类型
+     * @author mhuang
+     * @since 1.1.7
+     */
+    public static <T, R> R invoke(Supplier<T> request, Function<T, R> response) {
+        return response.apply(request.get());
+    }
+
+    /**
+     * 请求调用应答
+     *
+     * @param request  请求
+     * @param response 应答
+     * @param handler  异常处理
+     * @param <T>      请求得类型
+     * @param <R>      应答得类型
+     * @author mhuang
+     * @since 1.1.7
+     */
+    public static <T, R> R invoke(Supplier<T> request, Function<T, R> response, Function<Throwable, R> handler) {
+        try {
+            return response.apply(request.get());
+        } catch (Throwable e) {
+            return handler.apply(e);
+        }
     }
 }
