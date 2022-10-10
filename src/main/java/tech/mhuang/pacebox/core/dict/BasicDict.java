@@ -1,5 +1,7 @@
 package tech.mhuang.pacebox.core.dict;
 
+import tech.mhuang.pacebox.core.check.CheckAssert;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -60,5 +62,18 @@ public class BasicDict extends LinkedHashMap<String, Object> {
      */
     public <T> T get(String key, Object defaultValue) {
         return (T) super.getOrDefault(key, defaultValue);
+    }
+
+    /**
+     * 转换
+     * @param key 对象
+     * @param defaultClass 默认类型
+     * @return 结果
+     * @param <T> 对象得类型
+     * @since 1.1.7
+     */
+    public <T> T get(String key,Class<T> defaultClass){
+        CheckAssert.check(defaultClass, "not class");
+        return (T) super.get(key);
     }
 }
