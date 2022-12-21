@@ -6,7 +6,7 @@ import java.util.regex.Pattern;
 /**
  * 常用的正则表达式工具类
  *
- * @author: yuanhang.huang
+ * @author yuanhang.huang
  * @since 1.0.13
  */
 public class RegexUtil {

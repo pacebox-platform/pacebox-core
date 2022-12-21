@@ -220,12 +220,11 @@ public class StringUtil {
     }
 
     /**
-     * <p>按照顺序比较两个字符串{@link String#compareTo(String)}
+     * <p>按照顺序比较两个字符串{@link String#compareTo(String)}</p>
      *
      * @param str1 要比较的字符串
      * @param str2 要比较的字符串
      * @return &lt;0, 0, &gt;0
-     * , returning :</p>
      * <ul>
      * <li>{@code int = 0}, 如果 {@code str1} 等于 {@code str2} (或两者都为 {@code null})</li>
      * <li>{@code int < 0}, 如果 {@code str1} 小于 {@code str2}</li>
@@ -249,13 +248,12 @@ public class StringUtil {
     }
 
     /**
-     * <p>按照顺序比较两个字符串{@link String#compareTo(String)}
+     * <p>按照顺序比较两个字符串{@link String#compareTo(String)} </p>
      *
      * @param str1       要比较的字符串
      * @param str2       要比较的字符串
      * @param nullIsLess 是否认为{@code null}值小于非{@code null}值
      * @return &lt;0, 0, &gt;0
-     * , returning :</p>
      * <ul>
      * <li>{@code int = 0}, 如果 {@code str1} 等于 {@code str2} (或两者都为 {@code null})</li>
      * <li>{@code int < 0}, 如果 {@code str1} 小于 {@code str2}</li>
