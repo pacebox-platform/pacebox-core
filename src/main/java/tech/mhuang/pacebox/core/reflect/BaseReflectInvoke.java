@@ -1,5 +1,6 @@
 package tech.mhuang.pacebox.core.reflect;
 
+import java.io.Serial;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,7 +21,8 @@ import java.util.TreeMap;
  */
 public interface BaseReflectInvoke {
 
-    Map<Class<?>, Class<?>> CONST_TYPES = new LinkedHashMap<Class<?>, Class<?>>() {
+    Map<Class<?>, Class<?>> CONST_TYPES = new LinkedHashMap<>() {
+        @Serial
         private static final long serialVersionUID = 1L;
 
         {

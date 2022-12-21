@@ -21,7 +21,7 @@ import java.util.stream.IntStream;
  */
 public class DateTimeUtil {
 
-    private static ZoneId zone;
+    private static final ZoneId zone;
 
     static {
         zone = ZoneId.systemDefault();
@@ -61,8 +61,26 @@ public class DateTimeUtil {
      * @return Date 返回转换后的Date对象
      */
     public static Date localDateTimeToDate(LocalDateTime localDateTime) {
-        Instant instant = localDateTime.atZone(zone).toInstant();
-        return Date.from(instant);
+        return Date.from(localDateTimeToInstant(localDateTime));
+    }
+
+    /**
+     *  将LocalDateTime转换成JDK8中的Instant对象
+     * @param localDateTime 需要转换的LocalDateTime对象
+     * @return instant
+     * @since 1.1.8
+     */
+    public static Instant localDateTimeToInstant(LocalDateTime localDateTime){
+        return localDateTime.atZone(zone).toInstant();
+    }
+    /**
+     *  将Date转换成JDK8中的Instant对象
+     * @param date 需要转换的Date对象
+     * @return instant
+     * @since 1.1.8
+     */
+    public static Instant dateToInstant(Date date){
+        return localDateTimeToInstant(dateToLocalDateTime(date));
     }
 
     /**

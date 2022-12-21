@@ -12,7 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class ObFactory {
 
-    private static Map<String, BaseSubject> subjectMap = new ConcurrentHashMap<>();
+    private static final Map<String, BaseSubject> subjectMap = new ConcurrentHashMap<>();
 
     /**
      * 添加主题到工厂中

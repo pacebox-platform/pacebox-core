@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.core.util;
 
 import java.io.UnsupportedEncodingException;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
@@ -34,7 +35,7 @@ public class CryptoUtil {
             throw new IllegalArgumentException("请输入加密算法的名称");
         }
         MessageDigest m = MessageDigest.getInstance(algorithmName);
-        m.update(inputText.getBytes("UTF8"));
+        m.update(inputText.getBytes(StandardCharsets.UTF_8));
         return hex(m.digest());
     }
 
@@ -45,9 +46,9 @@ public class CryptoUtil {
      * @return 16进制字符串
      */
     private static String hex(byte[] arr) {
-        StringBuffer sb = new StringBuffer();
+        StringBuilder sb = new StringBuilder();
         for (byte b : arr) {
-            sb.append(Integer.toHexString((b & 0xFF) | 0x100).substring(1, 3));
+            sb.append(Integer.toHexString((b & 0xFF) | 0x100), 1, 3);
         }
         return sb.toString();
     }

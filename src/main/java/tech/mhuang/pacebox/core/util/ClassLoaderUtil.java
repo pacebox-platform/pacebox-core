@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.core.util;
 
-import java.security.AccessController;
-import java.security.PrivilegedAction;
 
 /**
  * classloader工具类
@@ -38,12 +36,7 @@ public class ClassLoaderUtil {
      * @return 当前线程的class loader
      */
     public static ClassLoader getContextClassLoader() {
-        if (System.getSecurityManager() == null) {
-            return Thread.currentThread().getContextClassLoader();
-        } else {
-            // 绕开权限检查
-            return AccessController.doPrivileged((PrivilegedAction<ClassLoader>) () -> Thread.currentThread().getContextClassLoader());
-        }
+        return Thread.currentThread().getContextClassLoader();
     }
 
     /**
@@ -52,12 +45,6 @@ public class ClassLoaderUtil {
      * @return 系统ClassLoader
      */
     public static ClassLoader getSystemClassLoader() {
-        if (System.getSecurityManager() == null) {
-            return ClassLoader.getSystemClassLoader();
-        } else {
-            // 绕开权限检查
-            return AccessController.doPrivileged(
-                    (PrivilegedAction<ClassLoader>) ClassLoader::getSystemClassLoader);
-        }
+        return ClassLoader.getSystemClassLoader();
     }
 }

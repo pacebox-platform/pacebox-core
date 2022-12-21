@@ -18,12 +18,12 @@ public class CompressTemplate implements BaseCompress {
     /**
      * CompressHandler 集合
      */
-    private static Map<String, BaseCompressHandler> handlerMap = new ConcurrentHashMap<>();
+    private static final Map<String, BaseCompressHandler> handlerMap = new ConcurrentHashMap<>();
 
     /**
      * 单例 CompressTemplate
      */
-    private static CompressTemplate compressTemplate = new CompressTemplate();
+    private static final CompressTemplate compressTemplate = new CompressTemplate();
 
     /**
      * 默认的 CompressHandler

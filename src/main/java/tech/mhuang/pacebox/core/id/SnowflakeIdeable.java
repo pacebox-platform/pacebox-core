@@ -47,11 +47,11 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
     /**
      * 机器ID最大值
      */
-    private final long maxWorkerId = -1L ^ (-1L << workerIdBits);
+    private final long maxWorkerId = ~(-1L << workerIdBits);
     /**
      * 数据中心ID最大值
      */
-    private final long maxDatacenterId = -1L ^ (-1L << datacenterIdBits);
+    private final long maxDatacenterId = ~(-1L << datacenterIdBits);
     /**
      * 毫秒内自增位
      */
@@ -69,7 +69,7 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
      */
     private final long timestampLeftShift = sequenceBits + workerIdBits + datacenterIdBits;
 
-    private final long sequenceMask = -1L ^ (-1L << sequenceBits);
+    private final long sequenceMask = ~(-1L << sequenceBits);
     /**
      * 上次生产id时间戳
      */
@@ -133,11 +133,10 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
         }
         lastTimestamp = timestamp;
         // ID偏移组合生成最终的ID，并返回ID
-        long nextId = ((timestamp - twepoch) << timestampLeftShift)
+
+        return ((timestamp - twepoch) << timestampLeftShift)
                 | (datacenterId << datacenterIdShift)
                 | (workerId << workerIdShift) | sequence;
-
-        return nextId;
     }
 
     private long tilNextMillis(final long lastTimestamp) {
@@ -161,7 +160,7 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
      * @return 返回16位
      */
     protected long getMaxWorkerId(long datacenterId, long maxWorkerId) {
-        StringBuffer mpid = new StringBuffer();
+        StringBuilder mpid = new StringBuilder();
         mpid.append(datacenterId);
         String name = ManagementFactory.getRuntimeMXBean().getName();
         if (StringUtil.isNotBlank(name)) {
@@ -187,18 +186,14 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
         byte[] mac = null;
         try {
             Enumeration<NetworkInterface> allNetworkInterfaces = NetworkInterface.getNetworkInterfaces();
-            if (null != allNetworkInterfaces) {
-                while (allNetworkInterfaces.hasMoreElements() && null == mac) {
-                    NetworkInterface networkInterface = allNetworkInterfaces.nextElement();
-                    Enumeration<InetAddress> allInetAddress = networkInterface.getInetAddresses();
-                    if (null != allInetAddress) {
-                        while (allInetAddress.hasMoreElements() && null == mac) {
-                            InetAddress ipAddress = allInetAddress.nextElement();
-                            if (ipAddress != null && ipAddress instanceof Inet4Address) {
-                                NetworkInterface network = NetworkInterface.getByInetAddress(ipAddress);
-                                mac = network.getHardwareAddress();
-                            }
-                        }
+            while (allNetworkInterfaces.hasMoreElements() && null == mac) {
+                NetworkInterface networkInterface = allNetworkInterfaces.nextElement();
+                Enumeration<InetAddress> allInetAddress = networkInterface.getInetAddresses();
+                while (allInetAddress.hasMoreElements() && null == mac) {
+                    InetAddress ipAddress = allInetAddress.nextElement();
+                    if (ipAddress instanceof Inet4Address) {
+                        NetworkInterface network = NetworkInterface.getByInetAddress(ipAddress);
+                        mac = network.getHardwareAddress();
                     }
                 }
             }

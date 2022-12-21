@@ -41,10 +41,10 @@ public class DefaultReflectInvoke implements BaseReflectInvoke {
         if (params != null && params.length > 0) {
             Class<?>[] clazzes = getClasses(params);
             Method method = clazz.getMethod(methodName, clazzes);
-            return (T) method.invoke(clazz.newInstance(), params);
+            return (T) method.invoke(clazz.getDeclaredConstructor().newInstance(), params);
         } else {
             Method method = clazz.getMethod(methodName);
-            return (T) method.invoke(clazz.newInstance());
+            return (T) method.invoke(clazz.getDeclaredConstructor().newInstance());
         }
     }
 

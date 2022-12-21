@@ -12,7 +12,7 @@ public class LongConverter extends AbstractConverter<Long> {
 
     @Override
     public Long convert(Object source) {
-        if (source instanceof Long || source.getClass() == long.class) {
+        if (source instanceof Long) {
             return (Long) source;
         }
         throw new IllegalArgumentException("原类型无法转换成Integer类型");

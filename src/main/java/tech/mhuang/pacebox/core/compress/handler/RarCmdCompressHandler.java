@@ -113,10 +113,14 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      * @return 命令
      */
     public String buildRarCmd(String sourcePath, String destFile, boolean cover) {
-        StringBuffer cmd = new StringBuffer();
-        cmd = cmd.append(CMD_RAR);
+        StringBuilder cmd = new StringBuilder();
+        cmd.append(CMD_RAR);
         cmd.append(" a -ep1");
-        cmd = cover ? cmd.append(" -o+") : cmd.append(" -o-");
+        if (cover) {
+            cmd.append(" -o+");
+        } else {
+            cmd.append(" -o-");
+        }
         cmd.append(" ").append(destFile).append(" ").append(sourcePath);
         return cmd.toString();
     }
@@ -131,13 +135,17 @@ public class RarCmdCompressHandler implements CmdCompressHandler {
      * @return 命令
      */
     public String buildUnRarCmd(String sourceFile, String destDir, boolean cover, boolean deep) {
-        StringBuffer cmd = new StringBuffer();
-        cmd = cmd.append(CMD_UNRAR);
+        StringBuilder cmd = new StringBuilder();
+        cmd.append(CMD_UNRAR);
         cmd.append(" x");
         if (deep) {
             cmd.append(" -r");
         }
-        cmd = cover ? cmd.append(" -o+") : cmd.append(" -o-");
+        if (cover) {
+            cmd.append(" -o+");
+        } else {
+            cmd.append(" -o-");
+        }
         cmd.append(" ").append(sourceFile).append(" ").append(destDir);
         return cmd.toString();
     }

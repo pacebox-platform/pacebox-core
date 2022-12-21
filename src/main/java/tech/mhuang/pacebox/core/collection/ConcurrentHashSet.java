@@ -62,8 +62,7 @@ public class ConcurrentHashSet<E> extends AbstractSet<E> implements Serializable
      * @param iter {@link Iterable}
      */
     public ConcurrentHashSet(Iterable<E> iter) {
-        if(iter instanceof Collection) {
-            final Collection<E> collection = (Collection<E>)iter;
+        if(iter instanceof final Collection<E> collection) {
             map = new ConcurrentHashMap<>((int)(collection.size() / 0.75f));
             this.addAll(collection);
         }else {

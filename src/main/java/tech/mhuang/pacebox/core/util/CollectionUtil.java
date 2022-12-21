@@ -57,6 +57,7 @@ public class CollectionUtil {
      * @return 结果集
      * @since 1.1.7
      */
+    @SafeVarargs
     public static <K, V> Map<K, V> getSubKeys(Map<K, V> map, K... keys) {
         return getSubKeys(map, Stream.of(keys).collect(Collectors.toSet()));
     }
@@ -92,6 +93,7 @@ public class CollectionUtil {
      * @return 结果集
      * @since 1.1.7
      */
+    @SafeVarargs
     public static <K, V> Map<K, V> getSubExcludeKeys(Map<K, V> map, K... keys) {
         return getSubExcludeKeys(map, Stream.of(keys).collect(Collectors.toSet()));
     }
@@ -125,6 +127,7 @@ public class CollectionUtil {
      * @param <V>  value类型
      * @since 1.1.7
      */
+    @SafeVarargs
     public static <K, V> void removeKeys(Map<K, V> map, K... keys) {
         removeKeys(map, Stream.of(keys).collect(Collectors.toSet()));
     }
@@ -140,9 +143,7 @@ public class CollectionUtil {
      */
     public static <K, V> void removeKeys(Map<K, V> map, Iterable<K> keys) {
         for (K key : keys) {
-            if (map.containsKey(key)) {
-                map.remove(key);
-            }
+            map.remove(key);
         }
     }
 
@@ -154,7 +155,8 @@ public class CollectionUtil {
      * @param <V> 元素类型
      * @since 1.1.7
      */
-    public static <V> Collection<V> removeAll(Collection<V> collect,V... removeCollect){
+    @SafeVarargs
+    public static <V> Collection<V> removeAll(Collection<V> collect, V... removeCollect){
         return removeAll(collect,Stream.of(removeCollect).collect(Collectors.toSet()));
     }
 
@@ -185,7 +187,8 @@ public class CollectionUtil {
      * @param <V> 元素类型
      * @since 1.1.7
      */
-    public static <V> Collection<V> searchAll(Collection<V> collect,V... removeCollect){
+    @SafeVarargs
+    public static <V> Collection<V> searchAll(Collection<V> collect, V... removeCollect){
         return searchAll(collect,Stream.of(removeCollect).collect(Collectors.toSet()));
     }
 

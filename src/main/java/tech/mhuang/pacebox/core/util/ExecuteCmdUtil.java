@@ -131,7 +131,7 @@ public class ExecuteCmdUtil {
      * @throws InterruptedException InterruptedException
      */
     public static boolean processWaitFor(Process ps) throws InterruptedException {
-        return ps.waitFor() == 0 ? true : false;
+        return ps.waitFor() == 0;
     }
 
     /**
@@ -143,7 +143,7 @@ public class ExecuteCmdUtil {
      */
     private static String readProcessInputStream(InputStream is) throws IOException {
         try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
-            StringBuffer sb = new StringBuffer();
+            StringBuilder sb = new StringBuilder();
             String line;
             while ((line = br.readLine()) != null) {
                 sb.append(line).append("\n");

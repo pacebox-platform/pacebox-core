@@ -18,7 +18,7 @@ public class ThreadUtil {
     public static void sleep(long millis) {
         try {
             Thread.sleep(millis);
-        } catch (InterruptedException e) {
+        } catch (InterruptedException ignored) {
         }
     }
 
@@ -31,7 +31,7 @@ public class ThreadUtil {
     public static void sleep(long duration, TimeUnit unit) {
         try {
             Thread.sleep(unit.toMillis(duration));
-        } catch (InterruptedException e) {
+        } catch (InterruptedException ignored) {
         }
     }
 }

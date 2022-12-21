@@ -72,9 +72,6 @@ public class Base16 implements Encoder<byte[], char[]>, Decoder<CharSequence, by
      * 将指定char值转换为Unicode字符串形式，常用于特殊字符（例如汉字）转Unicode形式<br>
      * 转换的字符串如果u后不足4位，则前面用0填充，例如：
      *
-     * <pre>
-     * '你' =》'\u4f60'
-     * </pre>
      *
      * @param ch char值
      * @return Unicode表现形式

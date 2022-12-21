@@ -18,7 +18,6 @@ import java.net.URLConnection;
 import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -273,7 +272,7 @@ public class FileUtil {
             throw new IOException("copy的文件地址相同");
         }
 
-        if (destFile.exists() && destFile.canWrite() == false) {
+        if (destFile.exists() && !destFile.canWrite()) {
             throw new IOException(String.format("目标文件 '%s' 存在但不可写", destFile));
         }
         doCopyFile(srcFile, destFile, upFileDate);
@@ -299,10 +298,10 @@ public class FileUtil {
             output = fos.getChannel();
             final long size = input.size();
             long pos = 0;
-            long count = 0;
+            long count;
             while (pos < size) {
                 final long remain = size - pos;
-                count = remain > FILE_COPY_BUFFER_SIZE ? FILE_COPY_BUFFER_SIZE : remain;
+                count = Math.min(remain, FILE_COPY_BUFFER_SIZE);
                 final long bytesCopied = output.transferFrom(input, pos, count);
                 if (bytesCopied == 0) {
                     break;
@@ -994,7 +993,7 @@ public class FileUtil {
         for (File file : files) {
             fileList.add(file);
             if (file.isDirectory() && recursion) {
-                List<File> list = getFileList(file, recursion);
+                List<File> list = getFileList(file, true);
                 fileList.addAll(list);
             }
         }
@@ -1044,9 +1043,7 @@ public class FileUtil {
      */
     public static void reNameFile(Map<String, String> pathMap) {
         if(CollectionUtil.isNotEmpty(pathMap)) {
-            pathMap.forEach((key, value)->{
-                reNameFile(key, value);
-            });
+            pathMap.forEach(FileUtil::reNameFile);
         }
     }
 

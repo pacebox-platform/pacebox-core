@@ -1,5 +1,6 @@
 package tech.mhuang.pacebox.core.random;
 
+import java.util.OptionalInt;
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
@@ -18,7 +19,11 @@ public class RandomUtil {
      * @return 返回随机数
      */
     public static int getInRange(int min, int max) {
-        return ThreadLocalRandom.current().ints(min, max).findFirst().getAsInt();
+        OptionalInt intOpt = ThreadLocalRandom.current().ints(min, max).findFirst();
+        if(intOpt.isPresent()){
+            return intOpt.getAsInt();
+        }
+        return 0;
     }
 
     /**

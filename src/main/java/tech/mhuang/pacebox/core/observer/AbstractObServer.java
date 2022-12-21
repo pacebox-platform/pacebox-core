@@ -32,7 +32,7 @@ public abstract class AbstractObServer<T> implements BaseObServer<T> {
     /**
      * 运行次数
      */
-    private AtomicInteger runCount = new AtomicInteger(0);
+    private final AtomicInteger runCount = new AtomicInteger(0);
 
     /**
      * 最后次调用时间

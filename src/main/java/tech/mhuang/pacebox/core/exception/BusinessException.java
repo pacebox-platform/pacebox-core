@@ -1,5 +1,7 @@
 package tech.mhuang.pacebox.core.exception;
 
+import java.io.Serial;
+
 /**
  * 业务通用异常
  *
@@ -8,6 +10,7 @@ package tech.mhuang.pacebox.core.exception;
  */
 public class BusinessException extends RuntimeException {
 
+    @Serial
     private static final long serialVersionUID = 1L;
 
     /**

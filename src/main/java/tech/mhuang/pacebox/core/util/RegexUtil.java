@@ -175,8 +175,7 @@ public class RegexUtil {
      */
     public static Matcher matcher(String str, String pattern) {
         Pattern p = Pattern.compile(pattern);
-        Matcher m = p.matcher(str);
-        return m;
+        return p.matcher(str);
     }
 
 }

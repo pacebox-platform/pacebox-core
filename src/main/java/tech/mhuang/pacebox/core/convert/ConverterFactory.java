@@ -22,12 +22,12 @@ public class ConverterFactory {
     /**
      * 默认提供的转换器
      */
-    private Map<Class, AbstractConverter> defaultConverterMap = new ConcurrentHashMap<>();
+    private final Map<Class, AbstractConverter> defaultConverterMap = new ConcurrentHashMap<>();
 
     /**
      * 扩展提供的转换器、通过addConverter方法进行添加、优先与默认转换器
      */
-    private Map<Class, AbstractConverter> customConverterMap = new ConcurrentHashMap<>();
+    private final Map<Class, AbstractConverter> customConverterMap = new ConcurrentHashMap<>();
 
     /**
      * 内部单列模式保证可行性
@@ -75,7 +75,7 @@ public class ConverterFactory {
         if (defaultConverterMap.containsKey(clazz)) {
             return defaultConverterMap.get(clazz);
         }
-        throw new NullPointerException(new StringBuilder().append("不存在对应").append(clazz).append("的转换器").toString());
+        throw new NullPointerException("不存在对应" + clazz + "的转换器");
     }
 
     /**

@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 
 /**
  * 封装受检异常为非受检函数
- * <p>参考:https://github.com/mizhoux/msugar</p>
+ * <p>参考:<a href="https://github.com/mizhoux/msugar">...</a></p>
  *
  * @author mhuang
  * @since 1.1.0

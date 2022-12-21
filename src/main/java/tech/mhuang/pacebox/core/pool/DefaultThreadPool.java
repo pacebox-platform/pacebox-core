@@ -17,7 +17,7 @@ import java.util.concurrent.TimeUnit;
  */
 public class DefaultThreadPool implements BaseExecutor {
 
-    private ExecutorService executorService;
+    private final ExecutorService executorService;
 
     public static final Long DEFAULT_KEEP_ALIVE_TIME = 0L;
     public static final TimeUnit DEFAULT_TIME_UNIT = TimeUnit.MILLISECONDS;

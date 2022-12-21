@@ -11,8 +11,8 @@ import java.net.PasswordAuthentication;
  */
 public class URLAuthenticator extends Authenticator {
 
-    private String username;
-    private String password;
+    private final String username;
+    private final String password;
 
     public URLAuthenticator(String username, String password) {
         this.username = username;

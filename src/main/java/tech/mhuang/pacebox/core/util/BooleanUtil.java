@@ -65,7 +65,7 @@ public class BooleanUtil {
      * @param value boolean
      * @return Byte
      */
-    public static byte toByteObj(boolean value) {
+    public static Byte toByteObj(boolean value) {
         return toByte(value);
     }
 }

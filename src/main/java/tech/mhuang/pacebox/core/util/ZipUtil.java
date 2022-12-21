@@ -38,7 +38,7 @@ public class ZipUtil {
      * @throws IOException      IO异常
      */
     public static void toZip(String srcDir, OutputStream out, boolean keepDirStructure) throws RuntimeException, IOException {
-        try (ZipOutputStream zos = new ZipOutputStream(out);) {
+        try (ZipOutputStream zos = new ZipOutputStream(out)) {
             File sourceFile = new File(srcDir);
             compress(sourceFile, zos, sourceFile.getName(), keepDirStructure);
         }
@@ -100,7 +100,7 @@ public class ZipUtil {
                     // 判断是否需要保留原来的文件结构
                     String fileName;
                     if (keepDirStructure) {
-                        fileName = new StringBuilder().append(name).append(File.separator).append(file.getName()).toString();
+                        fileName = name + File.separator + file.getName();
                         // 注意：file.getName()前面需要带上父文件夹的名字加一斜杠,
                         // 不然最后压缩包中就不能保留原来的文件结构,即：所有文件都跑到压缩包根目录下了
                     } else {
@@ -189,11 +189,11 @@ public class ZipUtil {
                 }
             }
             // 递归解压
-            if(zips.size() > 0 && deep) {
+            if(zips.size() > 0) {
                 for (File zip : zips) {
-                    Integer index = zip.getPath().lastIndexOf(".");
+                    int index = zip.getPath().lastIndexOf(".");
                     String path = zip.getPath().substring(0, index);
-                    unZip(zip, path, deep);
+                    unZip(zip, path, true);
                 }
             }
         }

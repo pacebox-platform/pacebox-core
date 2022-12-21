@@ -13,7 +13,7 @@ public class Base32 implements Encoder<byte[], String>, Decoder<CharSequence, by
     private final String DEFAULT_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
     private final String HEX_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
     private final Character DEFAULT_PAD = '=';
-    private static char BASE_CHAR = '0';
+    private static final char BASE_CHAR = '0';
     private final int[] BASE32_FILL = {-1, 4, 1, 6, 3};
     private final byte[] lookupTable;
 
@@ -29,12 +29,11 @@ public class Base32 implements Encoder<byte[], String>, Decoder<CharSequence, by
         if (useHex) {
             this.alphabet = DEFAULT_ALPHABET.toCharArray();
             this.alphabetStr = DEFAULT_ALPHABET;
-            this.pad = DEFAULT_PAD;
         } else {
             this.alphabet = HEX_ALPHABET.toCharArray();
             this.alphabetStr = HEX_ALPHABET;
-            this.pad = DEFAULT_PAD;
         }
+        this.pad = DEFAULT_PAD;
         lookupTable = new byte[128];
         Arrays.fill(lookupTable, (byte) -1);
 

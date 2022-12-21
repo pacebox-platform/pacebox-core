@@ -16,16 +16,12 @@ public class DefaultThreadFactory implements java.util.concurrent.ThreadFactory 
     private final String namePrefix;
 
     public DefaultThreadFactory() {
-        SecurityManager s = System.getSecurityManager();
-        group = (s != null) ? s.getThreadGroup() :
-                Thread.currentThread().getThreadGroup();
+        group = Thread.currentThread().getThreadGroup();
         namePrefix = "pool-" + POOL_NUMBER.getAndIncrement() + "-thread-";
     }
 
     public DefaultThreadFactory(String name) {
-        SecurityManager s = System.getSecurityManager();
-        group = (s != null) ? s.getThreadGroup() :
-                Thread.currentThread().getThreadGroup();
+        group = Thread.currentThread().getThreadGroup();
         namePrefix = name + "-pool-" + POOL_NUMBER.getAndIncrement() + "-thread-";
     }
 

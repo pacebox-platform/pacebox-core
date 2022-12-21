@@ -46,7 +46,7 @@ public class StringUtil {
      * @return boolean 应答true为空|false不为空
      */
     public static boolean isEmptyNull(CharSequence cs) {
-        return cs == null || cs.length() == 0 || "null".equals(cs) || "NULL".equals(cs);
+        return cs == null || cs.length() == 0 || "null".contentEquals(cs) || "NULL".contentEquals(cs);
     }
 
     /**
@@ -386,7 +386,7 @@ public class StringUtil {
         if (StringUtil.isEmpty(s) || Character.isUpperCase(c)) {
             return s;
         }
-        return new StringBuilder().append(Character.toUpperCase(c)).append(s.substring(1)).toString();
+        return Character.toUpperCase(c) + s.substring(1);
     }
 
     /**

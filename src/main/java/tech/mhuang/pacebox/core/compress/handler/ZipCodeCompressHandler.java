@@ -86,7 +86,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
      * @throws IOException      IOException
      */
     public void zip(File sourcePath, File destFile) throws RuntimeException, IOException {
-        try (FileOutputStream fos = new FileOutputStream(destFile);) {
+        try (FileOutputStream fos = new FileOutputStream(destFile)) {
             zip(sourcePath, fos);
         }
     }
@@ -260,7 +260,7 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
                     if (entry.getName().endsWith(SUFFIX) && deep) {
                         File chilDir = new File(file.getPath().substring(0, file.getPath().length() - SUFFIX.length()));
                         FileUtil.createDirectory(chilDir, true);
-                        unZip(file, chilDir, cover, deep);
+                        unZip(file, chilDir, cover, true);
                     }
                 }
             }

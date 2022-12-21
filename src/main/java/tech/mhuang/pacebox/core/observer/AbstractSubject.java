@@ -11,7 +11,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 public abstract class AbstractSubject<T> implements BaseSubject<T> {
 
-    private List<BaseObServer<T>> obServerList = new CopyOnWriteArrayList<>();
+    private final List<BaseObServer<T>> obServerList = new CopyOnWriteArrayList<>();
 
     public List<BaseObServer<T>> getObServerList() {
         return obServerList;

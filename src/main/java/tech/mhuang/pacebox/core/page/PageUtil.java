@@ -54,7 +54,7 @@ public class PageUtil {
     }
 
     public static <T> List<T> subList(List<T> dataList, int page, int num) {
-        return dataList.stream().skip(page * num).limit(num).collect(Collectors.toList());
+        return dataList.stream().skip((long) page * num).limit(num).collect(Collectors.toList());
     }
 
     /**

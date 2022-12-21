@@ -49,8 +49,7 @@ public class SystemSupport {
             exists = files.getMethod("exists", path, emptyLinkOpts.getClass());
             toPath = File.class.getMethod("toPath");
             toFile = path.getMethod("toFile");
-        } catch (ClassNotFoundException e) {
-        } catch (NoSuchMethodException e) {
+        } catch (ClassNotFoundException | NoSuchMethodException ignored) {
         }
     }
 
@@ -63,11 +62,8 @@ public class SystemSupport {
     public static boolean isSymLink(File file) {
         try {
             Object path = toPath.invoke(file);
-            Boolean result = (Boolean) isSymbolicLink.invoke(null, path);
-            return result.booleanValue();
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
-        } catch (InvocationTargetException e) {
+            return (Boolean) isSymbolicLink.invoke(null, path);
+        } catch (IllegalAccessException | InvocationTargetException e) {
             throw new RuntimeException(e);
         }
     }
@@ -86,9 +82,7 @@ public class SystemSupport {
             Object path = toPath.invoke(symlink);
             Object resultPath = readSymlink.invoke(null, path);
             return (File) toFile.invoke(resultPath);
-        } catch (IllegalAccessException e) {
-            throw new RuntimeException(e);
-        } catch (InvocationTargetException e) {
+        } catch (IllegalAccessException | InvocationTargetException e) {
             throw new RuntimeException(e);
         }
     }
@@ -105,8 +99,7 @@ public class SystemSupport {
             throws IOException {
         try {
             Object path = toPath.invoke(file);
-            final Boolean result = (Boolean) exists.invoke(null, path, emptyLinkOpts);
-            return result.booleanValue();
+            return (Boolean) exists.invoke(null, path, emptyLinkOpts);
         } catch (IllegalAccessException e) {
             throw new RuntimeException(e);
         } catch (InvocationTargetException e) {

@@ -12,7 +12,7 @@ public class IntegerConverter extends AbstractConverter<Integer> {
 
     @Override
     public Integer convert(Object source) {
-        if (source instanceof Integer || source.getClass() == int.class) {
+        if (source instanceof Integer) {
             return (Integer) source;
         }
         throw new IllegalArgumentException("原类型无法转换成Integer类型");

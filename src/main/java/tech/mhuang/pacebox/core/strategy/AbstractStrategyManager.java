@@ -1,9 +1,6 @@
 package tech.mhuang.pacebox.core.strategy;
 
-import tech.mhuang.pacebox.core.exception.BusinessException;
-
 import java.util.Map;
-import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
@@ -14,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public abstract class AbstractStrategyManager<REQUEST, RESPONSE> implements BaseStrategyManager<REQUEST, RESPONSE> {
 
-    private volatile Map<String, BaseStrategyServer<REQUEST, RESPONSE>> serverMap = new ConcurrentHashMap<>();
+    private final Map<String, BaseStrategyServer<REQUEST, RESPONSE>> serverMap = new ConcurrentHashMap<>();
 
     /**
      * 初始化调用
@@ -51,9 +48,6 @@ public abstract class AbstractStrategyManager<REQUEST, RESPONSE> implements Base
     @Override
     public StrategyHandlerResult<RESPONSE> strategy(StrategyHandlerParam<REQUEST> param) {
         BaseStrategyServer<REQUEST, RESPONSE> strategyManager = serverMap.get(param.getEvent());
-        if (Optional.of(strategyManager).isPresent()) {
-            return strategyManager.strategy(param);
-        }
-        throw new BusinessException(500, "invalid strategyManager key:" + param.getEvent());
+        return strategyManager.strategy(param);
     }
 }

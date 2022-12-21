@@ -12,7 +12,7 @@ public class StringConverter extends AbstractConverter<String> {
 
     @Override
     public String convert(Object source) {
-        if (source instanceof Character || source.getClass() == char.class) {
+        if (source instanceof Character) {
             return String.valueOf(source);
         }
         return source.toString();

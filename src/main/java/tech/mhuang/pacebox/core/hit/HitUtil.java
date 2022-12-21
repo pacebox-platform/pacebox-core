@@ -8,6 +8,9 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentSkipListSet;
@@ -36,17 +39,17 @@ public class HitUtil {
 
         for (int currents = 1; currents <= target; currents++) {
             List<Hit<T>> currentList = limitMap.getOrDefault(currents, new ArrayList<>());
-            for (int kind = 0; kind < idList.size(); kind++) {
-                int coinVal = idList.get(kind).getCount();
+            for (Hit<T> tHit : idList) {
+                int coinVal = tHit.getCount();
                 int oppCoinVal = currents - coinVal;
                 if (coinVal <= currents) {
                     int tmpCounts = limitMap.getOrDefault(oppCoinVal, Collections.emptyList()).size() + 1;
                     if (tmpCounts <= currents) {
                         List<Hit<T>> temList = limitMap.getOrDefault(oppCoinVal, new ArrayList<>());
-                        List<Hit<T>> copyList = temList.stream().collect(Collectors.toList());
+                        List<Hit<T>> copyList = new ArrayList<>(temList);
                         //如果已经包含当前面值，则加一
-                        if (!copyList.contains(idList.get(kind))) {
-                            copyList.add(idList.get(kind));
+                        if (!copyList.contains(tHit)) {
+                            copyList.add(tHit);
                         }
                         if (getHitSumValue(copyList) == currents) {
                             currentList = copyList;
@@ -83,8 +86,8 @@ public class HitUtil {
         Map<Integer, Map<String, Integer>> limitMap = CollectionUtil.capacity(HashMap.class, target);
         for (int currents = 1; currents <= target; currents++) {
             Map<String, Integer> currentMap = limitMap.getOrDefault(currents, CollectionUtil.capacity(HashMap.class, target));
-            for (int kind = 0; kind < totalKey.size(); kind++) {
-                int coinVal = totalMap.get(totalKey.get(kind)).intValue();
+            for (String s : totalKey) {
+                int coinVal = totalMap.get(s).intValue();
                 int oppCoinVal = currents - coinVal;
                 if (limitMap.getOrDefault(target, CollectionUtil.capacity(HashMap.class, target)).size() > 0) {
                     return limitMap.get(target);
@@ -94,9 +97,9 @@ public class HitUtil {
                     if (tmpCounts <= currents) {
                         Map<String, Integer> temMap = limitMap.getOrDefault(oppCoinVal, CollectionUtil.capacity(HashMap.class, target));
                         Map<String, Integer> cloneMap = new HashMap<>(temMap);
-                        if (!cloneMap.containsKey(totalKey.get(kind))) {
+                        if (!cloneMap.containsKey(s)) {
                             //如果已经包含当前面值，则加一
-                            cloneMap.put(totalKey.get(kind), totalMap.get(totalKey.get(kind)).intValue());
+                            cloneMap.put(s, totalMap.get(s).intValue());
                         }
                         if (getHitSumValue(cloneMap) == currents) {
                             currentMap = cloneMap;
@@ -107,11 +110,13 @@ public class HitUtil {
             }
             limitMap.put(currents, currentMap);
         }
-        Integer max = limitMap.keySet().stream().filter(x -> x != null).reduce(Integer::max).get();
-        if (max > target) {
-            max = target;
+        Optional<Integer> maxOpt = limitMap.keySet().stream().filter(Objects::nonNull).reduce(Integer::max);
+        if(maxOpt.isPresent()){
+            if (maxOpt.get() > target) {
+                return limitMap.get(maxOpt.get());
+            }
         }
-        return limitMap.get(max);
+        return Collections.emptyMap();
     }
 
 
@@ -169,13 +174,17 @@ public class HitUtil {
         }
         for (String area : valueMap.keySet()) {
             int currentTarget = valueMap.get(area);
-            int min = paramMap.get(area).values().stream().mapToInt(value -> value.intValue()).min().getAsInt();
-            if (currentTarget >= min) {
-                Map<String, Integer> map = process(paramMap.get(area), currentTarget);
-                if (map != null) {
-                    returnSet.addAll(map.keySet());
+            OptionalInt minOpt = paramMap.get(area).values().stream().mapToInt(Long::intValue).min();
+            if(minOpt.isPresent()){
+                int min = minOpt.getAsInt();
+                if (currentTarget >= min) {
+                    Map<String, Integer> map = process(paramMap.get(area), currentTarget);
+                    if (map != null) {
+                        returnSet.addAll(map.keySet());
+                    }
                 }
             }
+
         }
         return returnSet;
     }
@@ -191,7 +200,7 @@ public class HitUtil {
         if (idList == null || idList.size() == 0) {
             return 0;
         }
-        return idList.stream().collect(Collectors.summingInt(Hit<T>::getCount));
+        return idList.stream().mapToInt(Hit::getCount).sum();
     }
 
     /**
@@ -204,6 +213,6 @@ public class HitUtil {
         if (map == null) {
             return 0;
         }
-        return map.values().stream().filter(value -> value != null).mapToInt(value -> value.intValue()).sum();
+        return map.values().stream().filter(Objects::nonNull).mapToInt(value -> value).sum();
     }
 }
