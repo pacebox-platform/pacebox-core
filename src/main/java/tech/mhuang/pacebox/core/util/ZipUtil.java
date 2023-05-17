@@ -135,12 +135,38 @@ public class ZipUtil {
     }
 
     /**
+     * zip获取下对应得所有文件名
+     *
+     * @param sourceFile zip
+     * @return 文件名列表
+     * @throws IOException IOException
+     * @since 1.1.9-jdk17
+     */
+    public List<String> unZipToListFileName(File sourceFile) throws IOException {
+// 判断源文件是否存在
+        if (!sourceFile.exists()) {
+            throw new FileNotFoundException(sourceFile.getPath() + " is not found");
+        }
+        List<String> checkList = new ArrayList<>();
+
+        // 开始解压
+        try (ZipFile zipFile = new ZipFile(sourceFile)) {
+            Enumeration<?> entries = zipFile.entries();
+            while (entries.hasMoreElements()) {
+                ZipEntry entry = (ZipEntry) entries.nextElement();
+                checkList.add(entry.getName());
+            }
+        }
+        return checkList;
+    }
+
+    /**
      * zip解压
      *
-     * @param sourceFilePath    zip源文件路径
-     * @param destDirPath   解压后的目标文件夹
-     * @param deep  是否深度解压
-     * @throws IOException  IOException
+     * @param sourceFilePath zip源文件路径
+     * @param destDirPath    解压后的目标文件夹
+     * @param deep           是否深度解压
+     * @throws IOException IOException
      */
     public static void unZip(String sourceFilePath, String destDirPath, boolean deep) throws IOException {
         unZip(new File(sourceFilePath), destDirPath, deep);
@@ -149,9 +175,9 @@ public class ZipUtil {
     /**
      * zip解压
      *
-     * @param sourceFile    zip源文件
-     * @param destDirPath   解压后的目标文件夹
-     * @param deep  是否深度解压
+     * @param sourceFile  zip源文件
+     * @param destDirPath 解压后的目标文件夹
+     * @param deep        是否深度解压
      * @throws IOException IO异常
      */
     public static void unZip(File sourceFile, String destDirPath, boolean deep) throws IOException {
@@ -189,7 +215,7 @@ public class ZipUtil {
                 }
             }
             // 递归解压
-            if(zips.size() > 0) {
+            if (zips.size() > 0) {
                 for (File zip : zips) {
                     int index = zip.getPath().lastIndexOf(".");
                     String path = zip.getPath().substring(0, index);
