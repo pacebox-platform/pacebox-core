@@ -12,8 +12,8 @@ public class BooleanConverter extends AbstractConverter<Boolean> {
 
     @Override
     public Boolean convert(Object source) {
-        if (source instanceof Boolean) {
-            return (Boolean) source;
+        if (source instanceof Boolean booleanVal) {
+            return booleanVal;
         }
         throw new IllegalArgumentException("原类型无法进行bool转换");
     }

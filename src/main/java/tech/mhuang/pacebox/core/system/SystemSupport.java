@@ -73,11 +73,9 @@ public class SystemSupport {
      *
      * @param symlink The symlink to read
      * @return The location the symlink is pointing to
-     * @throws IOException Upon failure
      */
 
-    public static File readSymbolicLink(File symlink)
-            throws IOException {
+    public static File readSymbolicLink(File symlink) {
         try {
             Object path = toPath.invoke(symlink);
             Object resultPath = readSymlink.invoke(null, path);
@@ -93,10 +91,8 @@ public class SystemSupport {
      *
      * @param file The symlink file
      * @return true if the target exists
-     * @throws IOException upon error
      */
-    private static boolean exists(File file)
-            throws IOException {
+    private static boolean exists(File file) {
         try {
             Object path = toPath.invoke(file);
             return (Boolean) exists.invoke(null, path, emptyLinkOpts);

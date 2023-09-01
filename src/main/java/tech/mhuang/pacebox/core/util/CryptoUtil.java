@@ -23,11 +23,10 @@ public class CryptoUtil {
      * @param inputText     要加密的内容
      * @param algorithmName 加密算法名称：md5或者sha-1以及其他，不区分大小写
      * @return 返回对应的数据
-     * @throws UnsupportedEncodingException 无法支持的编码类型
      * @throws NoSuchAlgorithmException     不支持的协议
      * @throws IllegalArgumentException     不支持的参数
      */
-    public static String encrypt(String inputText, String algorithmName) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+    public static String encrypt(String inputText, String algorithmName) throws NoSuchAlgorithmException {
         if (inputText == null || "".equals(inputText.trim())) {
             throw new IllegalArgumentException("请输入要加密的内容");
         }

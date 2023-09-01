@@ -12,8 +12,8 @@ public class LongConverter extends AbstractConverter<Long> {
 
     @Override
     public Long convert(Object source) {
-        if (source instanceof Long) {
-            return (Long) source;
+        if (source instanceof Long longValue) {
+            return longValue;
         }
         throw new IllegalArgumentException("原类型无法转换成Integer类型");
     }

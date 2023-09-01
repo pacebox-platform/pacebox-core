@@ -55,8 +55,8 @@ public class CharSequenceUtil {
      * @return the index where the search char was found, -1 if not found
      */
     static int indexOf(final CharSequence cs, final int searchChar, int start) {
-        if (cs instanceof String) {
-            return ((String) cs).indexOf(searchChar, start);
+        if (cs instanceof String str) {
+            return str.indexOf(searchChar, start);
         }
         final int sz = cs.length();
         if (start < 0) {
@@ -92,8 +92,8 @@ public class CharSequenceUtil {
      * @return the index where the search char was found, -1 if not found
      */
     static int lastIndexOf(final CharSequence cs, final int searchChar, int start) {
-        if (cs instanceof String) {
-            return ((String) cs).lastIndexOf(searchChar, start);
+        if (cs instanceof String str) {
+            return str.lastIndexOf(searchChar, start);
         }
         final int sz = cs.length();
         if (start < 0) {
@@ -129,8 +129,8 @@ public class CharSequenceUtil {
      * @return the resulting char array
      */
     static char[] toCharArray(final CharSequence cs) {
-        if (cs instanceof String) {
-            return ((String) cs).toCharArray();
+        if (cs instanceof String str) {
+            return str.toCharArray();
         }
         final int sz = cs.length();
         final char[] array = new char[cs.length()];
@@ -153,8 +153,8 @@ public class CharSequenceUtil {
      */
     static boolean regionMatches(final CharSequence cs, final boolean ignoreCase, final int thisStart,
                                  final CharSequence substring, final int start, final int length) {
-        if (cs instanceof String && substring instanceof String) {
-            return ((String) cs).regionMatches(ignoreCase, thisStart, (String) substring, start, length);
+        if (cs instanceof String str && substring instanceof String subStr) {
+            return str.regionMatches(ignoreCase, thisStart, subStr, start, length);
         }
         int index1 = thisStart;
         int index2 = start;

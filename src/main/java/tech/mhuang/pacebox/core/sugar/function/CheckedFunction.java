@@ -14,8 +14,7 @@ public interface CheckedFunction<T, R> {
      *
      * @param input input
      * @return r
-     * @throws Throwable Throwable
      */
-    R apply(T input) throws Throwable;
+    R apply(T input);
 
 }

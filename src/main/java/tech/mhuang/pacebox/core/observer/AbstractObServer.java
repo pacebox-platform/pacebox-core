@@ -48,7 +48,7 @@ public abstract class AbstractObServer<T> implements BaseObServer<T> {
         return runCount.get();
     }
 
-    public AbstractObServer name(String name) {
+    public AbstractObServer<T> name(String name) {
         this.name = name;
         return this;
     }
@@ -58,7 +58,7 @@ public abstract class AbstractObServer<T> implements BaseObServer<T> {
         return this.type;
     }
 
-    public AbstractObServer type(ObserverType type) {
+    public AbstractObServer<T> type(ObserverType type) {
         this.type = type;
         return this;
     }
@@ -68,7 +68,7 @@ public abstract class AbstractObServer<T> implements BaseObServer<T> {
     }
 
     @Override
-    public void execute(T data) throws ExecutionException, InterruptedException {
+    public void execute(T data) {
         this.data = data;
         this.runCount.incrementAndGet();
         this.lastReqTime = SystemClock.now();

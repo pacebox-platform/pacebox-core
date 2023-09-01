@@ -27,6 +27,31 @@ import java.util.zip.ZipOutputStream;
  */
 public class ZipUtil {
 
+
+    /**
+     * 压缩成ZIP
+     *
+     * @param srcDir 压缩文件夹路径
+     * @param out    压缩文件路径
+     * @throws IOException IO异常
+     */
+    public static void toZip(String srcDir, String out) throws IOException {
+        toZip(srcDir, out, false);
+    }
+
+    /**
+     * 压缩成ZIP
+     *
+     * @param srcDir           压缩文件夹路径
+     * @param out              压缩文件路径
+     * @param keepDirStructure 是否保留原来的目录结构,true:保留目录结构;
+     *                         false:所有文件跑到压缩包根目录下(注意：不保留目录结构可能会出现同名文件,会压缩失败)
+     * @throws IOException IO异常
+     */
+    public static void toZip(String srcDir, String out, boolean keepDirStructure) throws IOException {
+        toZip(srcDir, new FileOutputStream(out), keepDirStructure);
+    }
+
     /**
      * 压缩成ZIP 方法
      *

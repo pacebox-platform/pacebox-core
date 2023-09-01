@@ -14,8 +14,7 @@ public interface CheckedBiConsumer<T, U> {
      *
      * @param t t
      * @param u u
-     * @throws Throwable Throwable
      */
-    void accept(T t, U u) throws Throwable;
+    void accept(T t, U u);
 
 }

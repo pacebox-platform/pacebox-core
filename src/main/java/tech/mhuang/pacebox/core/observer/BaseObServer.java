@@ -28,8 +28,6 @@ public interface BaseObServer<T> {
      * 观察者执行接口
      *
      * @param data 请求的数据
-     * @throws ExecutionException   执行异常
-     * @throws InterruptedException 断开异常
      */
-    void execute(T data) throws ExecutionException, InterruptedException;
+    void execute(T data);
 }

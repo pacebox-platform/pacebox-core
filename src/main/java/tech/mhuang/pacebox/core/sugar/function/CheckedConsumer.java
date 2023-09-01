@@ -13,8 +13,7 @@ public interface CheckedConsumer<T> {
      * Consumer#accpet
      *
      * @param input input
-     * @throws Throwable Throwable
      */
-    void accept(T input) throws Throwable;
+    void accept(T input);
 
 }

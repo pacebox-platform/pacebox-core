@@ -16,5 +16,11 @@ public interface BaseConverter<T> {
      * @param defaultValue 默认值
      * @return T 转换后的对象
      */
-    T convert(Object source, T defaultValue);
+    default T convert(Object source, T defaultValue) {
+        return defaultValue;
+    }
+
+    default T convert(Object source) {
+        return (T) source;
+    }
 }

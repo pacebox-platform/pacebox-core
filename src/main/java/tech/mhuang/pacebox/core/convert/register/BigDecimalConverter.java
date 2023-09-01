@@ -15,8 +15,8 @@ public class BigDecimalConverter extends AbstractConverter<BigDecimal> {
 
     @Override
     public BigDecimal convert(Object source) {
-        if (source instanceof BigDecimal) {
-            return (BigDecimal) source;
+        if (source instanceof BigDecimal bigDecimal) {
+            return bigDecimal;
         }
         throw new IllegalArgumentException("原类型无法转换成BigDecimal类型");
     }

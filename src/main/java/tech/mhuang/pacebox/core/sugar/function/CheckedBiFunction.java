@@ -15,8 +15,7 @@ public interface CheckedBiFunction<T, U, R> {
      * @param t t
      * @param u u
      * @return R response
-     * @throws Throwable Throwable
      */
-    R apply(T t, U u) throws Throwable;
+    R apply(T t, U u);
 
 }

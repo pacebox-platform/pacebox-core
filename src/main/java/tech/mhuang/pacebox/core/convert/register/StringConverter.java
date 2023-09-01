@@ -12,8 +12,8 @@ public class StringConverter extends AbstractConverter<String> {
 
     @Override
     public String convert(Object source) {
-        if (source instanceof Character) {
-            return String.valueOf(source);
+        if (source instanceof Character characterValue) {
+            return characterValue.toString();
         }
         return source.toString();
     }

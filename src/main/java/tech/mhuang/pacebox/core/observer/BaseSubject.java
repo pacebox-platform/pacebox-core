@@ -33,8 +33,6 @@ public interface BaseSubject<T> {
      * 发送至观察者
      *
      * @param data 数据
-     * @throws ExecutionException   执行异常
-     * @throws InterruptedException 中断异常
      */
-    void send(T data) throws ExecutionException, InterruptedException;
+    void send(T data);
 }

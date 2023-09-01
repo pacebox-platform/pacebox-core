@@ -12,8 +12,8 @@ public class IntegerConverter extends AbstractConverter<Integer> {
 
     @Override
     public Integer convert(Object source) {
-        if (source instanceof Integer) {
-            return (Integer) source;
+        if (source instanceof Integer integerValue) {
+            return integerValue;
         }
         throw new IllegalArgumentException("原类型无法转换成Integer类型");
     }

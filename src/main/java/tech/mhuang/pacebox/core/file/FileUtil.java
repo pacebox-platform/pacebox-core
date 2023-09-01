@@ -108,9 +108,8 @@ public class FileUtil {
      *
      * @param directory 文件夹
      * @param cascade   是否级联
-     * @throws IOException 抛出IO异常
      */
-    public static void createDirectory(File directory, boolean cascade) throws IOException {
+    public static void createDirectory(File directory, boolean cascade) {
         CheckAssert.check(directory, "创建的文件夹不存在");
         if (cascade) {
             directory.mkdirs();
@@ -125,9 +124,8 @@ public class FileUtil {
      *
      * @param directory 文件夹路径
      * @param cascade   是否级联
-     * @throws IOException 抛出IO异常
      */
-    public static void createDirectory(String directory, boolean cascade) throws IOException {
+    public static void createDirectory(String directory, boolean cascade) {
         File file = new File(directory);
         CheckAssert.check(file, "创建的文件夹不存在");
         if (cascade) {
@@ -969,9 +967,8 @@ public class FileUtil {
      *
      * @param directory 目录
      * @return 返回目录下的所有文件
-     * @throws IOException 抛出IO异常
      */
-    private static File[] verifiedListFiles(File directory) throws IOException {
+    private static File[] verifiedListFiles(File directory) {
         CheckAssert.check(!directory.exists(), String.format("%s 目录不存在", directory));
         CheckAssert.check(!directory.isDirectory(), String.format("%s 不是一个目录", directory));
         final File[] files = directory.listFiles();
@@ -1017,9 +1014,8 @@ public class FileUtil {
      *
      * @param file 目录或文件
      * @return 返回是否是软连接
-     * @throws IOException 抛出IO异常
      */
-    public static boolean isSymlink(final File file) throws IOException {
+    public static boolean isSymlink(final File file) {
         return SystemSupport.isSymLink(file);
     }
 

@@ -224,8 +224,8 @@ public class IOUtil {
      * @param conn URLConnection
      */
     public static void close(final URLConnection conn) {
-        if (conn instanceof HttpURLConnection) {
-            ((HttpURLConnection) conn).disconnect();
+        if (conn instanceof HttpURLConnection httpURLConnectionValue) {
+            httpURLConnectionValue.disconnect();
         }
     }
 
