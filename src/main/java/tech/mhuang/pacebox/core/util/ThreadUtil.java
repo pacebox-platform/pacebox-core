@@ -1,5 +1,8 @@
 package tech.mhuang.pacebox.core.util;
 
+import tech.mhuang.pacebox.core.pool.BaseExecutor;
+
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -32,6 +35,18 @@ public class ThreadUtil {
         try {
             Thread.sleep(unit.toMillis(duration));
         } catch (InterruptedException ignored) {
+        }
+    }
+
+    public static void shutdown(ExecutorService executorService){
+        if(executorService != null && !executorService.isShutdown()){
+            try{
+                while(executorService.awaitTermination(120,TimeUnit.SECONDS)){
+                    executorService.shutdown();
+                }
+            } catch (InterruptedException e) {
+                shutdown(executorService);
+            }
         }
     }
 }

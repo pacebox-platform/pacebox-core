@@ -36,7 +36,7 @@ public class StringUtil {
      */
 
     public static boolean isEmpty(CharSequence cs) {
-        return cs == null || cs.length() == 0;
+        return cs == null || cs.isEmpty();
     }
 
     /**
@@ -46,7 +46,7 @@ public class StringUtil {
      * @return boolean 应答true为空|false不为空
      */
     public static boolean isEmptyNull(CharSequence cs) {
-        return cs == null || cs.length() == 0 || "null".contentEquals(cs) || "NULL".contentEquals(cs);
+        return cs == null || cs.isEmpty() || "null".contentEquals(cs) || "NULL".contentEquals(cs);
     }
 
     /**

@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.core.file;
 
 import tech.mhuang.pacebox.core.check.CheckAssert;
+import tech.mhuang.pacebox.core.id.DefaultIdeable;
 import tech.mhuang.pacebox.core.io.IOUtil;
 import tech.mhuang.pacebox.core.system.SystemSupport;
 import tech.mhuang.pacebox.core.util.CollectionUtil;
@@ -83,12 +84,36 @@ public class FileUtil {
     }
 
     /**
+     * 创建临时文件
+     *
+     * @return 临时文件
+     * @throws IOException 异常
+     */
+    public static File createTempFile() throws IOException {
+        File tempFile = File.createTempFile(new DefaultIdeable().generateId(), null);
+        tempFile.deleteOnExit();
+        return tempFile;
+    }
+
+    /**
+     * 创建临时文件并写入数据
+     *
+     * @param data 文件数据
+     * @return 临时文件
+     * @throws IOException 异常
+     */
+    public static File createTempFile(byte[] data) throws IOException {
+        File file = createTempFile();
+        FileUtil.writeByteArrayToFile(file, data);
+        return file;
+    }
+
+    /**
      * 创建目录（上级存在时创建)
      *
      * @param directory 创建的目录
-     * @throws IOException 抛出IO异常
      */
-    public static void createDirectory(File directory) throws IOException {
+    public static void createDirectory(File directory) {
         createDirectory(directory, false);
     }
 
@@ -96,9 +121,8 @@ public class FileUtil {
      * 创建目录（上级存在时创建)
      *
      * @param directory 创建的目录路径
-     * @throws IOException 抛出IO异常
      */
-    public static void createDirectory(String directory) throws IOException {
+    public static void createDirectory(String directory) {
         createDirectory(directory, true);
     }
 
@@ -230,8 +254,7 @@ public class FileUtil {
      * @param preserveFileDate 是否更新时间
      * @throws IOException 抛出IO异常
      */
-    public static void copyFileToDirectory(final File srcFile, final File destDir, final boolean preserveFileDate)
-            throws IOException {
+    public static void copyFileToDirectory(final File srcFile, final File destDir, final boolean preserveFileDate) throws IOException {
         checkFileRequired(srcFile, true);
         checkFileRequired(destDir, true);
         if (!destDir.isDirectory()) {
@@ -357,8 +380,7 @@ public class FileUtil {
      * @param upFileDate 是否更新时间
      * @throws IOException 抛出IO异常
      */
-    public static void copyDirectory(final File srcDir, final File destDir,
-                                     final boolean upFileDate) throws IOException {
+    public static void copyDirectory(final File srcDir, final File destDir, final boolean upFileDate) throws IOException {
         copyDirectory(srcDir, destDir, null, upFileDate);
     }
 
@@ -371,8 +393,7 @@ public class FileUtil {
      * @param upFileDate 是否更新时间
      * @throws IOException 抛出IO异常
      */
-    public static void copyDirectory(final File srcDir, final File destDir,
-                                     final FileFilter filter, final boolean upFileDate) throws IOException {
+    public static void copyDirectory(final File srcDir, final File destDir, final FileFilter filter, final boolean upFileDate) throws IOException {
         checkFileRequired(srcDir, true);
         checkFileRequired(destDir, false);
         CheckAssert.check(!srcDir.isDirectory(), String.format("源'%s'不是文件夹", srcDir));
@@ -405,16 +426,13 @@ public class FileUtil {
      * @param exclusionList 忽略的路径
      * @throws IOException 抛出IO异常
      */
-    private static void doCopyDirectory(final File srcDir, final File destDir, final FileFilter filter,
-                                        final boolean upFileDate, final List<String> exclusionList)
-            throws IOException {
+    private static void doCopyDirectory(final File srcDir, final File destDir, final FileFilter filter, final boolean upFileDate, final List<String> exclusionList) throws IOException {
         final File[] srcFiles = filter == null ? srcDir.listFiles() : srcDir.listFiles(filter);
         CheckAssert.check(srcFiles, String.format("在'%s'没有可拷贝的目录文件", srcDir));
         if (destDir.exists()) {
             CheckAssert.check(!destDir.isDirectory(), String.format("目标 '%s' 存在不是一个文件夹", destDir));
         } else {
-            CheckAssert.check(!destDir.mkdirs() && !destDir.isDirectory(),
-                    String.format("目标 '%s' 目录无法创建", destDir));
+            CheckAssert.check(!destDir.mkdirs() && !destDir.isDirectory(), String.format("目标 '%s' 目录无法创建", destDir));
         }
         CheckAssert.check(!destDir.canWrite(), String.format("目标目录'%s'无法进行拷贝", destDir));
         for (final File srcFile : srcFiles) {
@@ -453,8 +471,7 @@ public class FileUtil {
      * @param readTimeout       读取超时时间
      * @throws IOException 抛出IO异常
      */
-    public static void copyURLToFile(final URL source, final File destination,
-                                     final int connectionTimeout, final int readTimeout) throws IOException {
+    public static void copyURLToFile(final URL source, final File destination, final int connectionTimeout, final int readTimeout) throws IOException {
         final URLConnection connection = source.openConnection();
         connection.setConnectTimeout(connectionTimeout);
         connection.setReadTimeout(readTimeout);
@@ -606,8 +623,7 @@ public class FileUtil {
      * @param encoding 编码
      * @throws IOException 抛出IO异常
      */
-    public static void writeStringToFile(final File file, final String data, final Charset encoding)
-            throws IOException {
+    public static void writeStringToFile(final File file, final String data, final Charset encoding) throws IOException {
         writeStringToFile(file, data, encoding, false);
     }
 
@@ -633,8 +649,7 @@ public class FileUtil {
      * @param append   是否是追加
      * @throws IOException 抛出IO异常
      */
-    public static void writeStringToFile(final File file, final String data, final String encoding,
-                                         final boolean append) throws IOException {
+    public static void writeStringToFile(final File file, final String data, final String encoding, final boolean append) throws IOException {
         writeStringToFile(file, data, Charset.forName(encoding), append);
     }
 
@@ -671,8 +686,7 @@ public class FileUtil {
      * @param append   是否是追加
      * @throws IOException 抛出IO异常
      */
-    public static void writeStringToFile(final File file, final String data, final Charset encoding, final boolean
-            append) throws IOException {
+    public static void writeStringToFile(final File file, final String data, final Charset encoding, final boolean append) throws IOException {
         OutputStream out = null;
         try {
             out = openOutputStream(file, append);
@@ -740,8 +754,7 @@ public class FileUtil {
      * @param append   是否追加
      * @throws IOException 抛出IO异常
      */
-    public static void write(final File file, final CharSequence data, final String encoding, final boolean append)
-            throws IOException {
+    public static void write(final File file, final CharSequence data, final String encoding, final boolean append) throws IOException {
         write(file, data, Charset.forName(encoding), append);
     }
 
@@ -755,8 +768,7 @@ public class FileUtil {
      * @param append   是否追加
      * @throws IOException 抛出IO异常
      */
-    public static void write(final File file, final CharSequence data, final Charset encoding, final boolean append)
-            throws IOException {
+    public static void write(final File file, final CharSequence data, final Charset encoding, final boolean append) throws IOException {
         final String str = data == null ? null : data.toString();
         writeStringToFile(file, str, encoding, append);
     }
@@ -781,8 +793,7 @@ public class FileUtil {
      * @param append 是否追加
      * @throws IOException 抛出IO异常
      */
-    public static void writeByteArrayToFile(final File file, final byte[] data, final boolean append)
-            throws IOException {
+    public static void writeByteArrayToFile(final File file, final byte[] data, final boolean append) throws IOException {
         writeByteArrayToFile(file, data, 0, data.length, append);
     }
 
@@ -795,8 +806,7 @@ public class FileUtil {
      * @param len  写入的长度
      * @throws IOException 抛出IO异常
      */
-    public static void writeByteArrayToFile(final File file, final byte[] data, final int off, final int len)
-            throws IOException {
+    public static void writeByteArrayToFile(final File file, final byte[] data, final int off, final int len) throws IOException {
         writeByteArrayToFile(file, data, off, len, false);
     }
 
@@ -811,8 +821,7 @@ public class FileUtil {
      * @param append 是否追加
      * @throws IOException 抛出IO异常
      */
-    public static void writeByteArrayToFile(final File file, final byte[] data, final int off,
-                                            final int len, final boolean append) throws IOException {
+    public static void writeByteArrayToFile(final File file, final byte[] data, final int off, final int len, final boolean append) throws IOException {
         OutputStream out = null;
         try {
             out = openOutputStream(file, append);
@@ -840,8 +849,7 @@ public class FileUtil {
 
         final boolean rename = srcDir.renameTo(destDir);
         if (!rename) {
-            if (destDir.getCanonicalPath().startsWith(
-                    srcDir.getCanonicalPath() + File.separator)) {
+            if (destDir.getCanonicalPath().startsWith(srcDir.getCanonicalPath() + File.separator)) {
                 throw new IOException(String.format("无法移动文件夹:源 %s 是它的子目录: %s", srcDir, destDir));
             }
             copyDirectory(srcDir, destDir);
@@ -858,17 +866,14 @@ public class FileUtil {
      * @param createDestDir 不存在时是否自动创建
      * @throws IOException 抛出IO异常
      */
-    public static void moveDirectoryToDirectory(final File src, final File destDir, final boolean createDestDir)
-            throws IOException {
+    public static void moveDirectoryToDirectory(final File src, final File destDir, final boolean createDestDir) throws IOException {
         CheckAssert.check(src, "源文件夹不能为空");
         CheckAssert.check(destDir, "目标文件夹不能为空");
         if (!destDir.exists() && createDestDir) {
             destDir.mkdirs();
         }
-        CheckAssert.check(!destDir.exists(),
-                String.format("目标文件夹%s不存在", destDir));
-        CheckAssert.check(!destDir.isDirectory(),
-                String.format("目标源%s不是一个文件夹", destDir));
+        CheckAssert.check(!destDir.exists(), String.format("目标文件夹%s不存在", destDir));
+        CheckAssert.check(!destDir.isDirectory(), String.format("目标源%s不是一个文件夹", destDir));
         moveDirectory(src, new File(destDir, src.getName()));
 
     }
@@ -892,8 +897,7 @@ public class FileUtil {
             copyFile(srcFile, destFile);
             if (!srcFile.delete()) {
                 delete(destFile);
-                throw new IOException("删除源文件 '" + srcFile +
-                        "' 失败、删除拷贝的文件 '" + destFile + "'");
+                throw new IOException("删除源文件 '" + srcFile + "' 失败、删除拷贝的文件 '" + destFile + "'");
             }
         }
     }
@@ -906,8 +910,7 @@ public class FileUtil {
      * @param createDestDir 是否创建目标文件夹
      * @throws IOException 抛出IO异常
      */
-    public static void moveFileToDirectory(final File srcFile, final File destDir, final boolean createDestDir)
-            throws IOException {
+    public static void moveFileToDirectory(final File srcFile, final File destDir, final boolean createDestDir) throws IOException {
         CheckAssert.check(srcFile, "源文件不能为空");
         CheckAssert.check(destDir, "目标文件不能为空");
         if (!destDir.exists() && createDestDir) {
@@ -926,8 +929,7 @@ public class FileUtil {
      * @param createDestDir 是否创建目标文件夹、目标文件夹不存在时请创建
      * @throws IOException 抛出IO异常
      */
-    public static void moveToDirectory(final File src, final File destDir, final boolean createDestDir)
-            throws IOException {
+    public static void moveToDirectory(final File src, final File destDir, final boolean createDestDir) throws IOException {
         CheckAssert.check(src, "源文件不能为空");
         CheckAssert.check(destDir, "目标文件不能为空");
         CheckAssert.check(!src.exists(), String.format("源文件'%s'不存在", src));
@@ -982,9 +984,8 @@ public class FileUtil {
      * @param directory 目录
      * @param recursion 是否递归遍历所有文件夹
      * @return 返回目录下的所有文件
-     * @throws IOException 抛出IO异常
      */
-    public static List<File> getFileList(File directory, boolean recursion) throws IOException {
+    public static List<File> getFileList(File directory, boolean recursion) {
         final File[] files = verifiedListFiles(directory);
         List<File> fileList = new ArrayList<>();
         for (File file : files) {
@@ -1003,9 +1004,8 @@ public class FileUtil {
      * @param directory 目录
      * @param recursion 是否递归遍历所有文件夹
      * @return 返回目录下的所有文件
-     * @throws IOException 抛出IO异常
      */
-    public static List<File> getFileList(String directory, boolean recursion) throws IOException {
+    public static List<File> getFileList(String directory, boolean recursion) {
         return getFileList(new File(directory), recursion);
     }
 
@@ -1035,10 +1035,10 @@ public class FileUtil {
     /**
      * 文件批量重命名
      *
-     * @param pathMap   文件路径映射（键为源文件路径，值为新文件名字）
+     * @param pathMap 文件路径映射（键为源文件路径，值为新文件名字）
      */
     public static void reNameFile(Map<String, String> pathMap) {
-        if(CollectionUtil.isNotEmpty(pathMap)) {
+        if (CollectionUtil.isNotEmpty(pathMap)) {
             pathMap.forEach(FileUtil::reNameFile);
         }
     }
@@ -1046,8 +1046,8 @@ public class FileUtil {
     /**
      * 文件重命名
      *
-     * @param path      文件路径
-     * @param newName   新文件名字
+     * @param path    文件路径
+     * @param newName 新文件名字
      */
     public static void reNameFile(String path, String newName) {
         File file = new File(path);
@@ -1057,8 +1057,8 @@ public class FileUtil {
     /**
      * 文件重命名
      *
-     * @param file  文件
-     * @param newName   新文件名字
+     * @param file    文件
+     * @param newName 新文件名字
      */
     public static void reNameFile(File file, String newName) {
         checkFileRequired(file, true);

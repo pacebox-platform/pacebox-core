@@ -10,9 +10,6 @@ import java.util.Arrays;
  */
 public class Base32 implements Encoder<byte[], String>, Decoder<CharSequence, byte[]> {
 
-    private final String DEFAULT_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-    private final String HEX_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
-    private final Character DEFAULT_PAD = '=';
     private static final char BASE_CHAR = '0';
     private final int[] BASE32_FILL = {-1, 4, 1, 6, 3};
     private final byte[] lookupTable;
@@ -22,18 +19,20 @@ public class Base32 implements Encoder<byte[], String>, Decoder<CharSequence, by
     public static final Base32 CODEC_UPPER = new Base32(false);
 
     private final char[] alphabet;
-    private final String alphabetStr;
     private final Character pad;
 
     public Base32(boolean useHex) {
+        String alphabetStr;
         if (useHex) {
+            String DEFAULT_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
             this.alphabet = DEFAULT_ALPHABET.toCharArray();
-            this.alphabetStr = DEFAULT_ALPHABET;
+            alphabetStr = DEFAULT_ALPHABET;
         } else {
+            String HEX_ALPHABET = "0123456789ABCDEFGHIJKLMNOPQRSTUV";
             this.alphabet = HEX_ALPHABET.toCharArray();
-            this.alphabetStr = HEX_ALPHABET;
+            alphabetStr = HEX_ALPHABET;
         }
-        this.pad = DEFAULT_PAD;
+        this.pad = '=';
         lookupTable = new byte[128];
         Arrays.fill(lookupTable, (byte) -1);
 
@@ -75,23 +74,23 @@ public class Base32 implements Encoder<byte[], String>, Decoder<CharSequence, by
             if (index <= 3) {
                 index = (index + 5) % 8;
                 if (index == 0) {
-                    bytes[offset] |= digit;
+                    bytes[offset] |= (byte) digit;
                     offset++;
                     if (offset >= bytes.length) {
                         break;
                     }
                 } else {
-                    bytes[offset] |= digit << (8 - index);
+                    bytes[offset] |= (byte) (digit << (8 - index));
                 }
             } else {
                 index = (index + 5) % 8;
-                bytes[offset] |= (digit >>> index);
+                bytes[offset] |= (byte) (digit >>> index);
                 offset++;
 
                 if (offset >= bytes.length) {
                     break;
                 }
-                bytes[offset] |= digit << (8 - index);
+                bytes[offset] |= (byte) (digit << (8 - index));
             }
         }
         return bytes;

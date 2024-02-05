@@ -1,7 +1,7 @@
 package tech.mhuang.pacebox.core.util;
 
-import java.io.UnsupportedEncodingException;
-import java.nio.charset.StandardCharsets;
+import tech.mhuang.pacebox.core.charset.CharsetType;
+
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
@@ -23,18 +23,18 @@ public class CryptoUtil {
      * @param inputText     要加密的内容
      * @param algorithmName 加密算法名称：md5或者sha-1以及其他，不区分大小写
      * @return 返回对应的数据
-     * @throws NoSuchAlgorithmException     不支持的协议
-     * @throws IllegalArgumentException     不支持的参数
+     * @throws NoSuchAlgorithmException 不支持的协议
+     * @throws IllegalArgumentException 不支持的参数
      */
     public static String encrypt(String inputText, String algorithmName) throws NoSuchAlgorithmException {
-        if (inputText == null || "".equals(inputText.trim())) {
+        if (inputText == null || inputText.trim().isEmpty()) {
             throw new IllegalArgumentException("请输入要加密的内容");
         }
-        if (algorithmName == null || "".equals(algorithmName.trim())) {
+        if (algorithmName == null || algorithmName.trim().isEmpty()) {
             throw new IllegalArgumentException("请输入加密算法的名称");
         }
         MessageDigest m = MessageDigest.getInstance(algorithmName);
-        m.update(inputText.getBytes(StandardCharsets.UTF_8));
+        m.update(inputText.getBytes(CharsetType.UTF_8));
         return hex(m.digest());
     }
 

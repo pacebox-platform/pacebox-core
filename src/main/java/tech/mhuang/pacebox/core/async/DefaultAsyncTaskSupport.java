@@ -15,7 +15,7 @@ import java.util.concurrent.TimeUnit;
  * @author mhuang
  * @since 1.0.0
  */
-public class DefaultAsyncTaskSupport implements AsyncTaskService {
+public class DefaultAsyncTaskSupport<T> implements AsyncTaskService<T> {
 
     private BaseExecutor executor;
 
@@ -56,7 +56,7 @@ public class DefaultAsyncTaskSupport implements AsyncTaskService {
      * @param task 提交的任务
      */
     @Override
-    public void submit(AsyncTask task) {
+    public void submit(AsyncTask<T> task) {
 
         CheckAssert.check(executor, "执行线程池不能为null、请先初始化....");
 
@@ -65,7 +65,7 @@ public class DefaultAsyncTaskSupport implements AsyncTaskService {
         }
 
         //异步任务调用
-        CompletableFuture.supplyAsync(() -> task.execute(), executor).whenComplete((result, throwable) -> {
+        CompletableFuture.supplyAsync(task::execute, executor).whenComplete((result, throwable) -> {
             if (throwable == null) {
                 task.onSuccess(result);
             } else {

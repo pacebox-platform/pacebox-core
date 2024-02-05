@@ -40,7 +40,7 @@ public class Converter {
      * @param <T>        数据换后的类型
      * @return 转换后的结果
      */
-    public static <T> T convert(Class<T> clazz, Object value, Object defaultRst) {
+    public static <T> T convert(Class<T> clazz, Object value, T defaultRst) {
         return (T) ConverterFactory.getInstance().getConvertByClass(clazz).convert(value, defaultRst);
     }
 }

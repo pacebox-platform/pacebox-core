@@ -13,7 +13,7 @@ public interface BaseAspect {
      * @param target 目标类
      * @param method 目标接口
      * @param args   参数
-     * @return
+     * @return 执行结果
      */
     boolean before(Object target, Method method, Object[] args);
 
@@ -24,7 +24,7 @@ public interface BaseAspect {
      * @param method    目标接口
      * @param args      参数
      * @param returnVal 应答
-     * @return
+     * @return 结束结果
      */
     boolean after(Object target, Method method, Object[] args, Object returnVal);
 
@@ -35,7 +35,7 @@ public interface BaseAspect {
      * @param method 目标接口
      * @param args   参数
      * @param e      异常
-     * @return
+     * @return 异常结果
      */
     boolean error(Object target, Method method, Object[] args, Throwable e);
 }

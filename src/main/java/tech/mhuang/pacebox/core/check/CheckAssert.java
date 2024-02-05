@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.core.check;
 
 import java.text.MessageFormat;
+import java.util.function.Supplier;
 
 /**
  * 检测类
@@ -128,5 +129,32 @@ public class CheckAssert {
             throw e;
         }
         return obj;
+    }
+
+    /**
+     * 检测表达式若为True则处理器处理
+     *
+     * @param expression 表达式
+     * @param supplier   处理器
+     * @param <E>        处理器异常
+     */
+    public static <E extends Throwable> void check(boolean expression, Supplier<E> supplier) {
+        if (expression) {
+            supplier.get();
+        }
+    }
+
+    /**
+     * 参数数据若为null则处理器处理
+     *
+     * @param data     数据
+     * @param supplier 处理器
+     * @param <T>      数据类型
+     * @param <E>      处理器异常
+     */
+    public static <T, E extends Throwable> void check(T data, Supplier<E> supplier) {
+        if (data == null) {
+            supplier.get();
+        }
     }
 }

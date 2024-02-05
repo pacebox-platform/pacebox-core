@@ -220,7 +220,7 @@ public class CollectionUtil {
      * @param collection 集合
      * @return boolean 给定的Collection是否为空
      */
-    public static boolean isEmpty(Collection<?> collection) {
+    public static <T> boolean isEmpty(Collection<T> collection) {
         return (collection == null || collection.isEmpty());
     }
 
@@ -279,7 +279,7 @@ public class CollectionUtil {
      * @param map 检查这个map
      * @return 给定的Map是否为空
      */
-    public static boolean isEmpty(Map<?, ?> map) {
+    public static <K,V> boolean isEmpty(Map<K,V> map) {
         return (map == null || map.isEmpty());
     }
 
@@ -290,7 +290,7 @@ public class CollectionUtil {
      * @param map 检查这个map
      * @return 给定的Map是否不为空
      */
-    public static boolean isNotEmpty(Map<?, ?> map) {
+    public static <K,V> boolean isNotEmpty(Map<K, V> map) {
         return !isEmpty(map);
     }
 }

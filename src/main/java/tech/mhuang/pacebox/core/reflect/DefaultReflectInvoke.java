@@ -66,7 +66,7 @@ public class DefaultReflectInvoke implements BaseReflectInvoke {
     @Override
     public <T> T getMethodToValue(String clazzName, String methodName, Object... params) throws NoSuchMethodException, SecurityException, IllegalAccessException, IllegalArgumentException, InvocationTargetException, InstantiationException, ClassNotFoundException {
         CheckAssert.check(clazzName, "没有传递类名称");
-        Class clazz = Class.forName(clazzName);
+        Class<?> clazz = Class.forName(clazzName);
         return getMethodToValue(clazz, methodName, params);
     }
 }

@@ -14,5 +14,4 @@ public interface AsyncTaskService<T> {
      * @param task 提交的任务
      */
     void submit(AsyncTask<T> task);
-
 }

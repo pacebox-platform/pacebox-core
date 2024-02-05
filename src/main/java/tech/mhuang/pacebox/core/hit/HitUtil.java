@@ -61,11 +61,11 @@ public class HitUtil {
             limitMap.put(currents, currentList);
         }
         retValList = limitMap.getOrDefault(target, new ArrayList<>());
-        if (retValList.size() == 0) {
-            List<Integer> limitList = limitMap.keySet().stream().filter(x -> limitMap.get(x).size() > 0).collect(Collectors.toList());
-            if (limitList.size() > 0) {
+        if (retValList.isEmpty()) {
+            List<Integer> limitList = limitMap.keySet().stream().filter(x -> !limitMap.get(x).isEmpty()).collect(Collectors.toList());
+            if (!limitList.isEmpty()) {
                 limitList.sort(Comparator.comparingInt(Integer::intValue).reversed());
-                Integer max = limitList.get(0);
+                Integer max = limitList.getFirst();
                 retValList = limitMap.get(max);
             }
         }
@@ -89,7 +89,7 @@ public class HitUtil {
             for (String s : totalKey) {
                 int coinVal = totalMap.get(s).intValue();
                 int oppCoinVal = currents - coinVal;
-                if (limitMap.getOrDefault(target, CollectionUtil.capacity(HashMap.class, target)).size() > 0) {
+                if (!limitMap.getOrDefault(target, CollectionUtil.capacity(HashMap.class, target)).isEmpty()) {
                     return limitMap.get(target);
                 }
                 if (coinVal <= currents) {
@@ -197,7 +197,7 @@ public class HitUtil {
      * @return 结果
      */
     public static <T> int getHitSumValue(List<Hit<T>> idList) {
-        if (idList == null || idList.size() == 0) {
+        if (idList == null || idList.isEmpty()) {
             return 0;
         }
         return idList.stream().mapToInt(Hit::getCount).sum();

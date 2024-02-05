@@ -97,7 +97,7 @@ public class ZipUtil {
      * @param name             压缩后的名称
      * @param keepDirStructure 是否保留原来的目录结构,true:保留目录结构;
      *                         false:所有文件跑到压缩包根目录下(注意：不保留目录结构可能会出现同名文件,会压缩失败)
-     * @throws Exception
+     * @throws IOException 异常
      */
     private static void compress(File sourceFile, ZipOutputStream zos, String name, boolean keepDirStructure) throws IOException {
         if (sourceFile.isFile()) {
@@ -165,7 +165,7 @@ public class ZipUtil {
      * @param sourceFile zip
      * @return 文件名列表
      * @throws IOException IOException
-     * @since 1.1.9-jdk17
+     * @since 1.1.9-jdk21
      */
     public List<String> unZipToListFileName(File sourceFile) throws IOException {
 // 判断源文件是否存在
@@ -240,7 +240,7 @@ public class ZipUtil {
                 }
             }
             // 递归解压
-            if (zips.size() > 0) {
+            if (!zips.isEmpty()) {
                 for (File zip : zips) {
                     int index = zip.getPath().lastIndexOf(".");
                     String path = zip.getPath().substring(0, index);

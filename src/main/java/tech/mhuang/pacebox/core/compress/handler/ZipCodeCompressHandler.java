@@ -243,12 +243,10 @@ public class ZipCodeCompressHandler implements CodeCompressHandler {
                 if (file.exists() && !cover) {
                     continue;
                 }
-                /**
-                 * 注意此处使用 JDK原生自带的entry.isDirectory() 判断压缩文件内的文件是否为文件夹是存在BUG的
-                 * 此方法中使用的是endsWith("/")来判断是否为文件夹
-                 * 而在windows中可能文件夹结尾是"\"，所以会导致判断错误
-                 * 此处应当自行写条件判断
-                 */
+                //注意此处使用 JDK原生自带的entry.isDirectory() 判断压缩文件内的文件是否为文件夹是存在BUG的
+                //此方法中使用的是endsWith("/")来判断是否为文件夹
+                //而在windows中可能文件夹结尾是"\"，所以会导致判断错误
+                //此处应当自行写条件判断
                 if (entry.getName().endsWith("/") || entry.getName().endsWith("\\")) {
                     FileUtil.createDirectory(file, true);
                 } else {

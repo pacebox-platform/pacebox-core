@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.core.observer;
 
-import java.util.concurrent.ExecutionException;
-
 /**
  * 观察者接口
  *

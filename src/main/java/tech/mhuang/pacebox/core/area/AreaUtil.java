@@ -35,7 +35,7 @@ public class AreaUtil {
                     cityList.stream().anyMatch(city -> !city.getCode().equals(areaInfo.getCode()) &&
                             city.getCode().equals(areaInfo.getCode().substring(0, 4) + "00") &&
                             address.contains(areaInfo.getName()))
-            ).findFirst().orElse(cityList.get(0));
+            ).findFirst().orElse(cityList.getFirst());
 
         } else {
             //取出匹配到省下市的和县/区
@@ -44,7 +44,7 @@ public class AreaUtil {
                             && province.getCode().equals(areaInfo.getCode().substring(0, 2) + "0000")
                             && address.contains(areaInfo.getName()))
             ).toList();
-            if (cityAreaList.size() == 0) {
+            if (cityAreaList.isEmpty()) {
                 return null;
             } else {
                 return cityAreaList.stream().max(Comparator.comparing(Area<T>::getCode)).get();

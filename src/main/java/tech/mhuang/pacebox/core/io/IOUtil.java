@@ -29,7 +29,7 @@ public class IOUtil {
      * InputStream convert String default close stream
      *
      * @param in inputstream
-     * @return tring type data
+     * @return string type data
      * @throws IOException IOException
      */
     public static String toString(final InputStream in) throws IOException {

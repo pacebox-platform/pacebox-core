@@ -19,7 +19,7 @@ public class PluginClassLoader extends URLClassLoader {
      * 创建jar包到插件
      *
      * @param jarFile jar文件
-     * @return
+     * @return 插件ClassLoader
      */
     public static PluginClassLoader create(File jarFile) {
         return create(getSystemClassLoader(), jarFile);

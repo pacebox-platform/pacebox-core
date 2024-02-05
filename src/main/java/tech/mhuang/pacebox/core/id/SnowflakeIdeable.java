@@ -33,10 +33,6 @@ import java.util.Enumeration;
 public class SnowflakeIdeable implements BaseIdeable<String> {
 
     /**
-     * 时间起始标记点，作为基准，一般取系统的最近时间（一旦确定不能变动）
-     */
-    private final long twepoch = 1288834974657L;
-    /**
      * 机器标识位数
      */
     private final long workerIdBits = 5L;
@@ -52,24 +48,7 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
      * 数据中心ID最大值
      */
     private final long maxDatacenterId = ~(-1L << datacenterIdBits);
-    /**
-     * 毫秒内自增位
-     */
-    private final long sequenceBits = 12L;
-    /**
-     * 机器ID偏左移12位
-     */
-    private final long workerIdShift = sequenceBits;
-    /**
-     * 数据中心ID左移17位
-     */
-    private final long datacenterIdShift = sequenceBits + workerIdBits;
-    /**
-     * 时间毫秒左移22位
-     */
-    private final long timestampLeftShift = sequenceBits + workerIdBits + datacenterIdBits;
 
-    private final long sequenceMask = ~(-1L << sequenceBits);
     /**
      * 上次生产id时间戳
      */
@@ -121,8 +100,13 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
             throw new RuntimeException(String.format("Clock moved backwards.  Refusing to generate id for %d milliseconds", lastTimestamp - timestamp));
         }
 
+        /**
+         * 毫秒内自增位
+         */
+        long sequenceBits = 12L;
         if (lastTimestamp == timestamp) {
             // 当前毫秒内，则+1
+            long sequenceMask = ~(-1L << sequenceBits);
             sequence = (sequence + 1) & sequenceMask;
             if (sequence == 0) {
                 // 当前毫秒内计数满了，则等待下一秒
@@ -132,11 +116,19 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
             sequence = 0L;
         }
         lastTimestamp = timestamp;
-        // ID偏移组合生成最终的ID，并返回ID
 
+        //时间毫秒左移22位
+        long timestampLeftShift = sequenceBits + workerIdBits + datacenterIdBits;
+
+        //数据中心ID左移17位
+        long datacenterIdShift = sequenceBits + workerIdBits;
+
+        //机器ID偏左移12位
+        //时间起始标记点，作为基准，一般取系统的最近时间（一旦确定不能变动）
+        long twepoch = 1288834974657L;
         return ((timestamp - twepoch) << timestampLeftShift)
                 | (datacenterId << datacenterIdShift)
-                | (workerId << workerIdShift) | sequence;
+                | (workerId << sequenceBits) | sequence;
     }
 
     private long tilNextMillis(final long lastTimestamp) {

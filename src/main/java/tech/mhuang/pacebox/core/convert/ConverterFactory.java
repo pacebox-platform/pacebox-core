@@ -65,7 +65,7 @@ public class ConverterFactory {
      * @param clazz 类
      * @return 返回对应的转换器
      */
-    public BaseConverter getConvertByClass(Class clazz) {
+    public <T> BaseConverter getConvertByClass(Class<T> clazz) {
         CheckAssert.check(clazz, "未指定转换器类型...");
         //pre query custom
         if (customConverterMap.containsKey(clazz)) {

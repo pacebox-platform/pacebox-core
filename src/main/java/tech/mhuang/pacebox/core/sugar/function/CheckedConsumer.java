@@ -14,6 +14,6 @@ public interface CheckedConsumer<T> {
      *
      * @param input input
      */
-    void accept(T input);
+    void accept(T input) throws Exception;
 
 }

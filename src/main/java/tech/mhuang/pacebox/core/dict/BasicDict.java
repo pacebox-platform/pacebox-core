@@ -1,6 +1,7 @@
 package tech.mhuang.pacebox.core.dict;
 
 import tech.mhuang.pacebox.core.check.CheckAssert;
+import tech.mhuang.pacebox.core.util.ObjectUtil;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -11,7 +12,7 @@ import java.util.Map;
  * @author mhuang
  * @since 1.0.0
  */
-public class BasicDict extends LinkedHashMap<String, Object> {
+public class BasicDict extends LinkedHashMap<String, Object> implements Map<String,Object> {
 
     public BasicDict() {
         super();
@@ -25,7 +26,7 @@ public class BasicDict extends LinkedHashMap<String, Object> {
         super(initialCapacity, loadFactor);
     }
 
-    public BasicDict(Map<String, Object> m) {
+    public <T> BasicDict(Map<String, T> m) {
         super(m);
     }
 
@@ -36,7 +37,7 @@ public class BasicDict extends LinkedHashMap<String, Object> {
      * @param value 值
      * @return BasicDict
      */
-    public BasicDict set(String key, Object value) {
+    public <T> BasicDict set(String key, T value) {
         super.put(key, value);
         return this;
     }
@@ -49,7 +50,7 @@ public class BasicDict extends LinkedHashMap<String, Object> {
      * @return 转换后的对象
      */
     public <T> T get(String key) {
-        return get(key, null);
+        return (T) get(key, Object.class);
     }
 
     /**
@@ -60,10 +61,17 @@ public class BasicDict extends LinkedHashMap<String, Object> {
      * @param <T>          转换后值的类型
      * @return 转换后的对象
      */
-    public <T> T get(String key, Object defaultValue) {
+    public <T> T get(String key, T defaultValue) {
         return (T) super.getOrDefault(key, defaultValue);
     }
 
+    public <T> T get(String key, T defaultValue,Class<T> defaultClass) {
+        T data = get(key,defaultClass);
+        if(ObjectUtil.isEmpty(data)){
+            data = defaultValue;
+        }
+        return data;
+    }
     /**
      * 转换
      * @param key 对象

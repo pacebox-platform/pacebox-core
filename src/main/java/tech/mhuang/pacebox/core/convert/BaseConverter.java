@@ -8,7 +8,6 @@ package tech.mhuang.pacebox.core.convert;
  */
 public interface BaseConverter<T> {
 
-
     /**
      * 根据原类型数据转换成指定数据类型、并且带上默认值
      *
@@ -17,6 +16,9 @@ public interface BaseConverter<T> {
      * @return T 转换后的对象
      */
     default T convert(Object source, T defaultValue) {
+        if(source != null) {
+            return (T) source;
+        }
         return defaultValue;
     }
 

@@ -15,6 +15,6 @@ public interface CheckedFunction<T, R> {
      * @param input input
      * @return r
      */
-    R apply(T input);
+    R apply(T input) throws Exception;
 
 }

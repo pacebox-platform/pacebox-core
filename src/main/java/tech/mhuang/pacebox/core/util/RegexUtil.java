@@ -20,6 +20,11 @@ public class RegexUtil {
      * Email正则表达式
      */
     public static final String EMAIL = "\\w+(\\.\\w+)*@\\w+(\\.\\w+)+";
+
+    /**
+     * IP地址
+     */
+    public static final String IP_ADDRESS = "(2[5][0-5]|2[0-4]\\d|1\\d{2}|\\d{1,2})\\.(25[0-5]|2[0-4]\\d|1\\d{2}|\\d{1,2})\\.(25[0-5]|2[0-4]\\d|1\\d{2}|\\d{1,2})\\.(25[0-5]|2[0-4]\\d|1\\d{2}|\\d{1,2})";
     /**
      * 电话号码正则表达式
      */
@@ -174,8 +179,10 @@ public class RegexUtil {
      * @return 正则
      */
     public static Matcher matcher(String str, String pattern) {
-        Pattern p = Pattern.compile(pattern);
-        return p.matcher(str);
+        return pattern(pattern).matcher(str);
     }
 
+    public static Pattern pattern(String pattern){
+        return Pattern.compile(pattern);
+    }
 }

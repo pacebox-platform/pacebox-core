@@ -53,7 +53,7 @@ public class ExecuteCmdUtil {
      */
     public static boolean executeCmdSingle(String cmd) throws IOException, InterruptedException {
         Runtime rt = Runtime.getRuntime();
-        Process ps = rt.exec(cmd);
+        Process ps = rt.exec(new String[]{cmd});
         processOutput(ps);
         processErrOutput(ps);
         return processWaitForAndDestroy(ps);
@@ -68,7 +68,7 @@ public class ExecuteCmdUtil {
      */
     public static Process executeCmdProcess(String cmd) throws IOException {
         Runtime rt = Runtime.getRuntime();
-        return rt.exec(cmd);
+        return rt.exec(new String[]{cmd});
     }
 
     /**
