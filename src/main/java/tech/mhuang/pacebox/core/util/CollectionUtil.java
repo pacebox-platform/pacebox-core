@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -82,6 +83,26 @@ public class CollectionUtil {
         return resultMap;
     }
 
+    /**
+     * 修改map中key
+     *
+     * @param map    修改的map
+     * @param oldKey 以前的key
+     * @param newKey 新的key名
+     * @param <K>    key类型
+     * @param <V>    value类型
+     */
+    public static <K, V> void modifyKey(Map<K, V> map, K oldKey, K newKey) {
+        modifyKey(map, oldKey, newKey, null);
+    }
+
+    public static <K, V> void modifyKey(Map<K, V> map, K oldKey, K newKey, V defaultValue) {
+        V value = map.remove(oldKey);
+        if (Objects.isNull(value)) {
+            value = defaultValue;
+        }
+        map.put(newKey, value);
+    }
 
     /**
      * 获取子集map对象不包含key
@@ -149,63 +170,68 @@ public class CollectionUtil {
 
     /**
      * 根据删除的数据进行元素删除，返回新集合
-     * @param collect 总元素
+     *
+     * @param collect       总元素
      * @param removeCollect 删除的元素
+     * @param <V>           元素类型
      * @return 结果集
-     * @param <V> 元素类型
      * @since 1.1.7
      */
     @SafeVarargs
-    public static <V> Collection<V> removeAll(Collection<V> collect, V... removeCollect){
-        return removeAll(collect,Stream.of(removeCollect).collect(Collectors.toSet()));
+    public static <V> Collection<V> removeAll(Collection<V> collect, V... removeCollect) {
+        return removeAll(collect, Stream.of(removeCollect).collect(Collectors.toSet()));
     }
 
     /**
      * 根据删除的数据进行元素删除，返回新集合
-     * @param collect 总元素
+     *
+     * @param collect       总元素
      * @param removeCollect 删除的元素
+     * @param <V>           元素类型
      * @return 结果集
-     * @param <V> 元素类型
      * @since 1.1.7
      */
-    public static <V> Collection<V> removeAll(Collection<V> collect,Collection<V> removeCollect){
+    public static <V> Collection<V> removeAll(Collection<V> collect, Collection<V> removeCollect) {
         Set<V> set = new HashSet<>(collect);
         Set<V> removeSet = new HashSet<>(removeCollect);
         Collection<V> returnSet = new HashSet<>(removeSet.size());
-        for (V data : set){
-            if(!removeSet.contains(data)){
+        for (V data : set) {
+            if (!removeSet.contains(data)) {
                 returnSet.add(data);
             }
         }
         return returnSet;
     }
+
     /**
      * 根据查询的数据进行元素查询，返回新集合
-     * @param collect 总元素
+     *
+     * @param collect       总元素
      * @param removeCollect 查询的元素
+     * @param <V>           元素类型
      * @return 结果集
-     * @param <V> 元素类型
      * @since 1.1.7
      */
     @SafeVarargs
-    public static <V> Collection<V> searchAll(Collection<V> collect, V... removeCollect){
-        return searchAll(collect,Stream.of(removeCollect).collect(Collectors.toSet()));
+    public static <V> Collection<V> searchAll(Collection<V> collect, V... removeCollect) {
+        return searchAll(collect, Stream.of(removeCollect).collect(Collectors.toSet()));
     }
 
     /**
      * 根据查询的数据进行元素查询，返回新集合
-     * @param collect 总元素
+     *
+     * @param collect       总元素
      * @param removeCollect 查询的元素
+     * @param <V>           元素类型
      * @return 结果集
-     * @param <V> 元素类型
      * @since 1.1.7
      */
-    public static <V> Collection<V> searchAll(Collection<V> collect,Collection<V> removeCollect){
+    public static <V> Collection<V> searchAll(Collection<V> collect, Collection<V> removeCollect) {
         Set<V> set = new HashSet<>(collect);
         Set<V> removeSet = new HashSet<>(removeCollect);
         Collection<V> returnSet = new HashSet<>(removeSet.size());
-        for (V data : set){
-            if(removeSet.contains(data)){
+        for (V data : set) {
+            if (removeSet.contains(data)) {
                 returnSet.add(data);
             }
         }
@@ -279,7 +305,7 @@ public class CollectionUtil {
      * @param map 检查这个map
      * @return 给定的Map是否为空
      */
-    public static <K,V> boolean isEmpty(Map<K,V> map) {
+    public static <K, V> boolean isEmpty(Map<K, V> map) {
         return (map == null || map.isEmpty());
     }
 
@@ -290,7 +316,7 @@ public class CollectionUtil {
      * @param map 检查这个map
      * @return 给定的Map是否不为空
      */
-    public static <K,V> boolean isNotEmpty(Map<K, V> map) {
+    public static <K, V> boolean isNotEmpty(Map<K, V> map) {
         return !isEmpty(map);
     }
 }

@@ -157,4 +157,8 @@ public class CheckAssert {
             supplier.get();
         }
     }
+
+    public static <T> T check(boolean check, T trueObj, T falseObj) {
+        return check ? trueObj : falseObj;
+    }
 }

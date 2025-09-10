@@ -18,7 +18,7 @@ public class ObjectUtil {
      * @return 若为空则返回true、不为空返回false
      */
     public static boolean isEmpty(Object object) {
-        return object == null;
+        return object == null || "".equals(object);
     }
 
     /**
@@ -155,5 +155,11 @@ public class ObjectUtil {
             return defaultData;
         }
         return data;
+    }
+
+    public static int toInteger(Object arg) {
+        if(isEmpty(arg))
+            return 0;
+        return Integer.parseInt((String) arg);
     }
 }

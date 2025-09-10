@@ -46,7 +46,7 @@ public class DefaultAsyncTaskSupport<T> implements AsyncTaskService<T> {
      * @param unit            等待唤醒时间的类型
      * @param queue           队列
      */
-    public DefaultAsyncTaskSupport(int corePoolSize, int maximumPoolSize, long keepAliveTime, TimeUnit unit, BlockingQueue queue) {
+    public DefaultAsyncTaskSupport(int corePoolSize, int maximumPoolSize, long keepAliveTime, TimeUnit unit, BlockingQueue<Runnable> queue) {
         this.executor = new DefaultThreadPool(corePoolSize, maximumPoolSize, keepAliveTime, unit, queue);
     }
 

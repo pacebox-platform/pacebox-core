@@ -16,8 +16,10 @@ import java.io.OutputStream;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.net.URLConnection;
+import java.net.URLEncoder;
 import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -1037,9 +1039,9 @@ public class FileUtil {
      *
      * @param pathMap 文件路径映射（键为源文件路径，值为新文件名字）
      */
-    public static void reNameFile(Map<String, String> pathMap) {
+    public static void renameFile(Map<String, String> pathMap) {
         if (CollectionUtil.isNotEmpty(pathMap)) {
-            pathMap.forEach(FileUtil::reNameFile);
+            pathMap.forEach(FileUtil::renameFile);
         }
     }
 
@@ -1049,9 +1051,9 @@ public class FileUtil {
      * @param path    文件路径
      * @param newName 新文件名字
      */
-    public static void reNameFile(String path, String newName) {
+    public static boolean renameFile(String path, String newName) {
         File file = new File(path);
-        reNameFile(file, newName);
+        return renameFile(file, newName);
     }
 
     /**
@@ -1060,9 +1062,19 @@ public class FileUtil {
      * @param file    文件
      * @param newName 新文件名字
      */
-    public static void reNameFile(File file, String newName) {
+    public static boolean renameFile(File file, String newName) {
         checkFileRequired(file, true);
-        file.renameTo(new File(file.getParent() + File.separator + newName));
+        return file.renameTo(new File(file.getParent() + File.separator + newName));
     }
 
+    /**
+     * 百分号编码工具
+     *
+     * @param s 连接存在百分号
+     * @return 编码后结果
+     */
+    public static String percentEncode(String s) {
+        String encode = URLEncoder.encode(s, StandardCharsets.UTF_8);
+        return encode.replaceAll("\\+", "%20");
+    }
 }
