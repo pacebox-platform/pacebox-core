@@ -1,6 +1,5 @@
 package tech.mhuang.pacebox.core.tuple;
 
-import java.io.Serializable;
 
 /**
  * Pair
@@ -10,25 +9,9 @@ import java.io.Serializable;
  * @author mhuang
  * @since 1.1.10
  */
-public class Pair<L, R> implements Serializable {
-
-    private L left;
-
-    private R right;
-
-
-    public L getLeft() {
-        return left;
-    }
-
-    public R getRight() {
-        return right;
-    }
+public record Pair<L, R>(L left,R right)  {
 
     public static <L, R> Pair<L, R> of(L left, R right) {
-        Pair<L, R> pair = new Pair<>();
-        pair.left = left;
-        pair.right = right;
-        return pair;
+        return new Pair<>(left,right);
     }
 }

@@ -14,4 +14,5 @@ public class DefaultIdeable implements BaseIdeable<String> {
     public String generateId() {
         return UUID.randomUUID().toString().replaceAll("-", "");
     }
+
 }

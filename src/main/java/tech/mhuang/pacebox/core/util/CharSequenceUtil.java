@@ -144,7 +144,7 @@ public class CharSequenceUtil {
      * Green implementation of regionMatches.
      *
      * @param cs         the {@code CharSequence} to be processed
-     * @param ignoreCase whether or not to be case insensitive
+     * @param ignoreCase whether to be case-insensitive
      * @param thisStart  the index to start on the {@code cs} CharSequence
      * @param substring  the {@code CharSequence} to be looked for
      * @param start      the index to start on the {@code substring} CharSequence

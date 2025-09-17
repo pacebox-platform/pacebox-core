@@ -1,5 +1,7 @@
 package tech.mhuang.pacebox.core.timer;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -32,12 +34,23 @@ public class SystemClock {
     }
 
     private void scheduleClockUpdating() {
+
         try(ScheduledExecutorService scheduler = new ScheduledThreadPoolExecutor(1, runnable -> {
             Thread thread = new Thread(runnable, "System Clock");
             thread.setDaemon(true);
             return thread;
         })){
-            scheduler.scheduleAtFixedRate(() -> now.set(System.currentTimeMillis()), period, period, TimeUnit.MILLISECONDS);
+            // 创建一个虚拟线程执行器，用于执行具体的任务
+            try (ExecutorService virtualThreadExecutor = Executors.newVirtualThreadPerTaskExecutor()) {
+                scheduler.scheduleAtFixedRate(() -> {
+                    // 将实际要执行的任务提交到虚拟线程执行器中运行
+                    virtualThreadExecutor.submit(() -> {
+                        // 这里是你的实际任务逻辑，例如：
+                        now.set(System.currentTimeMillis());
+                        // ... 其他需要执行的操作
+                    });
+                }, period, period, TimeUnit.MILLISECONDS);
+            }
         }
     }
 

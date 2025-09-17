@@ -97,7 +97,8 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
     public synchronized long nextId() {
         long timestamp = timeGen();
         if (timestamp < lastTimestamp) {
-            throw new RuntimeException(String.format("Clock moved backwards.  Refusing to generate id for %d milliseconds", lastTimestamp - timestamp));
+            timestamp = lastTimestamp + 1;
+//            throw new RuntimeException(String.format("Clock moved backwards.  Refusing to generate id for %d milliseconds", lastTimestamp - timestamp));
         }
 
         /**
@@ -133,8 +134,20 @@ public class SnowflakeIdeable implements BaseIdeable<String> {
 
     private long tilNextMillis(final long lastTimestamp) {
         long timestamp = this.timeGen();
+        int count = 0;
         while (timestamp <= lastTimestamp) {
-            timestamp = this.timeGen();
+            if(count > 5){
+                try {
+                    Thread.sleep(1);
+                    timestamp = System.currentTimeMillis();
+                } catch (InterruptedException _) {
+
+                }
+
+            }else{
+                timestamp = this.timeGen();
+            }
+            count = count + 1;
         }
         return timestamp;
     }

@@ -74,9 +74,7 @@ public class CalculateUtil {
     }
 
     public static double divide(double v1,double v2){
-        BigDecimal b1 = new BigDecimal(Double.toString(v1));
-        BigDecimal b2 = new BigDecimal(Double.toString(v2));
-        return divide(b1,b2,DEFAULE_SCALE,DEFAULT_HALF_UP).doubleValue();
+        return divide(v1,v2,DEFAULE_SCALE);
     }
 
     public static double divide(double v1,double v2,int scale){

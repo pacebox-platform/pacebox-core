@@ -1,7 +1,5 @@
 package tech.mhuang.pacebox.core.util;
 
-import tech.mhuang.pacebox.core.pool.BaseExecutor;
-
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.TimeUnit;
 
