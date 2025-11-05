@@ -10,8 +10,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * 集合工具类
@@ -60,7 +58,7 @@ public class CollectionUtil {
      */
     @SafeVarargs
     public static <K, V> Map<K, V> getSubKeys(Map<K, V> map, K... keys) {
-        return getSubKeys(map, Stream.of(keys).collect(Collectors.toSet()));
+        return getSubKeys(map, Set.of(keys));
     }
 
     /**
@@ -116,7 +114,7 @@ public class CollectionUtil {
      */
     @SafeVarargs
     public static <K, V> Map<K, V> getSubExcludeKeys(Map<K, V> map, K... keys) {
-        return getSubExcludeKeys(map, Stream.of(keys).collect(Collectors.toSet()));
+        return getSubExcludeKeys(map, Set.of(keys));
     }
 
     /**
@@ -150,7 +148,7 @@ public class CollectionUtil {
      */
     @SafeVarargs
     public static <K, V> void removeKeys(Map<K, V> map, K... keys) {
-        removeKeys(map, Stream.of(keys).collect(Collectors.toSet()));
+        removeKeys(map, Set.of(keys));
     }
 
     /**
@@ -179,7 +177,7 @@ public class CollectionUtil {
      */
     @SafeVarargs
     public static <V> Collection<V> removeAll(Collection<V> collect, V... removeCollect) {
-        return removeAll(collect, Stream.of(removeCollect).collect(Collectors.toSet()));
+        return removeAll(collect, Set.of(removeCollect));
     }
 
     /**
@@ -214,7 +212,7 @@ public class CollectionUtil {
      */
     @SafeVarargs
     public static <V> Collection<V> searchAll(Collection<V> collect, V... removeCollect) {
-        return searchAll(collect, Stream.of(removeCollect).collect(Collectors.toSet()));
+        return searchAll(collect, Set.of(removeCollect));
     }
 
     /**

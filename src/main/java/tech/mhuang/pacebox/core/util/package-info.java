@@ -15,6 +15,7 @@
  * <li>{@link tech.mhuang.pacebox.core.util.ClassLoaderUtil} ClassLoader工具类</li>
  * <li>{@link tech.mhuang.pacebox.core.util.ServiceLoaderUtil} ServiceLoader工具类</li>
  * <li>{@link tech.mhuang.pacebox.core.charset.CharsetType} 编码工具类</li>
+ * <li>{@link tech.mhuang.pacebox.core.util.SystemUtil} 编码工具类</li>
  * </ul>
  *
  * @author mhuang

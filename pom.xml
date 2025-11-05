@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>tech.mhuang.pacebox</groupId>
     <artifactId>pacebox-core</artifactId>
-    <version>1.0.0-jdk25</version>
+    <version>1.0.1-jdk25</version>
     <name>tool</name>
     <url>https://gitee.com/pacebox/pacebox-core.git</url>
     <description>no thrid tool</description>
